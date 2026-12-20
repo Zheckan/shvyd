@@ -442,7 +442,8 @@ def run_benchmark(args, config):
                          "timing": "request start to entire response body; network included",
                          "cohere_minimum_start_interval_seconds": 3.2,
                          "deepl_minimum_start_interval_seconds": args.deepl_interval,
-                         "new_provider_pacing": {"groq": "30 RPM and conservative 8000 TPM reservation",
+                         "new_provider_pacing": {"groq": "conservative 8000 TPM reservation",
+                                                  "groq_minimum_seconds": args.groq_interval,
                                                   "groq_output_tokens_per_minute": args.groq_output_tpm,
                                                   "gemini_minimum_seconds": args.gemini_interval,
                                                   "cerebras_minimum_seconds": 2.1,
@@ -467,7 +468,7 @@ def run_benchmark(args, config):
             interval = {"cohere": 3.2, "deepl": args.deepl_interval,
                         "azure": max(.1, len(text)/500), "gemini": args.gemini_interval,
                         "cerebras": 2.1, "cloudflare": .1,
-                        "groq": max(2.1, (len(text)/2+min(4000,max(512,len(text))))*60/8000)}[provider]
+                        "groq": max(args.groq_interval, (len(text)/2+min(4000,max(512,len(text))))*60/8000)}[provider]
             delay = max(last_start[provider] + interval, next_allowed[provider]) - time.monotonic()
             if provider == "groq":
                 now = time.monotonic()
@@ -610,6 +611,8 @@ def main():
                         help="Minimum seconds between DeepL translation starts; waiting is outside request latency")
     parser.add_argument("--gemini-interval", type=float, default=15.0,
                         help="Minimum seconds between Gemini starts; adjust to the account's actual free quota")
+    parser.add_argument("--groq-interval", type=float, default=2.1,
+                        help="Minimum seconds between Groq starts; 2.1 fits 30 requests/minute, 6.5 fits 10")
     parser.add_argument("--groq-output-tpm", type=int, default=1000,
                         help="Separate Groq output-token/minute limit; confirm the account's quota")
     parser.add_argument("--output", type=Path, help="New results JSON path; existing results are never overwritten")
@@ -642,6 +645,8 @@ def main():
         parser.error("--deepl-interval must be nonnegative")
     if args.gemini_interval < 0:
         parser.error("--gemini-interval must be nonnegative")
+    if args.groq_interval < 0:
+        parser.error("--groq-interval must be nonnegative")
     if args.groq_output_tpm <= 0:
         parser.error("--groq-output-tpm must be positive")
     run_benchmark(args, values)

@@ -16,18 +16,18 @@ SCRIPT = Path(__file__).with_name("benchmark-cloud.py")
 
 
 class BenchmarkPacingTests(unittest.TestCase):
-    def run_simulated(self, translate):
+    def run_simulated(self, translate, texts=None, **overrides):
         spec = importlib.util.spec_from_file_location("cloud_pacing_test", SCRIPT)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         clock = [100.0]
         with tempfile.TemporaryDirectory() as directory:
             inputs = Path(directory) / "inputs.json"
-            inputs.write_text(json.dumps(["word", "a" * 1500, "b" * 4000]))
-            args = SimpleNamespace(inputs=inputs, providers="groq", variants="groq-qwen-stream",
-                                   output=Path(directory) / "results.json", rounds=1,
-                                   smoke_only=False, deepl_interval=2, gemini_interval=15,
-                                   groq_output_tpm=1000)
+            inputs.write_text(json.dumps(texts or ["word", "a" * 1500, "b" * 4000]))
+            args = SimpleNamespace(**{"inputs": inputs, "providers": "groq", "variants": "groq-qwen-stream",
+                                      "output": Path(directory) / "results.json", "rounds": 1,
+                                      "smoke_only": False, "deepl_interval": 2, "gemini_interval": 15,
+                                      "groq_output_tpm": 1000, "groq_interval": 2.1, **overrides})
             config = {**module.DEFAULTS, "GROQ_API_KEY": "synthetic-secret"}
 
             def fake_translate(variant, text, connection, values):
@@ -75,6 +75,20 @@ class BenchmarkPacingTests(unittest.TestCase):
         # Any request after a spent 1,000-token budget reserves at least 512
         # tokens, so it waits at least 512 tokens' worth of refill (30.72 s).
         self.assertGreaterEqual(starts[truncated + 1][1] - starts[truncated][1], 30.72)
+
+    def test_groq_interval_keeps_short_requests_under_the_request_rate_limit(self):
+        starts = []
+
+        def translate(text, started):
+            starts.append(started)
+            return {"ok": True, "status": 200, "usage": {"completion_tokens": 3},
+                    "translation": "так"}
+
+        # Short texts barely touch the token budget, so only the request
+        # interval keeps a 10-requests/minute account from answering HTTP 429.
+        self.run_simulated(translate, texts=["yes", "no", "ok"], groq_interval=6.5)
+        gaps = [later - earlier for earlier, later in zip(starts, starts[1:])]
+        self.assertGreaterEqual(min(gaps), 6.5)
 
     def test_quota_rejection_during_fresh_phase_stops_remaining_requests(self):
         attempts = []
