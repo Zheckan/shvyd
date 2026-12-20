@@ -1,6 +1,6 @@
 # Translation options and prototype recommendation
 
-Updated 2026-12-20. The timings below come from the 2026-12-20 matched rerun on an Intel Core i7-10510U / 15 GiB Linux laptop. Earlier measurements were collected on 2026-10-02 from an Apple M4 Pro / 48 GiB Mac. All translate English to Ukrainian.
+Updated 2026-12-21. The timings below come from the 2026-12-20 matched rerun on an Intel Core i7-10510U / 15 GiB Linux laptop, and the accuracy notes from the 2026-12-21 quality run on the same laptop. Earlier measurements were collected on 2026-10-02 from an Apple M4 Pro / 48 GiB Mac. All translate English to Ukrainian.
 
 ## Working recommendation
 
@@ -46,6 +46,17 @@ These are service-call timings, including network and response reading, not exte
 
 The earlier dedicated-provider comparison covered 18 distinct texts, three at each of six sizes, repeated three times. Azure, both DeepL modes, and North completed all 54 warm requests per variant. The model comparisons use one source at each size, repeated three times. Both datasets remain available rather than treating their sample counts as interchangeable.
 
+## Accuracy and consistency
+
+The [2026-12-21 quality run](benchmarks/2026-12-21/quality-report.md) translated 13 short texts five times on every route, with no local cache. Each text targets one kind of error: an idiom read literally, the wrong sense of "bank", a dropped negation, broken numbers or a URL, or mangled product names.
+
+- Azure and both DeepL modes passed every check and returned the same text every run.
+- Go DeepSeek V4.1 Flash, Groq Qwen3.8 27B, North Small Translate and Gemini 3.5 Flash-Lite also passed every check. Go DeepSeek V4.1 Flash Fast passed 64 of 65; its one miss was a fair paraphrase the checks did not list.
+- LLM routes at temperature 0 still reworded idioms and technical terms between runs. Gemini 3.1 Flash-Lite returned the same text on 12 of 13 texts, both DeepSeek routes and Groq on 10 or 11, and Gemini 3.5 Flash-Lite on only 6.
+- Cloudflare M2M100 and Command R7B translated idioms word for word. R7B also read "river bank" as a financial bank and mixed Korean and Chinese characters into one sentence.
+
+The checks look for keywords, and Claude wrote the reference translations without review by a native speaker. Treat the results as a screen for literal and wrong-sense errors, not as a quality ranking.
+
 ## Free usage and setup
 
 - **Azure F0: 2 million characters per month.** This is the strongest recurring free allowance among our recommended routes. See [Azure Translator pricing](https://azure.microsoft.com/en-us/pricing/details/translator/).
@@ -81,5 +92,6 @@ Offline mode and a tiny open-weight browser LLM remain speculative, outside the 
 - [Groq, earlier Gemini, and Cloudflare results and quota failures](benchmarks/2026-10-02/additional-cloud-report.md)
 - [New Gemini and five OpenCode Go models](benchmarks/2026-10-02/model-comparison-report.md)
 - [December matched rerun of every cloud route, including Go DeepSeek V4.1 Flash Fast](benchmarks/2026-12-20/comparison-report.md)
+- [Accuracy and run-to-run consistency of every cloud route](benchmarks/2026-12-21/quality-report.md)
 - [Model-size research and browser-LLM opinion](benchmarks/2026-10-02/model-research.md)
 - [All dated runs and reproduction instructions](benchmarks/README.md)
