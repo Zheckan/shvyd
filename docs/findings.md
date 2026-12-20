@@ -156,6 +156,16 @@ confusion, and non-obvious constraints.
   work), and Cloudflare answers 403 error 1010 to requests with no
   `User-Agent`. The current base URL is `https://opencode.ai/inference/go`;
   `/zen/go/v1` still answers.
+- In the extension, Go model IDs are free text. `openCodeModel()` returns the
+  listed settings for the three measured models and sends any other ID to the
+  chat completions endpoint with default settings; that endpoint also answered
+  `qwen3.8-max` and `qwen3.8-flash`. Qwen3.8 Flash still uses the
+  Anthropic-style `/anthropic/v1/messages` endpoint (`x-api-key`), as in the
+  benchmarks. Each
+  translation service instance makes one `ses_` session ID, so it changes when
+  the browser restarts the background worker. Go answers some non-model
+  problems with HTTP 400 too, so Shvyd blames the model only when Go's message
+  mentions one.
 - Groq's free tier limits `qwen/qwen3.8-27b` to 10 requests a minute and 100
   requests a day (December 2026). Run `scripts/benchmark-cloud.py` with
   `--groq-interval 6.5`, and expect one full rerun plus one quality run to

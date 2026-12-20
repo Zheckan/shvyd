@@ -27,6 +27,8 @@ The user has chosen direct cloud API requests for this project. No OpenCode CLI 
 
 Go has direct API endpoints and currently lists MiMo V2.6 Flash, GLM 5.3 Flash, and Qwen3.8 Flash. Its basic subscription costs $10/month; Go Plus costs $40/month. However, its documented client scope is coding agents sending typical coding-agent traffic. Treat this as an internal model experiment. Use a provider's normal API for a distributed translation extension, or obtain an explicit supported-use answer from OpenCode first.
 
+At the owner's request, Shvyd settings now also accept a user's own Go key as an opt-in provider, with this terms warning next to the key. The advice above stands: Go is not a translation service, and Azure stays the default.
+
 The installed OpenCode CLI listed both tested model IDs. The local `opencode-go` credential was read only from the explicitly selected auth file, without copying it into the project or displaying it.
 
 On 2026-10-02 at 19:53 UTC, direct requests to both `mimo-v2.6-flash` and `glm-5.3-flash` returned **HTTP 429**, with `GoUsageLimitError`, `Go usage limit exceeded`, and `limitName: 5 hour`. Neither generated translated text. Their roughly 0.6-second error responses are not translation timings. Further Go requests stopped after these two attempts.

@@ -13,7 +13,7 @@ Both extension build commands now omit provider credentials and remove the old `
 | DeepL, empty user key   | Disabled; Azure stays selected      |
 | DeepL, user key present | Direct DeepL request using that key |
 
-Removing an Azure BYOK key restores shared access. Rejected BYOK does not silently use the owner's allowance. Removing a selected DeepL key switches the provider to Azure. Connection tests follow the same routes.
+Removing an Azure BYOK key restores shared access. Rejected BYOK does not silently use the owner's allowance. Removing a selected DeepL or OpenCode Go key switches the provider to Azure. Connection tests follow the same routes.
 
 The options page receives only user-supplied keys and a boolean indicating whether shared Azure is configured. The content script receives neither user nor owner keys. Explicit `.env` import is a BYOK action, never an automatic release bootstrap.
 

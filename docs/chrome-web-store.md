@@ -35,6 +35,7 @@ popup next to the selection.
 | Content script on `http://*/*`, `https://*/*` | Shows the Translate button next to selected text on any page                |
 | Host: `api.cognitive.microsofttranslator.com` | Sends translations with the user's own Azure key                            |
 | Host: `api-free.deepl.com`, `api.deepl.com`   | Sends translations and allowance checks with the user's DeepL key           |
+| Host: `opencode.ai`                           | Sends translations and connection tests with the user's OpenCode Go key     |
 | Host: the Shvyd relay (`*.workers.dev`)       | Included Azure access without a key                                         |
 
 **Remote code:** none. All scripts ship in the package.

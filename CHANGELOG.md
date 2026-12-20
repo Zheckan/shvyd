@@ -3,6 +3,12 @@
 Shvyd follows [semantic versioning](https://semver.org/). Each release is a
 credential-free ZIP built with `bun run package`.
 
+## Unreleased
+
+### Added
+
+- **OpenCode Go** as a third provider, with your own Go key. Settings list DeepSeek V4.1 Flash Fast (the default), DeepSeek V4.1 Flash, and Qwen3.8 Flash, each with its measured speed, accuracy checks passed, and how often it repeated its translation exactly. **Another Go model** accepts any Go model ID. Settings warn that OpenCode designs Go for coding agents and monitors its traffic for abuse, so translating with a Go key may break Go's terms. Usage counts include the new route, and the toolbar menu can switch to it.
+
 ## 0.0.1 – trial build (unpublished)
 
 ### Added

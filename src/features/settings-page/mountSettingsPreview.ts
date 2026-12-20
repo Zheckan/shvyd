@@ -2,6 +2,7 @@ import {
   getLanguage,
   languageLabel,
   languageTitle,
+  PROVIDER_NAMES,
   supportedLanguages,
   supportsLanguage,
   type Language,
@@ -250,7 +251,7 @@ export function mountSettingsPreview(container: HTMLElement) {
     translation.dir = SAMPLES[target]
       ? (getLanguage(target)?.direction ?? 'ltr')
       : 'ltr'
-    caption.textContent = `${preferences.provider === 'azure' ? 'Azure' : 'DeepL'} · ${preferences.targetMode === 'fixed' ? 'fixed default' : 'remembers last'} · ${preferences.adaptToPage ? 'matches the page' : 'neutral style'}. Sample only. Click the language to try the menu.`
+    caption.textContent = `${PROVIDER_NAMES[preferences.provider]} · ${preferences.targetMode === 'fixed' ? 'fixed default' : 'remembers last'} · ${preferences.adaptToPage ? 'matches the page' : 'neutral style'}. Sample only. Click the language to try the menu.`
     renderMenu()
   }
 

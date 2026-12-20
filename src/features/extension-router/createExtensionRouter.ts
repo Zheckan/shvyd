@@ -132,6 +132,7 @@ export function createExtensionRouter({
           providers: {
             azure: !!current.azure.key || included,
             deepl: !!current.deepl.key,
+            opencode: !!current.opencode.key,
           },
         }
       },

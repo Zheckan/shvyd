@@ -34,6 +34,21 @@ New API Developer accounts have a total free allowance of 1 million characters. 
 
 References: [API plans](https://support.deepl.com/hc/en-us/articles/360021200939-DeepL-API-plans), [creating and copying keys](https://support.deepl.com/hc/en-us/articles/360020695820-API-key-for-DeepL-API), [quickstart](https://developers.deepl.com/docs/getting-started/quickstart).
 
+## OpenCode Go
+
+1. Sign in to the [OpenCode Console](https://opencode.ai/console), open **Go subscription**, and choose a plan. Go costs $10 a month; Go Plus costs $40.
+2. Open **API keys** from the account menu, click **Create API key**, enter a name, and leave **For** set to **Me**.
+3. Click **Create** and copy the key. It starts with `oc_sk_` and is shown only once.
+4. Paste it into `OPENCODE_GO_API_KEY` for the benchmarks and the playground, or into **Your OpenCode Go API key** in Shvyd settings.
+
+Each model has a monthly allowance in dollars, shown in the Console. Any five hours may use up to 20% of it and any week up to 50%. One request to `deepseek-v4.1-flash-fast` uses about ten times the allowance of the same request to `deepseek-v4.1-flash`.
+
+OpenCode says Go "is designed for OpenCode and other coding agents that produce similar types of requests. Traffic is monitored for abuse that degrades the experience for other users." Translation is not that kind of traffic. Using a Go key in Shvyd may break Go's terms and put the account at risk.
+
+Go passes prompts to the company that runs the chosen model. The Go page lists DeepSeek V4.1 Flash 1214 with zero data retention under an agreement valid through December 31, 2026. Check the page for the model you choose.
+
+References: [Go](https://opencode.ai/docs/go/), [API keys](https://opencode.ai/docs/console/api), [Terms of Use](https://opencode.ai/legal/terms-of-service), [privacy policy](https://opencode.ai/legal/privacy-policy).
+
 ## Cohere
 
 1. Create an account at the [Cohere dashboard](https://dashboard.cohere.com/).

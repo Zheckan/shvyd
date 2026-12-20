@@ -1,4 +1,4 @@
-import type { Provider } from '@/domain/languages/languages'
+import { PROVIDER_NAMES, type Provider } from '@/domain/languages/languages'
 
 /** How a provider can be used right now, given its key field and the relay. */
 export type CredentialAccess =
@@ -13,8 +13,6 @@ type AccessText = {
   summary?: string
 }
 
-const NAMES: Record<Provider, string> = { azure: 'Azure', deepl: 'DeepL' }
-
 export function credentialAccess(
   provider: Provider,
   hasKey: boolean,
@@ -24,7 +22,8 @@ export function credentialAccess(
     return 'own-key'
   }
 
-  if (provider === 'deepl') {
+  // Only Azure has included access; the others work with the person's own key.
+  if (provider !== 'azure') {
     return 'needs-key'
   }
 
@@ -45,7 +44,7 @@ export function accessText(
       return {
         card: 'Using your key',
         status: `${keySaved ? 'Key saved' : 'Key added'} · not verified`,
-        summary: `${NAMES[provider]} · your key`,
+        summary: `${PROVIDER_NAMES[provider]} · your key`,
       }
     case 'included':
       return {

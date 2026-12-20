@@ -15,7 +15,8 @@
   "host_permissions": [
     "https://api.cognitive.microsofttranslator.com/*",
     "https://api-free.deepl.com/*",
-    "https://api.deepl.com/*"
+    "https://api.deepl.com/*",
+    "https://opencode.ai/*"
   ],
   "background": { "service_worker": "background.js" },
   "action": {

@@ -1,9 +1,14 @@
 import {
   isLanguage,
+  PROVIDERS,
   supportsLanguage,
   type Language,
   type Provider,
 } from '@/domain/languages/languages'
+import {
+  DEFAULT_OPENCODE_MODEL,
+  isOpenCodeModelId,
+} from '@/domain/translation/opencode-models'
 import { isRecord } from '@/utils/isRecord'
 
 export type Preferences = {
@@ -32,6 +37,8 @@ export type Settings = Preferences & {
     key: string
     endpoint: 'https://api-free.deepl.com' | 'https://api.deepl.com'
   }
+  /** A listed model ID or any other model the person's Go plan offers. */
+  opencode: { key: string; model: string }
 }
 
 export type SettingsView = Settings & { managedAzureAvailable: boolean }
@@ -48,10 +55,11 @@ export const DEFAULT_SETTINGS: Settings = {
   compactButton: true,
   azure: { key: '', region: '' },
   deepl: { key: '', endpoint: 'https://api-free.deepl.com' },
+  opencode: { key: '', model: DEFAULT_OPENCODE_MODEL },
 }
 
 export function isProvider(value: unknown): value is Provider {
-  return value === 'azure' || value === 'deepl'
+  return PROVIDERS.some((provider) => provider === value)
 }
 
 export function parsePreferences(value: unknown): Preferences {
@@ -149,9 +157,21 @@ export function parseSettings(value: unknown): Settings {
     throw new Error('Choose an official DeepL endpoint.')
   }
 
+  // Settings saved before OpenCode Go was added have no record for it.
+  const opencode = value.opencode ?? DEFAULT_SETTINGS.opencode
+
+  if (!isRecord(opencode) || !isOpenCodeModelId(opencode.model)) {
+    throw new Error(
+      'Check the OpenCode Go model ID. Use letters, digits, dots, dashes or underscores.'
+    )
+  }
+
   const deeplKey = credential(value.deepl.key)
+  const opencodeKey = credential(opencode.key)
+  // A provider that needs a key falls back to Azure until it has one.
   const provider =
-    preferences.provider === 'deepl' && !deeplKey
+    (preferences.provider === 'deepl' && !deeplKey) ||
+    (preferences.provider === 'opencode' && !opencodeKey)
       ? 'azure'
       : preferences.provider
 
@@ -165,6 +185,7 @@ export function parseSettings(value: unknown): Settings {
           : value.azure.region.toLowerCase(),
     },
     deepl: { key: deeplKey, endpoint: value.deepl.endpoint },
+    opencode: { key: opencodeKey, model: opencode.model },
   }
 }
 
@@ -181,6 +202,7 @@ export function migrateUserSettings(value: unknown): Settings {
     provider: 'azure',
     azure: { key: '', region: '' },
     deepl: { key: '', endpoint: settings.deepl.endpoint },
+    opencode: { key: '', model: settings.opencode.model },
   })
 }
 
@@ -223,6 +245,10 @@ export function settingsFromEnv(
       endpoint: (
         values.DEEPL_API_ENDPOINT ?? 'https://api-free.deepl.com'
       ).replace(/\/$/, ''),
+    },
+    opencode: {
+      key: values.OPENCODE_GO_API_KEY ?? '',
+      model: DEFAULT_OPENCODE_MODEL,
     },
   })
 }

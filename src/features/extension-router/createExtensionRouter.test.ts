@@ -188,7 +188,7 @@ describe('toolbar menu', () => {
       ok: true,
       data: {
         preferences: { provider: 'azure', popupAnchor: 'cursor' },
-        providers: { azure: false, deepl: false },
+        providers: { azure: false, deepl: false, opencode: false },
       },
     })
     expect(JSON.stringify(reply)).not.toContain('key')

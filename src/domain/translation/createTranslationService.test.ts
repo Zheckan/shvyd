@@ -838,3 +838,295 @@ describe('included Azure access', () => {
     ).rejects.toMatchObject({ code: 'authentication' })
   })
 })
+
+describe('OpenCode Go', () => {
+  const opencode = (model: string): Settings => ({
+    ...DEFAULT_SETTINGS,
+    provider: 'opencode',
+    opencode: { key: 'go-key', model },
+  })
+
+  function chatReply(content: string, finish = 'stop') {
+    return Response.json({
+      choices: [{ message: { content }, finish_reason: finish }],
+    })
+  }
+
+  test('sends the benchmarked prompt to the chat endpoint with reasoning off', async () => {
+    const requests: Request[] = []
+    const service = createTranslationService({
+      readSettings: async () => opencode('deepseek-v4.1-flash-fast'),
+      fetcher: async (input, init) => {
+        requests.push(new Request(input, init))
+        return chatReply('Відкрийте налаштування.')
+      },
+    })
+
+    expect(
+      await service.translate({ text: 'Open the settings.', target: 'uk' })
+    ).toMatchObject({
+      text: 'Відкрийте налаштування.',
+      provider: 'opencode',
+      format: 'plain',
+    })
+
+    const request = requests[0]
+    expect(request?.url).toBe(
+      'https://opencode.ai/inference/go/openai/v1/chat/completions'
+    )
+    expect(request?.headers.get('Authorization')).toBe('Bearer go-key')
+    expect(await request?.json()).toEqual({
+      model: 'deepseek-v4.1-flash-fast',
+      temperature: 0,
+      max_tokens: 1024,
+      thinking: { type: 'disabled' },
+      messages: [
+        {
+          role: 'user',
+          content:
+            'Translate everything that follows into Ukrainian. Return only the translation, without commentary:\n\nOpen the settings.',
+        },
+      ],
+    })
+  })
+
+  test('every request carries one stable Go session ID for routing and caching', async () => {
+    const sessions: (string | null)[] = []
+    const service = createTranslationService({
+      readSettings: async () => opencode('deepseek-v4.1-flash-fast'),
+      fetcher: async (input, init) => {
+        sessions.push(
+          new Request(input, init).headers.get('x-opencode-session')
+        )
+        return chatReply('Привіт')
+      },
+    })
+
+    await service.translate({ text: 'Hello', target: 'uk' })
+    await service.translate({ text: 'Goodbye', target: 'uk' })
+
+    expect(sessions[0]).toMatch(/^ses_[0-9a-f]{32}$/)
+    expect(sessions[1]).toBe(sessions[0])
+  })
+
+  test('Qwen uses the Messages endpoint and ignores thinking blocks', async () => {
+    const requests: Request[] = []
+    const service = createTranslationService({
+      readSettings: async () => opencode('qwen3.8-flash'),
+      fetcher: async (input, init) => {
+        requests.push(new Request(input, init))
+        return Response.json({
+          content: [
+            { type: 'thinking', thinking: 'The user wants…' },
+            { type: 'text', text: 'Зберегти' },
+          ],
+          stop_reason: 'end_turn',
+        })
+      },
+    })
+
+    expect(
+      await service.translate({ text: 'Save', target: 'uk' })
+    ).toMatchObject({ text: 'Зберегти' })
+
+    const request = requests[0]
+    expect(request?.url).toBe(
+      'https://opencode.ai/inference/go/anthropic/v1/messages'
+    )
+    expect(request?.headers.get('x-api-key')).toBe('go-key')
+    expect(request?.headers.get('anthropic-version')).toBe('2023-06-01')
+    expect(request?.headers.get('Authorization')).toBeNull()
+    expect(await request?.json()).toMatchObject({
+      model: 'qwen3.8-flash',
+      thinking: { type: 'disabled' },
+    })
+  })
+
+  test('a custom model ID goes to the chat endpoint with no model-specific fields', async () => {
+    const requests: Request[] = []
+    const service = createTranslationService({
+      readSettings: async () => opencode('minimax-m3.1-flash'),
+      fetcher: async (input, init) => {
+        requests.push(new Request(input, init))
+        return chatReply('Привіт')
+      },
+    })
+
+    await service.translate({ text: 'Hello', target: 'uk' })
+
+    const body = await requests[0]?.json()
+    expect(body.model).toBe('minimax-m3.1-flash')
+    expect(body).not.toHaveProperty('thinking')
+    expect(body).not.toHaveProperty('reasoning_effort')
+  })
+
+  test('names any catalog language in the prompt, including ones Azure and DeepL lack', async () => {
+    const requests: Request[] = []
+    const service = createTranslationService({
+      readSettings: async () => opencode('deepseek-v4.1-flash'),
+      fetcher: async (input, init) => {
+        requests.push(new Request(input, init))
+        return chatReply('Hello')
+      },
+    })
+
+    await service.translate({ text: 'Привіт', target: 'en-us' })
+
+    const body = await requests[0]?.json()
+    expect(body.messages[0].content).toStartWith(
+      'Translate everything that follows into English (American).'
+    )
+  })
+
+  test('asks the model to keep markup for formatted selections', async () => {
+    const requests: Request[] = []
+    const service = createTranslationService({
+      readSettings: async () => opencode('deepseek-v4.1-flash-fast'),
+      fetcher: async (input, init) => {
+        requests.push(new Request(input, init))
+        return chatReply('<p>Привіт.</p><p>Другий абзац.</p>')
+      },
+    })
+
+    expect(
+      await service.translate({
+        text: '<p>Hello.</p><p>Second paragraph.</p>',
+        format: 'html',
+        target: 'uk',
+      })
+    ).toMatchObject({ format: 'html' })
+
+    const body = await requests[0]?.json()
+    expect(body.messages[0].content).toBe(
+      'Translate the text in the following HTML into Ukrainian. Keep every tag exactly as it is. Return only the translated HTML, without commentary:\n\n<p>Hello.</p><p>Second paragraph.</p>'
+    )
+  })
+
+  test('a translation cut off by the output limit is an error, not a partial result', async () => {
+    const service = createTranslationService({
+      readSettings: async () => opencode('deepseek-v4.1-flash'),
+      fetcher: async () => chatReply('Частковий переклад', 'length'),
+    })
+
+    await expect(
+      service.translate({ text: 'A long text', target: 'uk' })
+    ).rejects.toMatchObject({ code: 'provider' })
+  })
+
+  test('an answer with only reasoning and no translation is unreadable', async () => {
+    const service = createTranslationService({
+      readSettings: async () => opencode('deepseek-v4.1-flash'),
+      fetcher: async () =>
+        Response.json({
+          choices: [
+            {
+              message: { content: '', reasoning_content: 'Thinking…' },
+              finish_reason: 'stop',
+            },
+          ],
+        }),
+    })
+
+    await expect(
+      service.translate({ text: 'Hello', target: 'uk' })
+    ).rejects.toMatchObject({ code: 'provider' })
+  })
+
+  test('a model Go does not offer points to the model setting, not the key', async () => {
+    const service = createTranslationService({
+      readSettings: async () => opencode('deepseek-v4-flash'),
+      fetcher: async () =>
+        Response.json(
+          { error: { message: "Model deepseek-v4-flash isn't included" } },
+          { status: 400 }
+        ),
+    })
+
+    await expect(
+      service.translate({ text: 'Hello', target: 'uk' })
+    ).rejects.toMatchObject({
+      code: 'configuration',
+      message:
+        'OpenCode Go did not accept this model. Choose another model in Shvyd settings.',
+    })
+  })
+
+  test('a rejected request that is not about the model is a provider error', async () => {
+    const service = createTranslationService({
+      readSettings: async () => opencode('deepseek-v4.1-flash'),
+      fetcher: async () =>
+        Response.json(
+          { error: { type: 'MissingSessionID', message: 'private detail' } },
+          { status: 400 }
+        ),
+    })
+
+    await expect(
+      service.translate({ text: 'Hello', target: 'uk' })
+    ).rejects.toMatchObject({
+      code: 'provider',
+      message: 'OpenCode Go could not handle this request. Try again.',
+    })
+  })
+
+  test('an exhausted Go allowance is a quota error', async () => {
+    const service = createTranslationService({
+      readSettings: async () => opencode('deepseek-v4.1-flash'),
+      fetcher: async () => new Response('limit', { status: 402 }),
+    })
+
+    await expect(
+      service.translate({ text: 'Hello', target: 'uk' })
+    ).rejects.toMatchObject({ code: 'quota' })
+  })
+
+  test('language models get a longer deadline than translation APIs', async () => {
+    const service = createTranslationService({
+      requestTimeoutMs: 10,
+      llmTimeoutMs: 200,
+      readSettings: async () => opencode('deepseek-v4.1-flash'),
+      fetcher: async () => {
+        await Bun.sleep(40)
+        return chatReply('Привіт')
+      },
+    })
+
+    expect(
+      await service.translate({ text: 'Hello', target: 'uk' })
+    ).toMatchObject({ text: 'Привіт' })
+  })
+
+  test('changing the model cannot reuse a translation from the previous model', async () => {
+    let settings = opencode('deepseek-v4.1-flash')
+    let calls = 0
+    const service = createTranslationService({
+      readSettings: async () => settings,
+      fetcher: async () => chatReply(`Привіт ${++calls}`),
+    })
+
+    await service.translate({ text: 'Hello', target: 'uk' })
+    settings = opencode('deepseek-v4.1-flash-fast')
+    expect(
+      await service.translate({ text: 'Hello', target: 'uk' })
+    ).toMatchObject({ text: 'Привіт 2', cached: false })
+  })
+
+  test('without a key, nothing is sent', async () => {
+    let sent = false
+    const service = createTranslationService({
+      readSettings: async () => ({
+        ...DEFAULT_SETTINGS,
+        opencode: { key: '', model: 'deepseek-v4.1-flash-fast' },
+      }),
+      fetcher: async () => {
+        sent = true
+        return chatReply('Привіт')
+      },
+    })
+
+    await expect(
+      service.translate({ text: 'Hello', target: 'uk', provider: 'opencode' })
+    ).rejects.toMatchObject({ code: 'configuration' })
+    expect(sent).toBe(false)
+  })
+})

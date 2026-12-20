@@ -1,4 +1,9 @@
 import {
+  PROVIDER_NAMES,
+  PROVIDERS,
+  type Provider,
+} from '@/domain/languages/languages'
+import {
   isProvider,
   parseSettings,
   parseSettingsView,
@@ -6,6 +11,10 @@ import {
   settingsFromEnv,
   type Settings,
 } from '@/domain/settings/settings'
+import {
+  isOpenCodeModelId,
+  OPENCODE_MODELS,
+} from '@/domain/translation/opencode-models'
 import { parseConnectionResult } from '@/domain/translation/testConnection'
 import { unwrapResponse } from '@/domain/translation/translation-client'
 import { mountLanguageSettings } from '@/features/language-settings/mountLanguageSettings'
@@ -17,6 +26,7 @@ import {
   canTranslate,
   credentialAccess,
 } from './logic/credentialAccess'
+import { openCodeModelFacts } from './logic/openCodeModelFacts'
 import { mountSettingsPreview } from './mountSettingsPreview'
 import {
   applyTheme,
@@ -25,6 +35,45 @@ import {
   type Theme,
 } from '@/ui/savedTheme'
 import { requireIn } from '@/utils/requireIn'
+
+/** Which provider a credential field belongs to, from its name. */
+function fieldProvider(name: string): Provider {
+  if (name.startsWith('azure')) {
+    return 'azure'
+  }
+
+  if (name.startsWith('deepl')) {
+    return 'deepl'
+  }
+
+  return 'opencode'
+}
+
+/** One radio choice per listed model, with its measured speed and accuracy. */
+function modelChoice(
+  model: (typeof OPENCODE_MODELS)[number]
+): HTMLLabelElement {
+  const label = document.createElement('label')
+  label.className = 'model-choice'
+  const radio = document.createElement('input')
+  radio.type = 'radio'
+  radio.name = 'opencodeModel'
+  radio.value = model.id
+  const text = document.createElement('span')
+  const name = document.createElement('strong')
+  name.textContent = model.name
+  text.append(name)
+
+  for (const line of openCodeModelFacts(model.benchmark)) {
+    const fact = document.createElement('small')
+    fact.textContent = line
+    text.append(fact)
+  }
+
+  label.append(radio, text)
+
+  return label
+}
 
 export function mountSettingsPage(
   send: (request: unknown) => Promise<unknown>,
@@ -50,7 +99,11 @@ export function mountSettingsPage(
   /** The form as last loaded or saved; only fields edited since then are sent. */
   let base: Settings | undefined
   /** Each connection test takes a ticket; only the latest may report. */
-  const testRuns = { azure: 0, deepl: 0 }
+  const testRuns: Record<Provider, number> = { azure: 0, deepl: 0, opencode: 0 }
+  const models = required('#opencode-models', HTMLDivElement)
+  models.prepend(...OPENCODE_MODELS.map(modelChoice))
+  required('#custom-model-facts', HTMLElement).textContent =
+    openCodeModelFacts(undefined).join(' ')
 
   async function call(request: unknown): Promise<unknown> {
     return unwrapResponse(await send(request))
@@ -134,6 +187,12 @@ export function mountSettingsPage(
     input('azureRegion').value = settings.azure.region
     input('deeplKey').value = settings.deepl.key
     selectRadio('deeplEndpoint', settings.deepl.endpoint)
+    input('opencodeKey').value = settings.opencode.key
+    const listed = OPENCODE_MODELS.some(
+      (model) => model.id === settings.opencode.model
+    )
+    selectRadio('opencodeModel', listed ? settings.opencode.model : 'custom')
+    input('opencodeCustomModel').value = listed ? '' : settings.opencode.model
     updateKeyLabels()
     preview.update(publicPreferences(settings))
   }
@@ -150,13 +209,22 @@ export function mountSettingsPage(
         region: input('azureRegion').value.trim(),
       },
       deepl: { key: input('deeplKey').value, endpoint: radio('deeplEndpoint') },
+      opencode: { key: input('opencodeKey').value, model: readModel() },
     })
+  }
+
+  function readModel(): string {
+    const choice = radio('opencodeModel')
+
+    return choice === 'custom'
+      ? input('opencodeCustomModel').value.trim()
+      : choice
   }
 
   function updateKeyLabels(): void {
     const labels: string[] = []
 
-    for (const provider of ['azure', 'deepl'] as const) {
+    for (const provider of PROVIDERS) {
       const hasKey = !!input(`${provider}Key`).value.trim()
       const access = credentialAccess(provider, hasKey, managedAzureAvailable)
       const text = accessText(provider, access, saveState.kind === 'saved')
@@ -168,9 +236,11 @@ export function mountSettingsPage(
       required(`[data-test-provider=${provider}]`, HTMLButtonElement).disabled =
         result.dataset.state === 'testing' || !canTranslate(access)
 
-      if (provider === 'deepl') {
-        required('[name=provider][value=deepl]', HTMLInputElement).disabled =
-          !hasKey
+      if (provider !== 'azure') {
+        required(
+          `[name=provider][value=${provider}]`,
+          HTMLInputElement
+        ).disabled = !hasKey
       }
 
       if (!result.dataset.state) {
@@ -199,6 +269,7 @@ export function mountSettingsPage(
       }
       validationError = false
       input('azureRegion').removeAttribute('aria-invalid')
+      input('opencodeCustomModel').removeAttribute('aria-invalid')
       saver.schedule(settings)
       preview.update(publicPreferences(settings))
     } catch (error) {
@@ -211,6 +282,12 @@ export function mountSettingsPage(
       input('azureRegion').setAttribute(
         'aria-invalid',
         String(!/^[a-z0-9-]{0,64}$/i.test(input('azureRegion').value.trim()))
+      )
+      input('opencodeCustomModel').setAttribute(
+        'aria-invalid',
+        String(
+          radio('opencodeModel') === 'custom' && !isOpenCodeModelId(readModel())
+        )
       )
     }
   }
@@ -236,10 +313,15 @@ export function mountSettingsPage(
   }
 
   for (const element of form.querySelectorAll<HTMLInputElement>(
-    '[name=azureKey], [name=azureRegion], [name=deeplKey], [name=deeplEndpoint]'
+    '[name=azureKey], [name=azureRegion], [name=deeplKey], [name=deeplEndpoint], [name=opencodeKey], [name=opencodeModel], [name=opencodeCustomModel]'
   )) {
     element.addEventListener('input', () => {
-      const provider = element.name.startsWith('azure') ? 'azure' : 'deepl'
+      // Typing a model ID chooses it.
+      if (element.name === 'opencodeCustomModel') {
+        selectRadio('opencodeModel', 'custom')
+      }
+
+      const provider = fieldProvider(element.name)
       const result = required(`#${provider}-test-status`, HTMLOutputElement)
       delete result.dataset.state
       changed()
@@ -263,7 +345,7 @@ export function mountSettingsPage(
       button.setAttribute('aria-pressed', String(visible))
       button.setAttribute(
         'aria-label',
-        `${visible ? 'Hide' : 'Show'} ${name === 'azureKey' ? 'Azure' : 'DeepL'} key`
+        `${visible ? 'Hide' : 'Show'} ${PROVIDER_NAMES[fieldProvider(name)]} key`
       )
     })
   }
@@ -347,9 +429,10 @@ export function mountSettingsPage(
         popupAnchor: radio('popupAnchor'),
         azure: imported.azure,
         deepl: imported.deepl,
+        opencode: { key: imported.opencode.key, model: readModel() },
       })
 
-      for (const provider of ['azure', 'deepl']) {
+      for (const provider of PROVIDERS) {
         delete required(`#${provider}-test-status`, HTMLOutputElement).dataset
           .state
       }
