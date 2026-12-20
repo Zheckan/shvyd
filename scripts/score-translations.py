@@ -23,7 +23,7 @@ NAMES = {
     "azure-auto": "Azure",
     "deepl-latency_optimized-auto": "DeepL speed",
     "deepl-quality_optimized-auto": "DeepL quality",
-    "groq-qwen-complete": "Groq Qwen3 32B",
+    "groq-qwen-complete": "Groq Qwen3.8 27B",
     "cohere-north-complete": "Cohere North Small Translate",
     "cohere-r7b-complete": "Cohere Command R7B",
     "cloudflare-m2m100-en": "Cloudflare M2M100",

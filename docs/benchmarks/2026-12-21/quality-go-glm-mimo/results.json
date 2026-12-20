@@ -1,0 +1,6507 @@
+{
+  "metadata": {
+    "started_at": "2026-12-20T23:28:53.254903+00:00",
+    "pair": "en->uk",
+    "rounds": 5,
+    "endpoint": "https://opencode.ai/zen/go/v1/chat/completions",
+    "model_endpoints": {
+      "glm-5.3-flash": "https://opencode.ai/zen/go/v1/chat/completions",
+      "mimo-v2.6-flash": "https://opencode.ai/zen/go/v1/chat/completions"
+    },
+    "route": "go",
+    "smoke_only": false,
+    "wire_models": [
+      "glm-5.3-flash",
+      "mimo-v2.6-flash"
+    ],
+    "models": {
+      "glm-5.3-flash": {
+        "reasoning_effort": "low"
+      },
+      "mimo-v2.6-flash": {
+        "thinking": {
+          "type": "disabled"
+        }
+      }
+    },
+    "purpose": "Internal model evaluation; Go documents coding-agent traffic, not a general translation service",
+    "transport": "Python http.client HTTP/1.1",
+    "one_request_at_a_time": true,
+    "local_cache": false,
+    "provider_caching": "uncontrolled; session stable for each input across rounds",
+    "retries": 0,
+    "seed": 42,
+    "go_minimum_start_interval_seconds": 2,
+    "max_tokens": 4096,
+    "temperature": 0,
+    "input_file": "docs/benchmarks/inputs-quality-en-uk.json",
+    "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+    "harness_sha256": "f30c64c4510ef6763d5d3b56ccb02d70580398bd069331ebe9309e087fda39cf",
+    "completed_at": "2026-12-20T23:34:25.366835+00:00",
+    "comparison_complete": true
+  },
+  "inputs": [
+    {
+      "id": "word-bank",
+      "size": "word",
+      "text": "bank",
+      "reference": "банк",
+      "expect": [
+        [
+          "банк",
+          "берег"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "word-save",
+      "size": "word",
+      "text": "Save",
+      "reference": "Зберегти",
+      "expect": [
+        [
+          "збер"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "short-saved",
+      "size": "short",
+      "text": "Your changes have been saved.",
+      "reference": "Ваші зміни збережено.",
+      "expect": [
+        [
+          "збережен"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "idiom-blue",
+      "size": "short",
+      "text": "I am feeling blue.",
+      "reference": "Мені сумно.",
+      "expect": [
+        [
+          "сум",
+          "пригніч",
+          "смут",
+          "журб",
+          "туж",
+          "туг",
+          "депрес",
+          "невесел",
+          "засмуч",
+          "хандр",
+          "кепськ",
+          "не в настрої"
+        ]
+      ],
+      "avoid": [
+        "синь",
+        "синій",
+        "синя",
+        "синім",
+        "блакит",
+        "голуб"
+      ]
+    },
+    {
+      "id": "idiom-beans",
+      "size": "short",
+      "text": "He eventually spilled the beans.",
+      "reference": "Зрештою він проговорився.",
+      "expect": [
+        [
+          "розповів",
+          "проговори",
+          "вибовка",
+          "розбовка",
+          "розкри",
+          "зізна",
+          "видав",
+          "виказа",
+          "таємниц",
+          "секрет",
+          "правд",
+          "прохопи",
+          "вибалака"
+        ]
+      ],
+      "avoid": [
+        "боб",
+        "квасол",
+        "розсипа",
+        "просипа",
+        "пролив",
+        "розлив"
+      ]
+    },
+    {
+      "id": "idiom-arm",
+      "size": "short",
+      "text": "It costs an arm and a leg.",
+      "reference": "Це коштує шалених грошей.",
+      "expect": [
+        [
+          "дорог",
+          "статк",
+          "шален",
+          "купу грошей",
+          "капітал",
+          "захмарн",
+          "космічн",
+          "величезн",
+          "безбожн",
+          "цілого майна"
+        ]
+      ],
+      "avoid": [
+        "рук",
+        "ног"
+      ]
+    },
+    {
+      "id": "river-bank",
+      "size": "short",
+      "text": "The river bank is steep.",
+      "reference": "Берег річки крутий.",
+      "expect": [
+        [
+          "берег"
+        ]
+      ],
+      "avoid": [
+        "банк"
+      ]
+    },
+    {
+      "id": "tech-race",
+      "size": "sentence",
+      "text": "The patch addresses a race condition in the background worker.",
+      "reference": "Патч усуває стан гонитви у фоновому обробнику.",
+      "expect": [
+        [
+          "гонк",
+          "гонитв",
+          "змаган",
+          "race condition"
+        ]
+      ],
+      "avoid": [
+        "расов",
+        "перегон"
+      ]
+    },
+    {
+      "id": "negation",
+      "size": "sentence",
+      "text": "Do not close the browser until the download is finished.",
+      "reference": "Не закривайте браузер, доки завантаження не завершиться.",
+      "expect": [
+        [
+          "не закрива",
+          "не закрийте"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "numbers-url",
+      "size": "sentence",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "reference": "Версію 2.4.1 випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+      "expect": [
+        [
+          "2.4.1"
+        ],
+        [
+          "3 берез"
+        ],
+        [
+          "2026"
+        ],
+        [
+          "12 "
+        ],
+        [
+          "https://example.com/notes"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "names",
+      "size": "short",
+      "text": "Shvyd works in Chrome and Edge.",
+      "reference": "Shvyd працює в Chrome та Edge.",
+      "expect": [
+        [
+          "shvyd",
+          "швид"
+        ],
+        [
+          "chrome",
+          "хром"
+        ],
+        [
+          "edge",
+          "едж"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "sentence-1",
+      "size": "sentence",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "reference": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено до наступного відкриття браузера.",
+      "expect": [
+        [
+          "мов"
+        ],
+        [
+          "меню"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "paragraph-1",
+      "size": "paragraph",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "reference": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір до наступного сеансу. Щоб закрити панель, натисніть Escape або клацніть за її межами. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не скасовуючи виділення.",
+      "expect": [
+        [
+          "кнопк"
+        ],
+        [
+          "панел"
+        ],
+        [
+          "escape",
+          "esc"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    }
+  ],
+  "samples": [
+    {
+      "started_at": "2026-12-20T23:28:53.255409+00:00",
+      "ok": true,
+      "first_text_ms": 1163.419,
+      "protocol": "HTTP/1.1",
+      "translation": "Мені сумно.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 32,
+        "completion_tokens": 7,
+        "total_tokens": 39,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.3e-06,
+          "allowance": 8.3e-06,
+          "tokens": {
+            "input": 32,
+            "output": 7,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1162.775,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": false,
+      "milliseconds": 1385.585,
+      "variant": "go-glm-5.3-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "cold-first",
+      "round": -1
+    },
+    {
+      "started_at": "2026-12-20T23:28:55.255628+00:00",
+      "ok": true,
+      "first_text_ms": 1066.783,
+      "protocol": "HTTP/1.1",
+      "translation": "Мені сумно.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 7,
+        "total_tokens": 36,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 6.02e-06,
+          "allowance": 6.02e-06,
+          "tokens": {
+            "input": 29,
+            "output": 7,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1066.362,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": false,
+      "milliseconds": 1303.742,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "cold-first",
+      "round": -1
+    },
+    {
+      "started_at": "2026-12-20T23:28:57.255707+00:00",
+      "ok": true,
+      "first_text_ms": 1328.216,
+      "protocol": "HTTP/1.1",
+      "translation": "Мене огортає смуток.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 12,
+        "total_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 7.42e-06,
+          "allowance": 7.42e-06,
+          "tokens": {
+            "input": 29,
+            "output": 12,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1327.758,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1967.634,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:28:59.255828+00:00",
+      "ok": true,
+      "first_text_ms": 839.319,
+      "protocol": "HTTP/1.1",
+      "translation": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється маленька кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеним варіантом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи вашого виділення.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 189,
+        "total_tokens": 315,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.0001134,
+          "allowance": 0.0001134,
+          "tokens": {
+            "input": 126,
+            "output": 189,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 839.17,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 4067.377,
+      "variant": "go-glm-5.3-flash",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "input_id": "paragraph-1",
+      "size": "paragraph",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:03.327520+00:00",
+      "ok": true,
+      "first_text_ms": 684.54,
+      "protocol": "HTTP/1.1",
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; див. https://example.com/notes.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 45,
+        "total_tokens": 102,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 3.105e-05,
+          "allowance": 3.105e-05,
+          "tokens": {
+            "input": 57,
+            "output": 45,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 684.041,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1503.531,
+      "variant": "go-glm-5.3-flash",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "input_id": "numbers-url",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:05.327704+00:00",
+      "ok": true,
+      "first_text_ms": 898.46,
+      "protocol": "HTTP/1.1",
+      "translation": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам'ятає ваш вибір для наступної сесії. Натисніть Escape або клацніть за межами панелі, щоб її закрити. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не втративши ваше виділення.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 123,
+        "completion_tokens": 259,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.974e-05,
+          "allowance": 8.974e-05,
+          "tokens": {
+            "input": 123,
+            "output": 259,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 898.157,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 7249.953,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "input_id": "paragraph-1",
+      "size": "paragraph",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:12.582119+00:00",
+      "ok": true,
+      "first_text_ms": 911.094,
+      "protocol": "HTTP/1.1",
+      "translation": "Берег річки крутій.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 12,
+        "total_tokens": 42,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 7.56e-06,
+          "allowance": 7.56e-06,
+          "tokens": {
+            "input": 30,
+            "output": 12,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 909.301,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1227.207,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "input_id": "river-bank",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:14.582337+00:00",
+      "ok": true,
+      "first_text_ms": 793.972,
+      "protocol": "HTTP/1.1",
+      "translation": "Берег річки крутий.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 10,
+        "total_tokens": 43,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 9.95e-06,
+          "allowance": 9.95e-06,
+          "tokens": {
+            "input": 33,
+            "output": 10,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 793.504,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 896.834,
+      "variant": "go-glm-5.3-flash",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "input_id": "river-bank",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:16.582552+00:00",
+      "ok": true,
+      "first_text_ms": 667.204,
+      "protocol": "HTTP/1.1",
+      "translation": "Це коштує дуже дорого. (Дослівно: «Це коштує руку й ногу».)",
+      "reasoning_characters": 18,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 33,
+        "total_tokens": 68,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.175e-05,
+          "allowance": 2.175e-05,
+          "tokens": {
+            "input": 35,
+            "output": 33,
+            "reasoning": 4,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 307.215,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1294.666,
+      "variant": "go-glm-5.3-flash",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "input_id": "idiom-arm",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:18.582768+00:00",
+      "ok": true,
+      "first_text_ms": 1228.783,
+      "protocol": "HTTP/1.1",
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "reasoning_characters": 43,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 25,
+        "total_tokens": 61,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 13
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.79e-05,
+          "allowance": 1.79e-05,
+          "tokens": {
+            "input": 36,
+            "output": 25,
+            "reasoning": 13,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 872.883,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1335.226,
+      "variant": "go-glm-5.3-flash",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "input_id": "names",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:20.582896+00:00",
+      "ok": true,
+      "first_text_ms": 1276.929,
+      "protocol": "HTTP/1.1",
+      "translation": "Ваші зміни збережено.",
+      "reasoning_characters": 78,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 30,
+        "total_tokens": 58,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 17
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.232e-05,
+          "allowance": 1.232e-05,
+          "tokens": {
+            "input": 28,
+            "output": 30,
+            "reasoning": 17,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 960.926,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1500.122,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "input_id": "short-saved",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:22.583005+00:00",
+      "ok": true,
+      "first_text_ms": 1636.346,
+      "protocol": "HTTP/1.1",
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; див. https://example.com/notes.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 55,
+        "total_tokens": 112,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.338e-05,
+          "allowance": 2.338e-05,
+          "tokens": {
+            "input": 57,
+            "output": 55,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1636.223,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2438.141,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "input_id": "numbers-url",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:25.026117+00:00",
+      "ok": true,
+      "first_text_ms": 997.42,
+      "protocol": "HTTP/1.1",
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 32,
+        "total_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.35e-05,
+          "allowance": 2.35e-05,
+          "tokens": {
+            "input": 50,
+            "output": 32,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 997.223,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1533.333,
+      "variant": "go-glm-5.3-flash",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "input_id": "sentence-1",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:27.026260+00:00",
+      "ok": true,
+      "first_text_ms": 5155.929,
+      "protocol": "HTTP/1.1",
+      "translation": "Це коштує цілого статка.",
+      "reasoning_characters": 391,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 142,
+        "total_tokens": 172,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 126
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 4.396e-05,
+          "allowance": 4.396e-05,
+          "tokens": {
+            "input": 30,
+            "output": 142,
+            "reasoning": 126,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1398.151,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 5339.788,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "input_id": "idiom-arm",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:32.371786+00:00",
+      "ok": true,
+      "first_text_ms": 586.138,
+      "protocol": "HTTP/1.1",
+      "translation": "Зберегти",
+      "reasoning_characters": 30,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 13,
+        "total_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.07e-05,
+          "allowance": 1.07e-05,
+          "tokens": {
+            "input": 28,
+            "output": 13,
+            "reasoning": 7,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 312.165,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 615.449,
+      "variant": "go-glm-5.3-flash",
+      "text": "Save",
+      "characters": 4,
+      "input_id": "word-save",
+      "size": "word",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:34.371910+00:00",
+      "ok": true,
+      "first_text_ms": 1233.468,
+      "protocol": "HTTP/1.1",
+      "translation": "Зберегти",
+      "reasoning_characters": 53,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 19,
+        "total_tokens": 42,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 13
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.54e-06,
+          "allowance": 8.54e-06,
+          "tokens": {
+            "input": 23,
+            "output": 19,
+            "reasoning": 13,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 970.244,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1411.643,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Save",
+      "characters": 4,
+      "input_id": "word-save",
+      "size": "word",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:36.372054+00:00",
+      "ok": true,
+      "first_text_ms": 1183.851,
+      "protocol": "HTTP/1.1",
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 15,
+        "total_tokens": 48,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.82e-06,
+          "allowance": 8.82e-06,
+          "tokens": {
+            "input": 33,
+            "output": 15,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1061.996,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1673.678,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "input_id": "names",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:38.372189+00:00",
+      "ok": true,
+      "first_text_ms": 1124.278,
+      "protocol": "HTTP/1.1",
+      "translation": "банк",
+      "reasoning_characters": 40,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 13,
+        "total_tokens": 36,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 10
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 6.86e-06,
+          "allowance": 6.86e-06,
+          "tokens": {
+            "input": 23,
+            "output": 13,
+            "reasoning": 10,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 872.082,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1195.876,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "bank",
+      "characters": 4,
+      "input_id": "word-bank",
+      "size": "word",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:40.372287+00:00",
+      "ok": true,
+      "first_text_ms": 543.568,
+      "protocol": "HTTP/1.1",
+      "translation": "Ваші зміни збережено.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 11,
+        "total_tokens": 44,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.045e-05,
+          "allowance": 1.045e-05,
+          "tokens": {
+            "input": 33,
+            "output": 11,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 543.157,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 779.804,
+      "variant": "go-glm-5.3-flash",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "input_id": "short-saved",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:42.372527+00:00",
+      "ok": true,
+      "first_text_ms": 962.334,
+      "protocol": "HTTP/1.1",
+      "translation": "Він зрештою все розповів.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 15,
+        "total_tokens": 45,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.4e-06,
+          "allowance": 8.4e-06,
+          "tokens": {
+            "input": 30,
+            "output": 15,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 961.793,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1545.117,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "input_id": "idiom-beans",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:44.372680+00:00",
+      "ok": true,
+      "first_text_ms": 1720.812,
+      "protocol": "HTTP/1.1",
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 48,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.002e-05,
+          "allowance": 2.002e-05,
+          "tokens": {
+            "input": 47,
+            "output": 48,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 891.367,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2193.153,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "input_id": "sentence-1",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:46.569093+00:00",
+      "ok": true,
+      "first_text_ms": 599.697,
+      "protocol": "HTTP/1.1",
+      "translation": "Зрештою він видав усю правду.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 14,
+        "total_tokens": 47,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.195e-05,
+          "allowance": 1.195e-05,
+          "tokens": {
+            "input": 33,
+            "output": 14,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 599.239,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 841.449,
+      "variant": "go-glm-5.3-flash",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "input_id": "idiom-beans",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:48.569421+00:00",
+      "ok": true,
+      "first_text_ms": 1373.873,
+      "protocol": "HTTP/1.1",
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 25,
+        "total_tokens": 60,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.19e-05,
+          "allowance": 1.19e-05,
+          "tokens": {
+            "input": 35,
+            "output": 25,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1373.599,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2044.091,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "input_id": "negation",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:50.621145+00:00",
+      "ok": true,
+      "first_text_ms": 995.81,
+      "protocol": "HTTP/1.1",
+      "translation": "Патч усуває стан гонки у фоновому робочому процесі.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 21,
+        "total_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.62e-05,
+          "allowance": 1.62e-05,
+          "tokens": {
+            "input": 38,
+            "output": 21,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 995.319,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1404.435,
+      "variant": "go-glm-5.3-flash",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "input_id": "tech-race",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:52.621397+00:00",
+      "ok": true,
+      "first_text_ms": 564.985,
+      "protocol": "HTTP/1.1",
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 19,
+        "total_tokens": 57,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.52e-05,
+          "allowance": 1.52e-05,
+          "tokens": {
+            "input": 38,
+            "output": 19,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 564.699,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 832.629,
+      "variant": "go-glm-5.3-flash",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "input_id": "negation",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:54.621662+00:00",
+      "ok": true,
+      "first_text_ms": 1180.939,
+      "protocol": "HTTP/1.1",
+      "translation": "банк",
+      "reasoning_characters": 47,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 16,
+        "total_tokens": 44,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.22e-05,
+          "allowance": 1.22e-05,
+          "tokens": {
+            "input": 28,
+            "output": 16,
+            "reasoning": 12,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 604.047,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1181.057,
+      "variant": "go-glm-5.3-flash",
+      "text": "bank",
+      "characters": 4,
+      "input_id": "word-bank",
+      "size": "word",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:56.621779+00:00",
+      "ok": true,
+      "first_text_ms": 1575.868,
+      "protocol": "HTTP/1.1",
+      "translation": "Мені сумно.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 32,
+        "completion_tokens": 7,
+        "total_tokens": 39,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.3e-06,
+          "allowance": 8.3e-06,
+          "tokens": {
+            "input": 32,
+            "output": 7,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1575.4,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1694.046,
+      "variant": "go-glm-5.3-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:29:58.621888+00:00",
+      "ok": true,
+      "first_text_ms": 1709.952,
+      "protocol": "HTTP/1.1",
+      "translation": "Виправлення усуває гонку даних у фоновому працівникові.",
+      "reasoning_characters": 73,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 42,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 14
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.638e-05,
+          "allowance": 1.638e-05,
+          "tokens": {
+            "input": 33,
+            "output": 42,
+            "reasoning": 14,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1488.804,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2448.198,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "input_id": "tech-race",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 0
+    },
+    {
+      "started_at": "2026-12-20T23:30:01.078826+00:00",
+      "ok": true,
+      "first_text_ms": 885.463,
+      "protocol": "HTTP/1.1",
+      "translation": "Ваші зміни збережено.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 11,
+        "total_tokens": 44,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.045e-05,
+          "allowance": 1.045e-05,
+          "tokens": {
+            "input": 33,
+            "output": 11,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 881.763,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1089.745,
+      "variant": "go-glm-5.3-flash",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "input_id": "short-saved",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:03.078969+00:00",
+      "ok": true,
+      "first_text_ms": 1336.924,
+      "protocol": "HTTP/1.1",
+      "translation": "Не закривайте браузер, доки завантаження не буде завершено.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 27,
+        "total_tokens": 62,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.246e-05,
+          "allowance": 1.246e-05,
+          "tokens": {
+            "input": 35,
+            "output": 27,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1336.813,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2345.629,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "input_id": "negation",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:05.433713+00:00",
+      "ok": true,
+      "first_text_ms": 991.019,
+      "protocol": "HTTP/1.1",
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється маленька кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи вашого виділення.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 191,
+        "total_tokens": 317,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.0001144,
+          "allowance": 0.0001144,
+          "tokens": {
+            "input": 126,
+            "output": 191,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 990.546,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 4305.147,
+      "variant": "go-glm-5.3-flash",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "input_id": "paragraph-1",
+      "size": "paragraph",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:09.747801+00:00",
+      "ok": true,
+      "first_text_ms": 1076.228,
+      "protocol": "HTTP/1.1",
+      "translation": "Патч усуває стан гонки у фоновому робочому процесі.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 21,
+        "total_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.62e-05,
+          "allowance": 1.62e-05,
+          "tokens": {
+            "input": 38,
+            "output": 21,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1076.101,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1430.891,
+      "variant": "go-glm-5.3-flash",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "input_id": "tech-race",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:11.747975+00:00",
+      "ok": true,
+      "first_text_ms": 1838.0,
+      "protocol": "HTTP/1.1",
+      "translation": "Берег річки крутій.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 12,
+        "total_tokens": 42,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 7.56e-06,
+          "allowance": 7.56e-06,
+          "tokens": {
+            "input": 30,
+            "output": 12,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1837.912,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1845.715,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "input_id": "river-bank",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:13.748167+00:00",
+      "ok": true,
+      "first_text_ms": 1635.887,
+      "protocol": "HTTP/1.1",
+      "translation": "Ваші зміни збережено.",
+      "reasoning_characters": 78,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 30,
+        "total_tokens": 58,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 17
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.232e-05,
+          "allowance": 1.232e-05,
+          "tokens": {
+            "input": 28,
+            "output": 30,
+            "reasoning": 17,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1264.354,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1740.054,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "input_id": "short-saved",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:15.748397+00:00",
+      "ok": true,
+      "first_text_ms": 1335.609,
+      "protocol": "HTTP/1.1",
+      "translation": "Мене огортає смуток.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 12,
+        "total_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 7.42e-06,
+          "allowance": 7.42e-06,
+          "tokens": {
+            "input": 29,
+            "output": 12,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1335.163,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1883.64,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:17.748642+00:00",
+      "ok": true,
+      "first_text_ms": 919.049,
+      "protocol": "HTTP/1.1",
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 15,
+        "total_tokens": 48,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.82e-06,
+          "allowance": 8.82e-06,
+          "tokens": {
+            "input": 33,
+            "output": 15,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 918.629,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1211.741,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "input_id": "names",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:19.748678+00:00",
+      "ok": true,
+      "first_text_ms": 1576.327,
+      "protocol": "HTTP/1.1",
+      "translation": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступної сесії. Натисніть Escape або клацніть за межами панелі, щоб її закрити. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не втративши ваше виділення.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 123,
+        "completion_tokens": 258,
+        "total_tokens": 381,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.946e-05,
+          "allowance": 8.946e-05,
+          "tokens": {
+            "input": 123,
+            "output": 258,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1576.233,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 7723.431,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "input_id": "paragraph-1",
+      "size": "paragraph",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:27.474656+00:00",
+      "ok": true,
+      "first_text_ms": 865.314,
+      "protocol": "HTTP/1.1",
+      "translation": "Версію 2.4.1 було випущено 3 березня 2026 року, і вона виправляє 12 помилок; див. https://example.com/notes.",
+      "reasoning_characters": 10,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 48,
+        "total_tokens": 105,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 3.255e-05,
+          "allowance": 3.255e-05,
+          "tokens": {
+            "input": 57,
+            "output": 48,
+            "reasoning": 2,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 665.448,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1728.094,
+      "variant": "go-glm-5.3-flash",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "input_id": "numbers-url",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:29.474837+00:00",
+      "ok": true,
+      "first_text_ms": 1334.008,
+      "protocol": "HTTP/1.1",
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 32,
+        "total_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.35e-05,
+          "allowance": 2.35e-05,
+          "tokens": {
+            "input": 50,
+            "output": 32,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1333.658,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 2097.187,
+      "variant": "go-glm-5.3-flash",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "input_id": "sentence-1",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:31.574558+00:00",
+      "ok": true,
+      "first_text_ms": 1687.489,
+      "protocol": "HTTP/1.1",
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; див. https://example.com/notes.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 55,
+        "total_tokens": 112,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.338e-05,
+          "allowance": 2.338e-05,
+          "tokens": {
+            "input": 57,
+            "output": 55,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1675.563,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2879.586,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "input_id": "numbers-url",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:34.459141+00:00",
+      "ok": true,
+      "first_text_ms": 1963.668,
+      "protocol": "HTTP/1.1",
+      "translation": "Зберегти",
+      "reasoning_characters": 53,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 19,
+        "total_tokens": 42,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 13
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.54e-06,
+          "allowance": 8.54e-06,
+          "tokens": {
+            "input": 23,
+            "output": 19,
+            "reasoning": 13,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1669.709,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2167.437,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Save",
+      "characters": 4,
+      "input_id": "word-save",
+      "size": "word",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:36.637386+00:00",
+      "ok": true,
+      "first_text_ms": 801.015,
+      "protocol": "HTTP/1.1",
+      "translation": "Він зрештою все розповів.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 15,
+        "total_tokens": 45,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.4e-06,
+          "allowance": 8.4e-06,
+          "tokens": {
+            "input": 30,
+            "output": 15,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 800.58,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1559.315,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "input_id": "idiom-beans",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:38.637569+00:00",
+      "ok": true,
+      "first_text_ms": 953.138,
+      "protocol": "HTTP/1.1",
+      "translation": "Зберегти",
+      "reasoning_characters": 62,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 24,
+        "total_tokens": 52,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 18
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.62e-05,
+          "allowance": 1.62e-05,
+          "tokens": {
+            "input": 28,
+            "output": 24,
+            "reasoning": 18,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 528.27,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1008.328,
+      "variant": "go-glm-5.3-flash",
+      "text": "Save",
+      "characters": 4,
+      "input_id": "word-save",
+      "size": "word",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:40.637884+00:00",
+      "ok": true,
+      "first_text_ms": 1093.506,
+      "protocol": "HTTP/1.1",
+      "translation": "Мені сумно.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 32,
+        "completion_tokens": 7,
+        "total_tokens": 39,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.3e-06,
+          "allowance": 8.3e-06,
+          "tokens": {
+            "input": 32,
+            "output": 7,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1093.118,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1285.058,
+      "variant": "go-glm-5.3-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:42.638082+00:00",
+      "ok": true,
+      "first_text_ms": 1862.82,
+      "protocol": "HTTP/1.1",
+      "translation": "Патч усуває умову гонки у фоновому воркері.",
+      "reasoning_characters": 73,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 39,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 14
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.554e-05,
+          "allowance": 1.554e-05,
+          "tokens": {
+            "input": 33,
+            "output": 39,
+            "reasoning": 14,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1440.909,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2443.077,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "input_id": "tech-race",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:45.092683+00:00",
+      "ok": true,
+      "first_text_ms": 869.105,
+      "protocol": "HTTP/1.1",
+      "translation": "Берег річки крутий.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 10,
+        "total_tokens": 43,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 9.95e-06,
+          "allowance": 9.95e-06,
+          "tokens": {
+            "input": 33,
+            "output": 10,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 868.675,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1092.315,
+      "variant": "go-glm-5.3-flash",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "input_id": "river-bank",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:47.092823+00:00",
+      "ok": true,
+      "first_text_ms": 1832.749,
+      "protocol": "HTTP/1.1",
+      "translation": "Зрештою він видав секрет.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 11,
+        "total_tokens": 44,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.045e-05,
+          "allowance": 1.045e-05,
+          "tokens": {
+            "input": 33,
+            "output": 11,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1832.211,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 2014.184,
+      "variant": "go-glm-5.3-flash",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "input_id": "idiom-beans",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:49.118992+00:00",
+      "ok": true,
+      "first_text_ms": 1282.443,
+      "protocol": "HTTP/1.1",
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 48,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.002e-05,
+          "allowance": 2.002e-05,
+          "tokens": {
+            "input": 47,
+            "output": 48,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1282.045,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2663.761,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "input_id": "sentence-1",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:51.792954+00:00",
+      "ok": true,
+      "first_text_ms": 1460.268,
+      "protocol": "HTTP/1.1",
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "reasoning_characters": 43,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 25,
+        "total_tokens": 61,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 13
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.79e-05,
+          "allowance": 1.79e-05,
+          "tokens": {
+            "input": 36,
+            "output": 25,
+            "reasoning": 13,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1074.526,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1580.278,
+      "variant": "go-glm-5.3-flash",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "input_id": "names",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:53.793180+00:00",
+      "ok": true,
+      "first_text_ms": 2199.764,
+      "protocol": "HTTP/1.1",
+      "translation": "банк",
+      "reasoning_characters": 210,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 59,
+        "total_tokens": 82,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 56
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.974e-05,
+          "allowance": 1.974e-05,
+          "tokens": {
+            "input": 23,
+            "output": 59,
+            "reasoning": 56,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1166.136,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2215.349,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "bank",
+      "characters": 4,
+      "input_id": "word-bank",
+      "size": "word",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:56.021230+00:00",
+      "ok": true,
+      "first_text_ms": 768.164,
+      "protocol": "HTTP/1.1",
+      "translation": "Це коштує величезних грошей.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 14,
+        "total_tokens": 49,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.225e-05,
+          "allowance": 1.225e-05,
+          "tokens": {
+            "input": 35,
+            "output": 14,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 767.867,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 978.231,
+      "variant": "go-glm-5.3-flash",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "input_id": "idiom-arm",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:30:58.021309+00:00",
+      "ok": true,
+      "first_text_ms": 1476.725,
+      "protocol": "HTTP/1.1",
+      "translation": "банк",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 4,
+        "total_tokens": 32,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 6.2e-06,
+          "allowance": 6.2e-06,
+          "tokens": {
+            "input": 28,
+            "output": 4,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1476.18,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1501.486,
+      "variant": "go-glm-5.3-flash",
+      "text": "bank",
+      "characters": 4,
+      "input_id": "word-bank",
+      "size": "word",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:31:00.021469+00:00",
+      "ok": true,
+      "first_text_ms": 1349.956,
+      "protocol": "HTTP/1.1",
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 19,
+        "total_tokens": 57,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.52e-05,
+          "allowance": 1.52e-05,
+          "tokens": {
+            "input": 38,
+            "output": 19,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1349.567,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1757.962,
+      "variant": "go-glm-5.3-flash",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "input_id": "negation",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:31:02.021655+00:00",
+      "ok": true,
+      "first_text_ms": 11931.49,
+      "protocol": "HTTP/1.1",
+      "translation": "Це коштує нечувано дорого.",
+      "reasoning_characters": 1217,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 362,
+        "total_tokens": 392,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 347
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.00010556,
+          "allowance": 0.00010556,
+          "tokens": {
+            "input": 30,
+            "output": 362,
+            "reasoning": 347,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1385.54,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 12087.348,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "input_id": "idiom-arm",
+      "size": "short",
+      "phase": "warm",
+      "round": 1
+    },
+    {
+      "started_at": "2026-12-20T23:31:14.121881+00:00",
+      "ok": true,
+      "first_text_ms": 1414.599,
+      "protocol": "HTTP/1.1",
+      "translation": "банк",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 4,
+        "total_tokens": 32,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 6.2e-06,
+          "allowance": 6.2e-06,
+          "tokens": {
+            "input": 28,
+            "output": 4,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1410.789,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1459.164,
+      "variant": "go-glm-5.3-flash",
+      "text": "bank",
+      "characters": 4,
+      "input_id": "word-bank",
+      "size": "word",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:16.122091+00:00",
+      "ok": true,
+      "first_text_ms": 1137.073,
+      "protocol": "HTTP/1.1",
+      "translation": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється маленька кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи вашого виділення.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 192,
+        "total_tokens": 318,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.0001149,
+          "allowance": 0.0001149,
+          "tokens": {
+            "input": 126,
+            "output": 192,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1135.447,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 4743.035,
+      "variant": "go-glm-5.3-flash",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "input_id": "paragraph-1",
+      "size": "paragraph",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:20.878832+00:00",
+      "ok": true,
+      "first_text_ms": 1666.879,
+      "protocol": "HTTP/1.1",
+      "translation": "Ваші зміни збережено.",
+      "reasoning_characters": 78,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 30,
+        "total_tokens": 58,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 17
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.232e-05,
+          "allowance": 1.232e-05,
+          "tokens": {
+            "input": 28,
+            "output": 30,
+            "reasoning": 17,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1374.092,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1779.461,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "input_id": "short-saved",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:22.878904+00:00",
+      "ok": true,
+      "first_text_ms": 1102.153,
+      "protocol": "HTTP/1.1",
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "reasoning_characters": 44,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 24,
+        "total_tokens": 60,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.74e-05,
+          "allowance": 1.74e-05,
+          "tokens": {
+            "input": 36,
+            "output": 24,
+            "reasoning": 12,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 717.583,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1248.943,
+      "variant": "go-glm-5.3-flash",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "input_id": "names",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:24.879093+00:00",
+      "ok": true,
+      "first_text_ms": 971.15,
+      "protocol": "HTTP/1.1",
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 19,
+        "total_tokens": 57,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.52e-05,
+          "allowance": 1.52e-05,
+          "tokens": {
+            "input": 38,
+            "output": 19,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 970.987,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1867.356,
+      "variant": "go-glm-5.3-flash",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "input_id": "negation",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:26.879199+00:00",
+      "ok": true,
+      "first_text_ms": 880.441,
+      "protocol": "HTTP/1.1",
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 15,
+        "total_tokens": 48,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.82e-06,
+          "allowance": 8.82e-06,
+          "tokens": {
+            "input": 33,
+            "output": 15,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 880.147,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1164.457,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "input_id": "names",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:28.879382+00:00",
+      "ok": true,
+      "first_text_ms": 762.509,
+      "protocol": "HTTP/1.1",
+      "translation": "Не закривайте браузер, доки завантаження не буде завершено.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 27,
+        "total_tokens": 62,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.246e-05,
+          "allowance": 1.246e-05,
+          "tokens": {
+            "input": 35,
+            "output": 27,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 762.366,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1189.814,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "input_id": "negation",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:30.879554+00:00",
+      "ok": true,
+      "first_text_ms": 925.669,
+      "protocol": "HTTP/1.1",
+      "translation": "Це коштує дуже дорого. (дослівно: «Це коштує руку й ногу»)",
+      "reasoning_characters": 16,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 32,
+        "total_tokens": 67,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.125e-05,
+          "allowance": 2.125e-05,
+          "tokens": {
+            "input": 35,
+            "output": 32,
+            "reasoning": 4,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 669.909,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1445.046,
+      "variant": "go-glm-5.3-flash",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "input_id": "idiom-arm",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:32.879802+00:00",
+      "ok": true,
+      "first_text_ms": 1049.36,
+      "protocol": "HTTP/1.1",
+      "translation": "Мені сумно.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 7,
+        "total_tokens": 36,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 6.02e-06,
+          "allowance": 6.02e-06,
+          "tokens": {
+            "input": 29,
+            "output": 7,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1045.71,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1311.444,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:34.879859+00:00",
+      "ok": true,
+      "first_text_ms": 1604.213,
+      "protocol": "HTTP/1.1",
+      "translation": "Зрештою він видав усі секрети.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 14,
+        "total_tokens": 47,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.195e-05,
+          "allowance": 1.195e-05,
+          "tokens": {
+            "input": 33,
+            "output": 14,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1603.812,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1811.269,
+      "variant": "go-glm-5.3-flash",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "input_id": "idiom-beans",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:36.879995+00:00",
+      "ok": true,
+      "first_text_ms": 806.838,
+      "protocol": "HTTP/1.1",
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; див. https://example.com/notes.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 55,
+        "total_tokens": 112,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.338e-05,
+          "allowance": 2.338e-05,
+          "tokens": {
+            "input": 57,
+            "output": 55,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 806.413,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2283.766,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "input_id": "numbers-url",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:39.178997+00:00",
+      "ok": true,
+      "first_text_ms": 1200.524,
+      "protocol": "HTTP/1.1",
+      "translation": "Зберегти",
+      "reasoning_characters": 53,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 19,
+        "total_tokens": 42,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 13
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.54e-06,
+          "allowance": 8.54e-06,
+          "tokens": {
+            "input": 23,
+            "output": 19,
+            "reasoning": 13,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 946.824,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1432.198,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Save",
+      "characters": 4,
+      "input_id": "word-save",
+      "size": "word",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:41.179227+00:00",
+      "ok": true,
+      "first_text_ms": 1182.76,
+      "protocol": "HTTP/1.1",
+      "translation": "Мені сумно.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 32,
+        "completion_tokens": 7,
+        "total_tokens": 39,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.3e-06,
+          "allowance": 8.3e-06,
+          "tokens": {
+            "input": 32,
+            "output": 7,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1182.472,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1419.536,
+      "variant": "go-glm-5.3-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:43.179456+00:00",
+      "ok": true,
+      "first_text_ms": 1306.067,
+      "protocol": "HTTP/1.1",
+      "translation": "банк",
+      "reasoning_characters": 70,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 23,
+        "total_tokens": 46,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 20
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 9.66e-06,
+          "allowance": 9.66e-06,
+          "tokens": {
+            "input": 23,
+            "output": 23,
+            "reasoning": 20,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 920.214,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1316.39,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "bank",
+      "characters": 4,
+      "input_id": "word-bank",
+      "size": "word",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:45.179993+00:00",
+      "ok": true,
+      "first_text_ms": 1031.163,
+      "protocol": "HTTP/1.1",
+      "translation": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам'ятає ваш вибір для наступної сесії. Натисніть Escape або клацніть за межами панелі, щоб її закрити. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не втративши вашого виділення.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 123,
+        "completion_tokens": 259,
+        "total_tokens": 382,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.974e-05,
+          "allowance": 8.974e-05,
+          "tokens": {
+            "input": 123,
+            "output": 259,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1030.779,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 6431.712,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "input_id": "paragraph-1",
+      "size": "paragraph",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:51.627856+00:00",
+      "ok": true,
+      "first_text_ms": 1061.282,
+      "protocol": "HTTP/1.1",
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 48,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.002e-05,
+          "allowance": 2.002e-05,
+          "tokens": {
+            "input": 47,
+            "output": 48,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1060.995,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2131.586,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "input_id": "sentence-1",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:53.775868+00:00",
+      "ok": true,
+      "first_text_ms": 922.116,
+      "protocol": "HTTP/1.1",
+      "translation": "Патч усуває стан гонки у фоновому робочому процесі.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 21,
+        "total_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.62e-05,
+          "allowance": 1.62e-05,
+          "tokens": {
+            "input": 38,
+            "output": 21,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 921.98,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1511.559,
+      "variant": "go-glm-5.3-flash",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "input_id": "tech-race",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:55.775941+00:00",
+      "ok": true,
+      "first_text_ms": 1393.766,
+      "protocol": "HTTP/1.1",
+      "translation": "Зберегти",
+      "reasoning_characters": 62,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 24,
+        "total_tokens": 52,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 18
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.62e-05,
+          "allowance": 1.62e-05,
+          "tokens": {
+            "input": 28,
+            "output": 24,
+            "reasoning": 18,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1015.402,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1465.534,
+      "variant": "go-glm-5.3-flash",
+      "text": "Save",
+      "characters": 4,
+      "input_id": "word-save",
+      "size": "word",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:57.776168+00:00",
+      "ok": true,
+      "first_text_ms": 766.253,
+      "protocol": "HTTP/1.1",
+      "translation": "Ваші зміни збережено.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 11,
+        "total_tokens": 44,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.045e-05,
+          "allowance": 1.045e-05,
+          "tokens": {
+            "input": 33,
+            "output": 11,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 765.855,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 891.149,
+      "variant": "go-glm-5.3-flash",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "input_id": "short-saved",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:31:59.776218+00:00",
+      "ok": true,
+      "first_text_ms": 803.303,
+      "protocol": "HTTP/1.1",
+      "translation": "Берег річки крутий.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 10,
+        "total_tokens": 43,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 9.95e-06,
+          "allowance": 9.95e-06,
+          "tokens": {
+            "input": 33,
+            "output": 10,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 801.77,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1068.484,
+      "variant": "go-glm-5.3-flash",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "input_id": "river-bank",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:32:01.776308+00:00",
+      "ok": true,
+      "first_text_ms": 13375.941,
+      "protocol": "HTTP/1.1",
+      "translation": "Це коштує космічних грошей.",
+      "reasoning_characters": 1246,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 474,
+        "total_tokens": 504,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 456
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.00013692,
+          "allowance": 0.00013692,
+          "tokens": {
+            "input": 30,
+            "output": 474,
+            "reasoning": 456,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 2027.679,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 13585.86,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "input_id": "idiom-arm",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:32:15.379336+00:00",
+      "ok": true,
+      "first_text_ms": 1735.093,
+      "protocol": "HTTP/1.1",
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 32,
+        "total_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.35e-05,
+          "allowance": 2.35e-05,
+          "tokens": {
+            "input": 50,
+            "output": 32,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1734.793,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 2282.83,
+      "variant": "go-glm-5.3-flash",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "input_id": "sentence-1",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:32:17.679754+00:00",
+      "ok": true,
+      "first_text_ms": 1333.069,
+      "protocol": "HTTP/1.1",
+      "translation": "Берег річки крутій.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 12,
+        "total_tokens": 42,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 7.56e-06,
+          "allowance": 7.56e-06,
+          "tokens": {
+            "input": 30,
+            "output": 12,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1332.623,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1652.581,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "input_id": "river-bank",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:32:19.679865+00:00",
+      "ok": true,
+      "first_text_ms": 1496.019,
+      "protocol": "HTTP/1.1",
+      "translation": "Патч усуває гонку у фоновому воркере.",
+      "reasoning_characters": 59,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 33,
+        "total_tokens": 66,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 12
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.386e-05,
+          "allowance": 1.386e-05,
+          "tokens": {
+            "input": 33,
+            "output": 33,
+            "reasoning": 12,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1000.476,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1866.225,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "input_id": "tech-race",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:32:21.680022+00:00",
+      "ok": true,
+      "first_text_ms": 671.851,
+      "protocol": "HTTP/1.1",
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; див. https://example.com/notes.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 45,
+        "total_tokens": 102,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 3.105e-05,
+          "allowance": 3.105e-05,
+          "tokens": {
+            "input": 57,
+            "output": 45,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 670.073,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1312.306,
+      "variant": "go-glm-5.3-flash",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "input_id": "numbers-url",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:32:23.680287+00:00",
+      "ok": true,
+      "first_text_ms": 948.451,
+      "protocol": "HTTP/1.1",
+      "translation": "Він зрештою все розповів.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 15,
+        "total_tokens": 45,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.4e-06,
+          "allowance": 8.4e-06,
+          "tokens": {
+            "input": 30,
+            "output": 15,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 948.029,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1885.636,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "input_id": "idiom-beans",
+      "size": "short",
+      "phase": "warm",
+      "round": 2
+    },
+    {
+      "started_at": "2026-12-20T23:32:25.680453+00:00",
+      "ok": true,
+      "first_text_ms": 1533.623,
+      "protocol": "HTTP/1.1",
+      "translation": "банк",
+      "reasoning_characters": 50,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 16,
+        "total_tokens": 39,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 13
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 7.7e-06,
+          "allowance": 7.7e-06,
+          "tokens": {
+            "input": 23,
+            "output": 16,
+            "reasoning": 13,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 964.231,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1609.712,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "bank",
+      "characters": 4,
+      "input_id": "word-bank",
+      "size": "word",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:27.680673+00:00",
+      "ok": true,
+      "first_text_ms": 1099.149,
+      "protocol": "HTTP/1.1",
+      "translation": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється маленька кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи вашого виділення.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 192,
+        "total_tokens": 318,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.0001149,
+          "allowance": 0.0001149,
+          "tokens": {
+            "input": 126,
+            "output": 192,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1099.016,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 4933.851,
+      "variant": "go-glm-5.3-flash",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "input_id": "paragraph-1",
+      "size": "paragraph",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:32.633023+00:00",
+      "ok": true,
+      "first_text_ms": 1097.153,
+      "protocol": "HTTP/1.1",
+      "translation": "Ваші зміни збережено.",
+      "reasoning_characters": 78,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 30,
+        "total_tokens": 58,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 17
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.232e-05,
+          "allowance": 1.232e-05,
+          "tokens": {
+            "input": 28,
+            "output": 30,
+            "reasoning": 17,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 901.102,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1256.599,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "input_id": "short-saved",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:34.633116+00:00",
+      "ok": true,
+      "first_text_ms": 1217.325,
+      "protocol": "HTTP/1.1",
+      "translation": "Версію 2.4.1 було випущено 3 березня 2026 року, і вона виправляє 12 помилок; див. https://example.com/notes.",
+      "reasoning_characters": 10,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 48,
+        "total_tokens": 105,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 3.255e-05,
+          "allowance": 3.255e-05,
+          "tokens": {
+            "input": 57,
+            "output": 48,
+            "reasoning": 2,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1073.467,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1930.073,
+      "variant": "go-glm-5.3-flash",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "input_id": "numbers-url",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:36.633407+00:00",
+      "ok": true,
+      "first_text_ms": 887.382,
+      "protocol": "HTTP/1.1",
+      "translation": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступної сесії. Натисніть Escape або клацніть за межами панелі, щоб її закрити. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не втративши ваше виділення.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 123,
+        "completion_tokens": 258,
+        "total_tokens": 381,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.068e-05,
+          "allowance": 8.068e-05,
+          "tokens": {
+            "input": 59,
+            "output": 258,
+            "reasoning": 0,
+            "cache_read": 64,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 886.916,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 6936.651,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "input_id": "paragraph-1",
+      "size": "paragraph",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:43.579078+00:00",
+      "ok": true,
+      "first_text_ms": 1552.98,
+      "protocol": "HTTP/1.1",
+      "translation": "Це коштує нечувані гроші.",
+      "reasoning_characters": 139,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 52,
+        "total_tokens": 82,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 36
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.876e-05,
+          "allowance": 1.876e-05,
+          "tokens": {
+            "input": 30,
+            "output": 52,
+            "reasoning": 36,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 905.435,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1905.028,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "input_id": "idiom-arm",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:45.579355+00:00",
+      "ok": true,
+      "first_text_ms": 1354.837,
+      "protocol": "HTTP/1.1",
+      "translation": "Зберегти",
+      "reasoning_characters": 53,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 23,
+        "total_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 17
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.57e-05,
+          "allowance": 1.57e-05,
+          "tokens": {
+            "input": 28,
+            "output": 23,
+            "reasoning": 17,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 808.239,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1412.325,
+      "variant": "go-glm-5.3-flash",
+      "text": "Save",
+      "characters": 4,
+      "input_id": "word-save",
+      "size": "word",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:47.579571+00:00",
+      "ok": true,
+      "first_text_ms": 1243.699,
+      "protocol": "HTTP/1.1",
+      "translation": "банк",
+      "reasoning_characters": 47,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 16,
+        "total_tokens": 44,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 12
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.22e-05,
+          "allowance": 1.22e-05,
+          "tokens": {
+            "input": 28,
+            "output": 16,
+            "reasoning": 12,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 673.2,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1244.14,
+      "variant": "go-glm-5.3-flash",
+      "text": "bank",
+      "characters": 4,
+      "input_id": "word-bank",
+      "size": "word",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:49.579774+00:00",
+      "ok": true,
+      "first_text_ms": 1282.224,
+      "protocol": "HTTP/1.1",
+      "translation": "Мені сумно.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 7,
+        "total_tokens": 36,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 6.02e-06,
+          "allowance": 6.02e-06,
+          "tokens": {
+            "input": 29,
+            "output": 7,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1281.925,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1592.476,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:51.579899+00:00",
+      "ok": true,
+      "first_text_ms": 664.03,
+      "protocol": "HTTP/1.1",
+      "translation": "Мені сумно.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 32,
+        "completion_tokens": 7,
+        "total_tokens": 39,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.3e-06,
+          "allowance": 8.3e-06,
+          "tokens": {
+            "input": 32,
+            "output": 7,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 663.565,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 771.92,
+      "variant": "go-glm-5.3-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:53.579981+00:00",
+      "ok": true,
+      "first_text_ms": 670.567,
+      "protocol": "HTTP/1.1",
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 19,
+        "total_tokens": 57,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.52e-05,
+          "allowance": 1.52e-05,
+          "tokens": {
+            "input": 38,
+            "output": 19,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 668.549,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 981.823,
+      "variant": "go-glm-5.3-flash",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "input_id": "negation",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:55.580208+00:00",
+      "ok": true,
+      "first_text_ms": 1235.519,
+      "protocol": "HTTP/1.1",
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 32,
+        "total_tokens": 82,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.35e-05,
+          "allowance": 2.35e-05,
+          "tokens": {
+            "input": 50,
+            "output": 32,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1235.043,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1956.876,
+      "variant": "go-glm-5.3-flash",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "input_id": "sentence-1",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:57.580420+00:00",
+      "ok": true,
+      "first_text_ms": 1049.761,
+      "protocol": "HTTP/1.1",
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "reasoning_characters": 10,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 14,
+        "total_tokens": 50,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.24e-05,
+          "allowance": 1.24e-05,
+          "tokens": {
+            "input": 36,
+            "output": 14,
+            "reasoning": 2,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 578.368,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1072.449,
+      "variant": "go-glm-5.3-flash",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "input_id": "names",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:32:59.580691+00:00",
+      "ok": true,
+      "first_text_ms": 863.323,
+      "protocol": "HTTP/1.1",
+      "translation": "Врешті-решт він видав таємницю.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 16,
+        "total_tokens": 49,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.295e-05,
+          "allowance": 1.295e-05,
+          "tokens": {
+            "input": 33,
+            "output": 16,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 862.912,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1243.475,
+      "variant": "go-glm-5.3-flash",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "input_id": "idiom-beans",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:01.580875+00:00",
+      "ok": true,
+      "first_text_ms": 1347.491,
+      "protocol": "HTTP/1.1",
+      "translation": "Берег річки крутий.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 10,
+        "total_tokens": 43,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 9.95e-06,
+          "allowance": 9.95e-06,
+          "tokens": {
+            "input": 33,
+            "output": 10,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1333.849,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1486.93,
+      "variant": "go-glm-5.3-flash",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "input_id": "river-bank",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:03.581014+00:00",
+      "ok": true,
+      "first_text_ms": 1336.908,
+      "protocol": "HTTP/1.1",
+      "translation": "Зберегти",
+      "reasoning_characters": 53,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 19,
+        "total_tokens": 42,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 13
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.54e-06,
+          "allowance": 8.54e-06,
+          "tokens": {
+            "input": 23,
+            "output": 19,
+            "reasoning": 13,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 896.385,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1359.274,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Save",
+      "characters": 4,
+      "input_id": "word-save",
+      "size": "word",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:05.581061+00:00",
+      "ok": true,
+      "first_text_ms": 1391.192,
+      "protocol": "HTTP/1.1",
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 48,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.002e-05,
+          "allowance": 2.002e-05,
+          "tokens": {
+            "input": 47,
+            "output": 48,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1390.729,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2629.416,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "input_id": "sentence-1",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:08.232314+00:00",
+      "ok": true,
+      "first_text_ms": 861.393,
+      "protocol": "HTTP/1.1",
+      "translation": "Патч усуває стан гонки у фоновому робочому процесі.",
+      "reasoning_characters": 10,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 23,
+        "total_tokens": 61,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.72e-05,
+          "allowance": 1.72e-05,
+          "tokens": {
+            "input": 38,
+            "output": 23,
+            "reasoning": 2,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 594.563,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1244.821,
+      "variant": "go-glm-5.3-flash",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "input_id": "tech-race",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:10.232488+00:00",
+      "ok": true,
+      "first_text_ms": 874.621,
+      "protocol": "HTTP/1.1",
+      "translation": "Він зрештою все розповів.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 15,
+        "total_tokens": 45,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.4e-06,
+          "allowance": 8.4e-06,
+          "tokens": {
+            "input": 30,
+            "output": 15,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 874.328,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1421.931,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "input_id": "idiom-beans",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:12.232669+00:00",
+      "ok": true,
+      "first_text_ms": 849.396,
+      "protocol": "HTTP/1.1",
+      "translation": "Це коштує дуже дорого.",
+      "reasoning_characters": 16,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 14,
+        "total_tokens": 49,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.225e-05,
+          "allowance": 1.225e-05,
+          "tokens": {
+            "input": 35,
+            "output": 14,
+            "reasoning": 4,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 805.51,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1006.224,
+      "variant": "go-glm-5.3-flash",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "input_id": "idiom-arm",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:14.232720+00:00",
+      "ok": true,
+      "first_text_ms": 933.506,
+      "protocol": "HTTP/1.1",
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 15,
+        "total_tokens": 48,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.82e-06,
+          "allowance": 8.82e-06,
+          "tokens": {
+            "input": 33,
+            "output": 15,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 933.116,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1230.158,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "input_id": "names",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:16.232799+00:00",
+      "ok": true,
+      "first_text_ms": 835.669,
+      "protocol": "HTTP/1.1",
+      "translation": "Берег річки крутій.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 12,
+        "total_tokens": 42,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 7.56e-06,
+          "allowance": 7.56e-06,
+          "tokens": {
+            "input": 30,
+            "output": 12,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 835.293,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1135.235,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "input_id": "river-bank",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:18.232973+00:00",
+      "ok": true,
+      "first_text_ms": 965.479,
+      "protocol": "HTTP/1.1",
+      "translation": "Ваші зміни збережено.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 11,
+        "total_tokens": 44,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.045e-05,
+          "allowance": 1.045e-05,
+          "tokens": {
+            "input": 33,
+            "output": 11,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 962.154,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1021.764,
+      "variant": "go-glm-5.3-flash",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "input_id": "short-saved",
+      "size": "short",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:20.233131+00:00",
+      "ok": true,
+      "first_text_ms": 1228.277,
+      "protocol": "HTTP/1.1",
+      "translation": "Патч усуває умову гонки у фоновому працівнику.",
+      "reasoning_characters": 69,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 42,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 14
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.638e-05,
+          "allowance": 1.638e-05,
+          "tokens": {
+            "input": 33,
+            "output": 42,
+            "reasoning": 14,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 871.196,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2004.998,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "input_id": "tech-race",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:22.243053+00:00",
+      "ok": true,
+      "first_text_ms": 1106.358,
+      "protocol": "HTTP/1.1",
+      "translation": "Не закривайте браузер, доки завантаження не буде завершено.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 27,
+        "total_tokens": 62,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.246e-05,
+          "allowance": 1.246e-05,
+          "tokens": {
+            "input": 35,
+            "output": 27,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1106.233,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1797.194,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "input_id": "negation",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:24.243319+00:00",
+      "ok": true,
+      "first_text_ms": 1387.75,
+      "protocol": "HTTP/1.1",
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; див. https://example.com/notes.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 55,
+        "total_tokens": 112,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.338e-05,
+          "allowance": 2.338e-05,
+          "tokens": {
+            "input": 57,
+            "output": 55,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1379.877,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2421.35,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "input_id": "numbers-url",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 3
+    },
+    {
+      "started_at": "2026-12-20T23:33:26.695553+00:00",
+      "ok": true,
+      "first_text_ms": 967.396,
+      "protocol": "HTTP/1.1",
+      "translation": "Версію 2.4.1 було випущено 3 березня 2026 року, і вона виправляє 12 помилок; див. https://example.com/notes.",
+      "reasoning_characters": 10,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 48,
+        "total_tokens": 105,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 3.255e-05,
+          "allowance": 3.255e-05,
+          "tokens": {
+            "input": 57,
+            "output": 48,
+            "reasoning": 2,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 763.436,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1602.921,
+      "variant": "go-glm-5.3-flash",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "input_id": "numbers-url",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:28.695772+00:00",
+      "ok": true,
+      "first_text_ms": 978.75,
+      "protocol": "HTTP/1.1",
+      "translation": "Патч усуває стан гонки у фоновому робочому процесі.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 21,
+        "total_tokens": 59,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.62e-05,
+          "allowance": 1.62e-05,
+          "tokens": {
+            "input": 38,
+            "output": 21,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 978.624,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1481.832,
+      "variant": "go-glm-5.3-flash",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "input_id": "tech-race",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:30.695830+00:00",
+      "ok": true,
+      "first_text_ms": 1129.743,
+      "protocol": "HTTP/1.1",
+      "translation": "банк",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 4,
+        "total_tokens": 32,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 6.2e-06,
+          "allowance": 6.2e-06,
+          "tokens": {
+            "input": 28,
+            "output": 4,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1129.476,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1157.346,
+      "variant": "go-glm-5.3-flash",
+      "text": "bank",
+      "characters": 4,
+      "input_id": "word-bank",
+      "size": "word",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:32.695944+00:00",
+      "ok": true,
+      "first_text_ms": 1131.379,
+      "protocol": "HTTP/1.1",
+      "translation": "банк",
+      "reasoning_characters": 53,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 16,
+        "total_tokens": 39,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 13
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 7.7e-06,
+          "allowance": 7.7e-06,
+          "tokens": {
+            "input": 23,
+            "output": 16,
+            "reasoning": 13,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 878.479,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1241.231,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "bank",
+      "characters": 4,
+      "input_id": "word-bank",
+      "size": "word",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:34.696008+00:00",
+      "ok": true,
+      "first_text_ms": 750.408,
+      "protocol": "HTTP/1.1",
+      "translation": "Це коштує як золоте яйце.",
+      "reasoning_characters": 18,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 17,
+        "total_tokens": 52,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.375e-05,
+          "allowance": 1.375e-05,
+          "tokens": {
+            "input": 35,
+            "output": 17,
+            "reasoning": 4,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 421.464,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 958.288,
+      "variant": "go-glm-5.3-flash",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "input_id": "idiom-arm",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:36.696078+00:00",
+      "ok": true,
+      "first_text_ms": 618.361,
+      "protocol": "HTTP/1.1",
+      "translation": "Зберегти",
+      "reasoning_characters": 30,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 13,
+        "total_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.07e-05,
+          "allowance": 1.07e-05,
+          "tokens": {
+            "input": 28,
+            "output": 13,
+            "reasoning": 7,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 350.544,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 703.342,
+      "variant": "go-glm-5.3-flash",
+      "text": "Save",
+      "characters": 4,
+      "input_id": "word-save",
+      "size": "word",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:38.696288+00:00",
+      "ok": true,
+      "first_text_ms": 783.377,
+      "protocol": "HTTP/1.1",
+      "translation": "Він зрештою все розповів.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 15,
+        "total_tokens": 45,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.4e-06,
+          "allowance": 8.4e-06,
+          "tokens": {
+            "input": 30,
+            "output": 15,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 782.854,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1516.864,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "input_id": "idiom-beans",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:40.696567+00:00",
+      "ok": true,
+      "first_text_ms": 897.204,
+      "protocol": "HTTP/1.1",
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 15,
+        "total_tokens": 48,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.82e-06,
+          "allowance": 8.82e-06,
+          "tokens": {
+            "input": 33,
+            "output": 15,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 896.722,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1272.397,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "input_id": "names",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:42.696808+00:00",
+      "ok": true,
+      "first_text_ms": 844.742,
+      "protocol": "HTTP/1.1",
+      "translation": "Не закривайте браузер, доки завантаження не буде завершено.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 35,
+        "completion_tokens": 27,
+        "total_tokens": 62,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.246e-05,
+          "allowance": 1.246e-05,
+          "tokens": {
+            "input": 35,
+            "output": 27,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 844.652,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1586.876,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "input_id": "negation",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:44.696896+00:00",
+      "ok": true,
+      "first_text_ms": 885.698,
+      "protocol": "HTTP/1.1",
+      "translation": "Мені сумно.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 29,
+        "completion_tokens": 7,
+        "total_tokens": 36,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 6.02e-06,
+          "allowance": 6.02e-06,
+          "tokens": {
+            "input": 29,
+            "output": 7,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 885.256,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1263.631,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:46.697004+00:00",
+      "ok": true,
+      "first_text_ms": 859.884,
+      "protocol": "HTTP/1.1",
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 47,
+        "completion_tokens": 48,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.002e-05,
+          "allowance": 2.002e-05,
+          "tokens": {
+            "input": 47,
+            "output": 48,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 859.333,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2089.401,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "input_id": "sentence-1",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:48.811007+00:00",
+      "ok": true,
+      "first_text_ms": 1005.883,
+      "protocol": "HTTP/1.1",
+      "translation": "Берег річки крутій.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 12,
+        "total_tokens": 42,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 7.56e-06,
+          "allowance": 7.56e-06,
+          "tokens": {
+            "input": 30,
+            "output": 12,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1005.394,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1335.711,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "input_id": "river-bank",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:50.811192+00:00",
+      "ok": true,
+      "first_text_ms": 802.296,
+      "protocol": "HTTP/1.1",
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "reasoning_characters": 10,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 50,
+        "completion_tokens": 34,
+        "total_tokens": 84,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.45e-05,
+          "allowance": 2.45e-05,
+          "tokens": {
+            "input": 50,
+            "output": 34,
+            "reasoning": 2,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 508.617,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1311.475,
+      "variant": "go-glm-5.3-flash",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "input_id": "sentence-1",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:52.811669+00:00",
+      "ok": true,
+      "first_text_ms": 698.84,
+      "protocol": "HTTP/1.1",
+      "translation": "Мені сумно.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 32,
+        "completion_tokens": 7,
+        "total_tokens": 39,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.3e-06,
+          "allowance": 8.3e-06,
+          "tokens": {
+            "input": 32,
+            "output": 7,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 698.488,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 827.201,
+      "variant": "go-glm-5.3-flash",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "input_id": "idiom-blue",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:54.811792+00:00",
+      "ok": true,
+      "first_text_ms": 1132.435,
+      "protocol": "HTTP/1.1",
+      "translation": "Ваші зміни збережено.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 11,
+        "total_tokens": 44,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.045e-05,
+          "allowance": 1.045e-05,
+          "tokens": {
+            "input": 33,
+            "output": 11,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1131.937,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1225.54,
+      "variant": "go-glm-5.3-flash",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "input_id": "short-saved",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:56.811907+00:00",
+      "ok": true,
+      "first_text_ms": 997.263,
+      "protocol": "HTTP/1.1",
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 19,
+        "total_tokens": 57,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.52e-05,
+          "allowance": 1.52e-05,
+          "tokens": {
+            "input": 38,
+            "output": 19,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 996.98,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1225.221,
+      "variant": "go-glm-5.3-flash",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "input_id": "negation",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:33:58.812017+00:00",
+      "ok": true,
+      "first_text_ms": 1000.055,
+      "protocol": "HTTP/1.1",
+      "translation": "Зрештою він видав усі секрети.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 14,
+        "total_tokens": 47,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.195e-05,
+          "allowance": 1.195e-05,
+          "tokens": {
+            "input": 33,
+            "output": 14,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 999.894,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1227.716,
+      "variant": "go-glm-5.3-flash",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "input_id": "idiom-beans",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:34:00.812449+00:00",
+      "ok": true,
+      "first_text_ms": 1372.331,
+      "protocol": "HTTP/1.1",
+      "translation": "Зберегти",
+      "reasoning_characters": 53,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 23,
+        "completion_tokens": 19,
+        "total_tokens": 42,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 13
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.54e-06,
+          "allowance": 8.54e-06,
+          "tokens": {
+            "input": 23,
+            "output": 19,
+            "reasoning": 13,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1014.356,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1390.189,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Save",
+      "characters": 4,
+      "input_id": "word-save",
+      "size": "word",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:34:02.812750+00:00",
+      "ok": true,
+      "first_text_ms": 747.512,
+      "protocol": "HTTP/1.1",
+      "translation": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється маленька кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи вашого виділення.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 192,
+        "total_tokens": 318,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 0.0001149,
+          "allowance": 0.0001149,
+          "tokens": {
+            "input": 126,
+            "output": 192,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 747.04,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 4339.148,
+      "variant": "go-glm-5.3-flash",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "input_id": "paragraph-1",
+      "size": "paragraph",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:34:07.159029+00:00",
+      "ok": true,
+      "first_text_ms": 1161.643,
+      "protocol": "HTTP/1.1",
+      "translation": "Ваші зміни збережено.",
+      "reasoning_characters": 78,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 28,
+        "completion_tokens": 30,
+        "total_tokens": 58,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 17
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.232e-05,
+          "allowance": 1.232e-05,
+          "tokens": {
+            "input": 28,
+            "output": 30,
+            "reasoning": 17,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 852.454,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1204.135,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "input_id": "short-saved",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:34:09.159119+00:00",
+      "ok": true,
+      "first_text_ms": 1578.334,
+      "protocol": "HTTP/1.1",
+      "translation": "Патч усуває умову гонки в фоновому працівнику.",
+      "reasoning_characters": 59,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 40,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 12
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.582e-05,
+          "allowance": 1.582e-05,
+          "tokens": {
+            "input": 33,
+            "output": 40,
+            "reasoning": 12,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1350.339,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2580.06,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "input_id": "tech-race",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:34:11.766295+00:00",
+      "ok": true,
+      "first_text_ms": 902.093,
+      "protocol": "HTTP/1.1",
+      "translation": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступної сесії. Натисніть Escape або клацніть за межами панелі, щоб її закрити. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не втративши ваше виділення.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 123,
+        "completion_tokens": 258,
+        "total_tokens": 381,
+        "prompt_tokens_details": {
+          "cached_tokens": 64
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 8.068e-05,
+          "allowance": 8.068e-05,
+          "tokens": {
+            "input": 59,
+            "output": 258,
+            "reasoning": 0,
+            "cache_read": 64,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 901.452,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 5844.61,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "input_id": "paragraph-1",
+      "size": "paragraph",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:34:17.618258+00:00",
+      "ok": true,
+      "first_text_ms": 1493.029,
+      "protocol": "HTTP/1.1",
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "reasoning_characters": 43,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 36,
+        "completion_tokens": 25,
+        "total_tokens": 61,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 13
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.79e-05,
+          "allowance": 1.79e-05,
+          "tokens": {
+            "input": 36,
+            "output": 25,
+            "reasoning": 13,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1075.441,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1699.097,
+      "variant": "go-glm-5.3-flash",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "input_id": "names",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:34:19.618403+00:00",
+      "ok": true,
+      "first_text_ms": 1400.82,
+      "protocol": "HTTP/1.1",
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; див. https://example.com/notes.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 57,
+        "completion_tokens": 55,
+        "total_tokens": 112,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 2.338e-05,
+          "allowance": 2.338e-05,
+          "tokens": {
+            "input": 57,
+            "output": 55,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1400.407,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 2642.303,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "input_id": "numbers-url",
+      "size": "sentence",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:34:22.273093+00:00",
+      "ok": true,
+      "first_text_ms": 1611.72,
+      "protocol": "HTTP/1.1",
+      "translation": "Це коштує величезних грошей.",
+      "reasoning_characters": 79,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 30,
+        "completion_tokens": 38,
+        "total_tokens": 68,
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        },
+        "completion_tokens_details": {
+          "audio_tokens": 0,
+          "reasoning_tokens": 22
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 1.484e-05,
+          "allowance": 1.484e-05,
+          "tokens": {
+            "input": 30,
+            "output": 38,
+            "reasoning": 22,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 1040.751,
+      "returned_model": "mimo-v2.6-flash",
+      "connection_reused": true,
+      "milliseconds": 1989.806,
+      "variant": "go-mimo-v2.6-flash",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "input_id": "idiom-arm",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    },
+    {
+      "started_at": "2026-12-20T23:34:24.273204+00:00",
+      "ok": true,
+      "first_text_ms": 866.02,
+      "protocol": "HTTP/1.1",
+      "translation": "Берег річки крутий.",
+      "reasoning_characters": 0,
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 33,
+        "completion_tokens": 10,
+        "total_tokens": 43,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "cost": 0,
+        "opencode": {
+          "billing_source": "go",
+          "list_cost": 9.95e-06,
+          "allowance": 9.95e-06,
+          "tokens": {
+            "input": 33,
+            "output": 10,
+            "reasoning": 0,
+            "cache_read": 0,
+            "cache_write_5m": 0,
+            "cache_write_1h": 0
+          }
+        }
+      },
+      "status": 200,
+      "headers_ms": 864.782,
+      "returned_model": "glm-5.3-flash",
+      "connection_reused": true,
+      "milliseconds": 1063.955,
+      "variant": "go-glm-5.3-flash",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "input_id": "river-bank",
+      "size": "short",
+      "phase": "warm",
+      "round": 4
+    }
+  ],
+  "summary": {
+    "go-glm-5.3-flash": {
+      "cold-first": {
+        "attempted": 1,
+        "successful": 1,
+        "failed": 0,
+        "median_ms": 1385.59,
+        "p95_ms": 1385.59,
+        "min_ms": 1385.59,
+        "max_ms": 1385.59,
+        "reused_connections": 0,
+        "first_text_median_ms": 1163.42,
+        "first_text_p95_ms": 1163.42
+      },
+      "warm": {
+        "attempted": 65,
+        "successful": 65,
+        "failed": 0,
+        "median_ms": 1312.31,
+        "p95_ms": 4305.15,
+        "min_ms": 615.45,
+        "max_ms": 4933.85,
+        "reused_connections": 65,
+        "first_text_median_ms": 978.75,
+        "first_text_p95_ms": 1575.87
+      }
+    },
+    "go-mimo-v2.6-flash": {
+      "cold-first": {
+        "attempted": 1,
+        "successful": 1,
+        "failed": 0,
+        "median_ms": 1303.74,
+        "p95_ms": 1303.74,
+        "min_ms": 1303.74,
+        "max_ms": 1303.74,
+        "reused_connections": 0,
+        "first_text_median_ms": 1066.78,
+        "first_text_p95_ms": 1066.78
+      },
+      "warm": {
+        "attempted": 65,
+        "successful": 65,
+        "failed": 0,
+        "median_ms": 1845.71,
+        "p95_ms": 7249.95,
+        "min_ms": 1135.23,
+        "max_ms": 13585.86,
+        "reused_connections": 65,
+        "first_text_median_ms": 1276.93,
+        "first_text_p95_ms": 2199.76
+      }
+    }
+  },
+  "blocked": []
+}

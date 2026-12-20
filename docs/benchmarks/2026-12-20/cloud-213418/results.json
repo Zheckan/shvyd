@@ -357,7 +357,7 @@
       "characters": 523,
       "provider_error": {
         "error": {
-          "message": "Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m3z4nzsgex0sk4cqw4m3n3dp` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 903, Requested 523. Please try again in 25.56s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+          "message": "Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_REDACTED` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Used 903, Requested 523. Please try again in 25.56s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
           "type": "tokens",
           "code": "rate_limit_exceeded"
         }

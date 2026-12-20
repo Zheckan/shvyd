@@ -1,0 +1,3717 @@
+{
+  "input_file": "../inputs-quality-en-uk.json",
+  "input_sha256": "1f9ae60454eb4c14ae4e45be7a08a580d33e1d01d555d98b80fe1ef9f2c4a5c0",
+  "scored_phase": "warm",
+  "sources": [
+    {
+      "path": "quality-azure-deepl/results.json",
+      "sha256": "c0c349c462a4744bbf9e1981ea85d9b46aa0408f65de897eea24871872fc300e",
+      "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+      "scored_samples": 204,
+      "texts_match": true
+    },
+    {
+      "path": "quality-cloudflare/results.json",
+      "sha256": "726a56343663ef04e677ff53c1868fb677cee123ec48978cdb3633f47e69ff0e",
+      "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+      "scored_samples": 68,
+      "texts_match": true
+    },
+    {
+      "path": "quality-cohere/results.json",
+      "sha256": "f291f8b5ee1cfa2d414642aac493de214754307bf6c216345290d87d7c916b29",
+      "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+      "scored_samples": 136,
+      "texts_match": true
+    },
+    {
+      "path": "quality-gemini-3.1/results.json",
+      "sha256": "7f4620fc93feba6ded7eda9c072489bf0f204f19451c2518ac1e26cd4515696a",
+      "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+      "scored_samples": 68,
+      "texts_match": true
+    },
+    {
+      "path": "quality-gemini-3.5/results.json",
+      "sha256": "af622bd3806131d32567e00b351346591d14ff47aa21f388d8bf3cf551b77f8a",
+      "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+      "scored_samples": 68,
+      "texts_match": true
+    },
+    {
+      "path": "quality-go-deepseek-qwen/results.json",
+      "sha256": "c0f708c5cb75c7c03acd99d8a973d1934279bf22035c5be43c319f085c54447d",
+      "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+      "scored_samples": 198,
+      "texts_match": true
+    },
+    {
+      "path": "quality-go-glm-mimo/results.json",
+      "sha256": "986450e453641b0e024142d3dd21b67a01e02cf120d0f392e14f961df9fa89c9",
+      "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+      "scored_samples": 132,
+      "texts_match": true
+    },
+    {
+      "path": "quality-groq/results.json",
+      "sha256": "40491e512901e9f993139fce85a709b7ac8cc24947f0f6d1cf82219b4af4a709",
+      "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+      "scored_samples": 66,
+      "texts_match": true
+    }
+  ],
+  "routes": {
+    "azure-auto": {
+      "label": "Azure",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 13,
+      "distinct_outputs_mean": 1,
+      "modal_share_mean": 1.0,
+      "run_chrf_mean": 100.0,
+      "run_chrf_min": 100.0,
+      "check_passes": 65,
+      "check_pass_rate": 1.0,
+      "items_always_passing": 13,
+      "reference_chrf_mean": 72.103,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 88.624,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережені.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 26.755,
+          "outputs": [
+            {
+              "text": "Я почуваюся сумною.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 42.988,
+          "outputs": [
+            {
+              "text": "Зрештою він розкрив інформацію.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 33.226,
+          "outputs": [
+            {
+              "text": "Це коштує цілу дорогу.",
+              "runs": 5
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Берег річки крутий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 36.146,
+          "outputs": [
+            {
+              "text": "Патч стосується стану гонки у фоновому робочому модулі.",
+              "runs": 5
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, доки завантаження не завершиться.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 81.135,
+          "outputs": [
+            {
+              "text": "Версія 2.4.1 була випущена 3 березня 2026 року і виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 5
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Shvyd працює в Chrome та Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 61.72,
+          "outputs": [
+            {
+              "text": "Ви можете обрати іншу мову з меню. Ваш вибір буде запам'ятаний наступного разу, коли ви відкриєте браузер.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 66.742,
+          "outputs": [
+            {
+              "text": "Коли ви вибираєте текст на веб-сторінці, поруч з'являється маленька кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. Ви можете змінити цільову мову в цій панелі, і браузер запам'ятає ваш вибір для наступної сесії. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Вибраний текст має залишатися виділеним, щоб порівняти оригінал із перекладеною версією. Якщо запит не вдається, панель пояснить, що сталося, і запропонує повторну спробу без втрати вибору.",
+              "runs": 5
+            }
+          ]
+        }
+      }
+    },
+    "cloudflare-m2m100-en": {
+      "label": "Cloudflare M2M100",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 13,
+      "distinct_outputs_mean": 1,
+      "modal_share_mean": 1.0,
+      "run_chrf_mean": 100.0,
+      "run_chrf_min": 100.0,
+      "check_passes": 50,
+      "check_pass_rate": 0.7692307692307693,
+      "items_always_passing": 10,
+      "reference_chrf_mean": 52.8,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 47.917,
+          "outputs": [
+            {
+              "text": "Банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 79.702,
+          "outputs": [
+            {
+              "text": "зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 69.399,
+          "outputs": [
+            {
+              "text": "Ваші зміни збереглися.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 0,
+          "problems": {
+            "missing: сум / пригніч / смут / журб / туж / туг / депрес / невесел / засмуч / хандр / кепськ / не в настрої": 5,
+            "avoided: блакит": 5
+          },
+          "reference_chrf_mean": 10.697,
+          "outputs": [
+            {
+              "text": "Я відчуваю себе блакитною.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 0,
+          "problems": {
+            "missing: розповів / проговори / вибовка / розбовка / розкри / зізна / видав / виказа / таємниц / секрет / правд / прохопи / вибалака / розказа": 5,
+            "avoided: боб": 5
+          },
+          "reference_chrf_mean": 11.975,
+          "outputs": [
+            {
+              "text": "В кінцевому підсумку він викинув бобові.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 0,
+          "problems": {
+            "missing: дорог / статк / шален / купу грошей / капітал / захмарн / космічн / величезн / безбожн / цілого майна / статок / багатств": 5,
+            "avoided: рук": 5,
+            "avoided: ног": 5
+          },
+          "reference_chrf_mean": 29.817,
+          "outputs": [
+            {
+              "text": "Це коштує однієї руки і однієї ноги.",
+              "runs": 5
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 24.756,
+          "outputs": [
+            {
+              "text": "Річковий берег є стрімким.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 44.444,
+          "outputs": [
+            {
+              "text": "Патч розглядає стан гонки в фоновому працівнику.",
+              "runs": 5
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 69.142,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, поки не буде завершено завантаження.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 81.135,
+          "outputs": [
+            {
+              "text": "Версія 2.4.1 була випущена 3 березня 2026 року і виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 5
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 80.011,
+          "outputs": [
+            {
+              "text": "Shvyd працює в Chrome і Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 68.913,
+          "outputs": [
+            {
+              "text": "Ви можете вибрати іншу мову з меню. Ваш вибір буде запам'ятовуватися при наступному відкритті браузера.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 68.494,
+          "outputs": [
+            {
+              "text": "Коли ви вибираєте текст на веб-сторінці, поруч з ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель з перекладом. Ви можете змінити цільову мову в цій панелі, і браузер запам'ятає ваш вибір для наступної сесії. Натисніть Escape або натисніть зовні панелі, щоб закрити його. Вибраний текст повинен залишатися виділеним, щоб ви могли порівняти оригінал з перекладеною версією. Якщо запит не вдається, панель повинен пояснити, що сталося, і запропонувати перегляд, не втрачаючи вибору.",
+              "runs": 5
+            }
+          ]
+        }
+      }
+    },
+    "cohere-north-complete": {
+      "label": "Cohere North Small Translate",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 9,
+      "distinct_outputs_mean": 1.385,
+      "modal_share_mean": 0.908,
+      "run_chrf_mean": 97.445,
+      "run_chrf_min": 60.046,
+      "check_passes": 65,
+      "check_pass_rate": 1.0,
+      "items_always_passing": 13,
+      "reference_chrf_mean": 70.494,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 13.036,
+          "outputs": [
+            {
+              "text": "Я відчуваю себе пригніченим.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 44.782,
+          "outputs": [
+            {
+              "text": "Зрештою він розкрив усю правду.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.8,
+          "run_chrf_mean": 84.442,
+          "run_chrf_min": 60.046,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 32.924,
+          "outputs": [
+            {
+              "text": "Це коштує цілий статок.",
+              "runs": 4
+            },
+            {
+              "text": "Це коштує ціле статки.",
+              "runs": 1
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 58.532,
+          "outputs": [
+            {
+              "text": "Берег річки стрімкий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.6,
+          "run_chrf_mean": 89.623,
+          "run_chrf_min": 77.636,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 34.171,
+          "outputs": [
+            {
+              "text": "Цей патч усуває проблему конкуренції (race condition) у фоновому процесі.",
+              "runs": 3
+            },
+            {
+              "text": "Цей виправляльний пакет усуває проблему конкуренції (race condition) у фоновому процесі.",
+              "runs": 2
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, доки завантаження не завершиться.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.8,
+          "run_chrf_mean": 96.412,
+          "run_chrf_min": 90.186,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 72.839,
+          "outputs": [
+            {
+              "text": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; подробиці див. на https://example.com/notes.",
+              "runs": 4
+            },
+            {
+              "text": "Версія 2.4.1 була випущена 3 березня 2026 року та усуває 12 помилок; подробиці див. на https://example.com/notes.",
+              "runs": 1
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Shvyd працює в Chrome та Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 80.075,
+          "outputs": [
+            {
+              "text": "Ви можете обрати іншу мову в меню. Ваш вибір буде збережено до наступного запуску браузера.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.6,
+          "run_chrf_mean": 96.303,
+          "run_chrf_min": 93.351,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 80.06,
+          "outputs": [
+            {
+              "text": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Щоб закрити панель, натисніть клавішу Escape або клацніть мишею за межами панелі. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, у панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+              "runs": 3
+            },
+            {
+              "text": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі ви можете змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, на панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+              "runs": 1
+            },
+            {
+              "text": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі ви можете змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, у панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+              "runs": 1
+            }
+          ]
+        }
+      }
+    },
+    "cohere-r7b-complete": {
+      "label": "Cohere Command R7B",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 7,
+      "distinct_outputs_mean": 1.615,
+      "modal_share_mean": 0.846,
+      "run_chrf_mean": 93.625,
+      "run_chrf_min": 30.146,
+      "check_passes": 42,
+      "check_pass_rate": 0.6461538461538462,
+      "items_always_passing": 8,
+      "reference_chrf_mean": 52.737,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 38.155,
+          "outputs": [
+            {
+              "text": "Зберігти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.6,
+          "run_chrf_mean": 93.174,
+          "run_chrf_min": 88.624,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 95.45,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 3
+            },
+            {
+              "text": "Ваші зміни збережені.",
+              "runs": 2
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 0,
+          "problems": {
+            "missing: сум / пригніч / смут / журб / туж / туг / депрес / невесел / засмуч / хандр / кепськ / не в настрої": 5
+          },
+          "reference_chrf_mean": 14.424,
+          "outputs": [
+            {
+              "text": "Я відчуваю себе погано.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.6,
+          "run_chrf_mean": 55.509,
+          "run_chrf_min": 30.146,
+          "check_passes": 2,
+          "problems": {
+            "missing: розповів / проговори / вибовка / розбовка / розкри / зізна / видав / виказа / таємниц / секрет / правд / прохопи / вибалака / розказа": 3
+          },
+          "reference_chrf_mean": 18.997,
+          "outputs": [
+            {
+              "text": "Він нарешті відвернувся.",
+              "runs": 3
+            },
+            {
+              "text": "Він, нарешті, розкрив усе.",
+              "runs": 1
+            },
+            {
+              "text": "Він, нарешті, розказав все.",
+              "runs": 1
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 0,
+          "problems": {
+            "missing: дорог / статк / шален / купу грошей / капітал / захмарн / космічн / величезн / безбожн / цілого майна / статок / багатств": 5,
+            "avoided: рук": 5,
+            "avoided: ног": 5
+          },
+          "reference_chrf_mean": 21.521,
+          "outputs": [
+            {
+              "text": "Воно коштує ногу і руку.",
+              "runs": 5
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 0,
+          "problems": {
+            "missing: берег": 5,
+            "avoided: банк": 5
+          },
+          "reference_chrf_mean": 26.826,
+          "outputs": [
+            {
+              "text": "Банк річки стрімкий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.8,
+          "run_chrf_mean": 86.733,
+          "run_chrf_min": 62.301,
+          "check_passes": 0,
+          "problems": {
+            "untranslated": 1,
+            "missing: гонк / гонитв / змаган / race condition": 5
+          },
+          "reference_chrf_mean": 15.662,
+          "outputs": [
+            {
+              "text": "패치 вирішує проблему競態 в тліному робітнику.",
+              "runs": 4
+            },
+            {
+              "text": "패치 вирішує проблему競態 в тліworker.",
+              "runs": 1
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 86.168,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, доки завантаження не закінчиться.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.6,
+          "run_chrf_mean": 93.472,
+          "run_chrf_min": 88.154,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 67.731,
+          "outputs": [
+            {
+              "text": "Версія 2.4.1 була випущена 3 березня 2026 року і виправляє 12 бугів; див. https://example.com/notes.",
+              "runs": 3
+            },
+            {
+              "text": "Версія 2.4.1 була випущена 3 березня 2026 року і фіксує 12 бугів; див. https://example.com/notes.",
+              "runs": 2
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.8,
+          "run_chrf_mean": 91.774,
+          "run_chrf_min": 78.348,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 82.678,
+          "outputs": [
+            {
+              "text": "Швид працює в Chrome та Edge.",
+              "runs": 4
+            },
+            {
+              "text": "Shvyd працює в Chrome та Edge.",
+              "runs": 1
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 53.964,
+          "outputs": [
+            {
+              "text": "Ви можете вибрати іншу мову з меню. Ваше вибір пам'ятається на наступний раз, коли ви відкриваєте браузер.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.6,
+          "run_chrf_mean": 96.46,
+          "run_chrf_min": 91.351,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 64.011,
+          "outputs": [
+            {
+              "text": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, і браузер запам'ятає ваш вибір на наступну сесію. Натисніть Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати знову, не втративши ваш вибір.",
+              "runs": 3
+            },
+            {
+              "text": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, а браузер запам'ятатиме ваш вибір для наступної сесії. Натискайте Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати ще раз, не втративши ваш вибір.",
+              "runs": 1
+            },
+            {
+              "text": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, і браузер запам'ятатиме ваш вибір на наступну сесію. Натисніть Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати знову, не втративши ваш вибір.",
+              "runs": 1
+            }
+          ]
+        }
+      }
+    },
+    "deepl-latency_optimized-auto": {
+      "label": "DeepL speed",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 13,
+      "distinct_outputs_mean": 1,
+      "modal_share_mean": 1.0,
+      "run_chrf_mean": 100.0,
+      "run_chrf_min": 100.0,
+      "check_passes": 65,
+      "check_pass_rate": 1.0,
+      "items_always_passing": 13,
+      "reference_chrf_mean": 78.891,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Мені сумно.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 42.142,
+          "outputs": [
+            {
+              "text": "Зрештою він все видав.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 32.986,
+          "outputs": [
+            {
+              "text": "Це коштує ціле багатство.",
+              "runs": 5
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Берег річки крутий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 41.607,
+          "outputs": [
+            {
+              "text": "Цей патч усуває ситуацію гонки в фоновому робочому процесі.",
+              "runs": 5
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 92.492,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, поки завантаження не завершиться.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 81.341,
+          "outputs": [
+            {
+              "text": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 5
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 81.725,
+          "outputs": [
+            {
+              "text": "Shvyd працює в браузерах Chrome та Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 77.007,
+          "outputs": [
+            {
+              "text": "У меню ви можете вибрати іншу мову. Ваш вибір буде збережено до наступного запуску браузера.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 76.285,
+          "outputs": [
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі ви можете змінити мову перекладу, і браузер запам'ятає ваш вибір до наступного сеансу. Натисніть клавішу Escape або клацніть поза межами панелі, щоб закрити її. Виділений текст має залишитися виділеним, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдалося виконати, у панелі має з'явитися пояснення, що сталося, та пропозиція повторити спробу без втрати вашого виділення.",
+              "runs": 5
+            }
+          ]
+        }
+      }
+    },
+    "deepl-quality_optimized-auto": {
+      "label": "DeepL quality",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 13,
+      "distinct_outputs_mean": 1,
+      "modal_share_mean": 1.0,
+      "run_chrf_mean": 100.0,
+      "run_chrf_min": 100.0,
+      "check_passes": 65,
+      "check_pass_rate": 1.0,
+      "items_always_passing": 13,
+      "reference_chrf_mean": 78.926,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Мені сумно.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 42.142,
+          "outputs": [
+            {
+              "text": "Зрештою він все видав.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 32.986,
+          "outputs": [
+            {
+              "text": "Це коштує ціле багатство.",
+              "runs": 5
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Берег річки крутий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 41.607,
+          "outputs": [
+            {
+              "text": "Цей патч усуває ситуацію гонки в фоновому робочому процесі.",
+              "runs": 5
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 92.492,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, поки завантаження не завершиться.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 81.341,
+          "outputs": [
+            {
+              "text": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 5
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 81.725,
+          "outputs": [
+            {
+              "text": "Shvyd працює в браузерах Chrome та Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 77.007,
+          "outputs": [
+            {
+              "text": "У меню ви можете вибрати іншу мову. Ваш вибір буде збережено до наступного запуску браузера.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 76.736,
+          "outputs": [
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі ви можете змінити мову перекладу, і браузер запам'ятає ваш вибір до наступного сеансу. Натисніть клавішу Escape або клацніть поза межами панелі, щоб закрити її. Виділений текст має залишитися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдалося виконати, у панелі має з'явитися пояснення причини та пропозиція повторити спробу без втрати виділеного тексту.",
+              "runs": 5
+            }
+          ]
+        }
+      }
+    },
+    "gemini-3.5-flash-lite-complete": {
+      "label": "Gemini 3.5 Flash-Lite",
+      "attempted": 65,
+      "successful": 63,
+      "failed": 2,
+      "compared_items": 13,
+      "identical_items": 6,
+      "distinct_outputs_mean": 2,
+      "modal_share_mean": 0.777,
+      "run_chrf_mean": 86.789,
+      "run_chrf_min": 13.316,
+      "check_passes": 63,
+      "check_pass_rate": 1.0,
+      "items_always_passing": 13,
+      "reference_chrf_mean": 80.587,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 4,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 4,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 4
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 4,
+          "distinct_outputs": 2,
+          "modal_share": 0.5,
+          "run_chrf_mean": 43.374,
+          "run_chrf_min": 13.316,
+          "check_passes": 4,
+          "problems": {},
+          "reference_chrf_mean": 56.658,
+          "outputs": [
+            {
+              "text": "Я сумую.",
+              "runs": 2
+            },
+            {
+              "text": "Мені сумно.",
+              "runs": 2
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.6,
+          "run_chrf_mean": 65.99,
+          "run_chrf_min": 24.025,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 82.244,
+          "outputs": [
+            {
+              "text": "Зрештою він проговорився.",
+              "runs": 3
+            },
+            {
+              "text": "Зрештою він усе вибовкав.",
+              "runs": 1
+            },
+            {
+              "text": "Він зрештою проговорився.",
+              "runs": 1
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.8,
+          "run_chrf_mean": 73.972,
+          "run_chrf_min": 34.931,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 38.978,
+          "outputs": [
+            {
+              "text": "Це коштує цілий статок.",
+              "runs": 4
+            },
+            {
+              "text": "Це коштує шалені гроші.",
+              "runs": 1
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Берег річки крутий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.6,
+          "run_chrf_mean": 72.577,
+          "run_chrf_min": 50.875,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 44.474,
+          "outputs": [
+            {
+              "text": "Виправлення усуває ускладнення типу «стан гонки» у фоновому робочому процесі.",
+              "runs": 3
+            },
+            {
+              "text": "Цей патч усуває проблему стану гонки у фоновому робочому процесі.",
+              "runs": 1
+            },
+            {
+              "text": "Цей патч усуває стан гонки у фоновому робочому процесі.",
+              "runs": 1
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 66.139,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер до завершення завантаження.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.6,
+          "run_chrf_mean": 93.681,
+          "run_chrf_min": 82.425,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 97.397,
+          "outputs": [
+            {
+              "text": "Версію 2.4.1 випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 3
+            },
+            {
+              "text": "Версію 2.4.1 випущено 3 березня 2026 року, вона містить виправлення 12 помилок; див. https://example.com/notes.",
+              "runs": 1
+            },
+            {
+              "text": "Версію 2.4.1 випущено 3 березня 2026 року, і вона виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 1
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.6,
+          "run_chrf_mean": 85.244,
+          "run_chrf_min": 61.967,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 92.424,
+          "outputs": [
+            {
+              "text": "Shvyd працює в Chrome та Edge.",
+              "runs": 3
+            },
+            {
+              "text": "Швид працює в Chrome та Edge.",
+              "runs": 1
+            },
+            {
+              "text": "Shvyd працює у Chrome та Edge.",
+              "runs": 1
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 88.867,
+          "outputs": [
+            {
+              "text": "Ви можете вибрати іншу мову з меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 4,
+          "modal_share": 0.4,
+          "run_chrf_mean": 93.418,
+          "run_chrf_min": 89.701,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 79.548,
+          "outputs": [
+            {
+              "text": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. Ви можете змінити цільову мову на цій панелі, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишитися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдається виконати, панель повинна пояснити, що сталося, і запропонувати повторну спробу, не втрачаючи вашого виділення.",
+              "runs": 2
+            },
+            {
+              "text": "Коли ви виділяєте текст на вебсторінці, біля нього з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. Ви можете змінити цільову мову на цій панелі, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть поза межами панелі, щоб закрити її. Виділений текст повинен залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдається виконати, панель має пояснити, що сталося, і запропонувати повторну спробу без втрати вашого виділення.",
+              "runs": 1
+            },
+            {
+              "text": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. Ви можете змінити цільову мову на цій панелі, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза межами панелі, щоб закрити її. Виділений текст має залишитися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдається виконати, панель повинна пояснити, що сталося, і запропонувати повторну спробу без втрати виділення.",
+              "runs": 1
+            },
+            {
+              "text": "Коли ви виділяєте текст на вебсторінці, біля нього з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. Ви можете змінити цільову мову на цій панелі, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишитися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдається виконати, панель має пояснити, що сталося, і запропонувати повторну спробу без втрати виділення.",
+              "runs": 1
+            }
+          ]
+        }
+      }
+    },
+    "gemini-flash-lite-complete": {
+      "label": "Gemini 3.1 Flash-Lite",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 12,
+      "distinct_outputs_mean": 1.077,
+      "modal_share_mean": 0.985,
+      "run_chrf_mean": 97.386,
+      "run_chrf_min": 13.316,
+      "check_passes": 60,
+      "check_pass_rate": 0.9230769230769231,
+      "items_always_passing": 12,
+      "reference_chrf_mean": 88.895,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.8,
+          "run_chrf_mean": 66.024,
+          "run_chrf_min": 13.316,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 30.653,
+          "outputs": [
+            {
+              "text": "Я сумую.",
+              "runs": 4
+            },
+            {
+              "text": "Мені сумно.",
+              "runs": 1
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зрештою він проговорився.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Це коштує шалених грошей.",
+              "runs": 5
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Берег річки крутий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 0,
+          "problems": {
+            "missing: гонк / гонитв / змаган / race condition": 5,
+            "avoided: перегон": 5
+          },
+          "reference_chrf_mean": 48.927,
+          "outputs": [
+            {
+              "text": "Цей патч усуває стан перегонів у фоновому робочому процесі.",
+              "runs": 5
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, доки завантаження не завершиться.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 96.18,
+          "outputs": [
+            {
+              "text": "Версію 2.4.1 було випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 5
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Shvyd працює в Chrome та Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 93.387,
+          "outputs": [
+            {
+              "text": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 86.492,
+          "outputs": [
+            {
+              "text": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи виділення.",
+              "runs": 5
+            }
+          ]
+        }
+      }
+    },
+    "go-deepseek-v4.1-flash": {
+      "label": "Go DeepSeek V4.1 Flash",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 11,
+      "distinct_outputs_mean": 1.231,
+      "modal_share_mean": 0.923,
+      "run_chrf_mean": 96.271,
+      "run_chrf_min": 36.626,
+      "check_passes": 65,
+      "check_pass_rate": 1.0,
+      "items_always_passing": 13,
+      "reference_chrf_mean": 82.336,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 13.316,
+          "outputs": [
+            {
+              "text": "Я сумую.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.4,
+          "run_chrf_mean": 55.177,
+          "run_chrf_min": 36.626,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 42.368,
+          "outputs": [
+            {
+              "text": "Зрештою він усе вибовкав.",
+              "runs": 2
+            },
+            {
+              "text": "Зрештою він розкрив таємницю.",
+              "runs": 2
+            },
+            {
+              "text": "Зрештою він усе розповів.",
+              "runs": 1
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Це коштує шалених грошей.",
+              "runs": 5
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Берег річки крутий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 68.531,
+          "outputs": [
+            {
+              "text": "Патч усуває стан гонки у фоновому робітнику.",
+              "runs": 5
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, доки завантаження не завершиться.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.6,
+          "run_chrf_mean": 96.971,
+          "run_chrf_min": 93.678,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 95.333,
+          "outputs": [
+            {
+              "text": "Версію 2.4.1 випущено 3 березня 2026 року, і вона виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 3
+            },
+            {
+              "text": "Версію 2.4.1 було випущено 3 березня 2026 року, і вона виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 2
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Shvyd працює в Chrome та Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 68.281,
+          "outputs": [
+            {
+              "text": "Ви можете вибрати іншу мову з меню. Ваш вибір буде запам'ятано наступного разу, коли ви відкриєте браузер.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 99.373,
+          "run_chrf_min": 98.433,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 82.535,
+          "outputs": [
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. У цій панелі ви можете змінити цільову мову, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу без втрати вашого виділення.",
+              "runs": 5
+            }
+          ]
+        }
+      }
+    },
+    "go-deepseek-v4.1-flash-fast": {
+      "label": "Go DeepSeek V4.1 Flash Fast",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 10,
+      "distinct_outputs_mean": 1.308,
+      "modal_share_mean": 0.892,
+      "run_chrf_mean": 95.557,
+      "run_chrf_min": 42.999,
+      "check_passes": 64,
+      "check_pass_rate": 0.9846153846153847,
+      "items_always_passing": 12,
+      "reference_chrf_mean": 81.573,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 13.316,
+          "outputs": [
+            {
+              "text": "Я сумую.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.4,
+          "run_chrf_mean": 65.903,
+          "run_chrf_min": 42.999,
+          "check_passes": 4,
+          "problems": {
+            "missing: розповів / проговори / вибовка / розбовка / розкри / зізна / видав / виказа / таємниц / секрет / правд / прохопи / вибалака / розказа": 1
+          },
+          "reference_chrf_mean": 43.132,
+          "outputs": [
+            {
+              "text": "Зрештою він усе вибовкав.",
+              "runs": 2
+            },
+            {
+              "text": "Зрештою він вибовкав усе.",
+              "runs": 2
+            },
+            {
+              "text": "Зрештою він розколовся.",
+              "runs": 1
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.6,
+          "run_chrf_mean": 79.361,
+          "run_chrf_min": 63.492,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 85.397,
+          "outputs": [
+            {
+              "text": "Це коштує шалених грошей.",
+              "runs": 3
+            },
+            {
+              "text": "Це коштує шалені гроші.",
+              "runs": 2
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Берег річки крутий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 68.531,
+          "outputs": [
+            {
+              "text": "Патч усуває стан гонки у фоновому робітнику.",
+              "runs": 5
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, доки завантаження не завершиться.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.6,
+          "run_chrf_mean": 96.971,
+          "run_chrf_min": 93.678,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 95.333,
+          "outputs": [
+            {
+              "text": "Версію 2.4.1 випущено 3 березня 2026 року, і вона виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 3
+            },
+            {
+              "text": "Версію 2.4.1 було випущено 3 березня 2026 року, і вона виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 2
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Shvyd працює в Chrome та Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 72.529,
+          "outputs": [
+            {
+              "text": "Ви можете вибрати іншу мову в меню. Ваш вибір буде запам'ятано наступного разу, коли ви відкриєте браузер.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 82.213,
+          "outputs": [
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. У цій панелі ви можете змінити цільову мову, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу без втрати вашого виділення.",
+              "runs": 5
+            }
+          ]
+        }
+      }
+    },
+    "go-glm-5.3-flash": {
+      "label": "Go GLM-5.3 Flash",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 9,
+      "distinct_outputs_mean": 1.769,
+      "modal_share_mean": 0.831,
+      "run_chrf_mean": 90.986,
+      "run_chrf_min": 16.441,
+      "check_passes": 62,
+      "check_pass_rate": 0.9538461538461539,
+      "items_always_passing": 12,
+      "reference_chrf_mean": 84.794,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Мені сумно.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 4,
+          "modal_share": 0.4,
+          "run_chrf_mean": 57.267,
+          "run_chrf_min": 30.475,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 35.451,
+          "outputs": [
+            {
+              "text": "Зрештою він видав усі секрети.",
+              "runs": 2
+            },
+            {
+              "text": "Зрештою він видав усю правду.",
+              "runs": 1
+            },
+            {
+              "text": "Зрештою він видав секрет.",
+              "runs": 1
+            },
+            {
+              "text": "Врешті-решт він видав таємницю.",
+              "runs": 1
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 5,
+          "modal_share": 0.2,
+          "run_chrf_mean": 39.03,
+          "run_chrf_min": 16.441,
+          "check_passes": 2,
+          "problems": {
+            "avoided: рук": 2,
+            "avoided: ног": 2,
+            "too long": 2,
+            "missing: дорог / статк / шален / купу грошей / капітал / захмарн / космічн / величезн / безбожн / цілого майна / статок / багатств": 1
+          },
+          "reference_chrf_mean": 37.769,
+          "outputs": [
+            {
+              "text": "Це коштує дуже дорого. (Дослівно: «Це коштує руку й ногу».)",
+              "runs": 1
+            },
+            {
+              "text": "Це коштує величезних грошей.",
+              "runs": 1
+            },
+            {
+              "text": "Це коштує дуже дорого. (дослівно: «Це коштує руку й ногу»)",
+              "runs": 1
+            },
+            {
+              "text": "Це коштує дуже дорого.",
+              "runs": 1
+            },
+            {
+              "text": "Це коштує як золоте яйце.",
+              "runs": 1
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Берег річки крутий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 61.284,
+          "outputs": [
+            {
+              "text": "Патч усуває стан гонки у фоновому робочому процесі.",
+              "runs": 5
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, доки завантаження не завершиться.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.6,
+          "run_chrf_mean": 89.301,
+          "run_chrf_min": 81.069,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 88.375,
+          "outputs": [
+            {
+              "text": "Версію 2.4.1 було випущено 3 березня 2026 року, і вона виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 3
+            },
+            {
+              "text": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 2
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Shvyd працює в Chrome та Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 93.387,
+          "outputs": [
+            {
+              "text": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.6,
+          "run_chrf_mean": 97.217,
+          "run_chrf_min": 92.603,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 86.054,
+          "outputs": [
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється маленька кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи вашого виділення.",
+              "runs": 3
+            },
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється маленька кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеним варіантом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи вашого виділення.",
+              "runs": 1
+            },
+            {
+              "text": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється маленька кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи вашого виділення.",
+              "runs": 1
+            }
+          ]
+        }
+      }
+    },
+    "go-mimo-v2.6-flash": {
+      "label": "Go MiMo-V2.6 Flash",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 8,
+      "distinct_outputs_mean": 1.923,
+      "modal_share_mean": 0.8,
+      "run_chrf_mean": 87.392,
+      "run_chrf_min": 11.453,
+      "check_passes": 64,
+      "check_pass_rate": 0.9846153846153847,
+      "items_always_passing": 12,
+      "reference_chrf_mean": 78.584,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.6,
+          "run_chrf_mean": 48.35,
+          "run_chrf_min": 11.453,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 66.552,
+          "outputs": [
+            {
+              "text": "Мені сумно.",
+              "runs": 3
+            },
+            {
+              "text": "Мене огортає смуток.",
+              "runs": 2
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 32.742,
+          "outputs": [
+            {
+              "text": "Він зрештою все розповів.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 5,
+          "modal_share": 0.2,
+          "run_chrf_mean": 39.115,
+          "run_chrf_min": 27.634,
+          "check_passes": 4,
+          "problems": {
+            "missing: дорог / статк / шален / купу грошей / капітал / захмарн / космічн / величезн / безбожн / цілого майна / статок / багатств": 1
+          },
+          "reference_chrf_mean": 46.657,
+          "outputs": [
+            {
+              "text": "Це коштує цілого статка.",
+              "runs": 1
+            },
+            {
+              "text": "Це коштує нечувано дорого.",
+              "runs": 1
+            },
+            {
+              "text": "Це коштує космічних грошей.",
+              "runs": 1
+            },
+            {
+              "text": "Це коштує нечувані гроші.",
+              "runs": 1
+            },
+            {
+              "text": "Це коштує величезних грошей.",
+              "runs": 1
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 82.019,
+          "outputs": [
+            {
+              "text": "Берег річки крутій.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 5,
+          "modal_share": 0.2,
+          "run_chrf_mean": 57.707,
+          "run_chrf_min": 31.089,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 44.313,
+          "outputs": [
+            {
+              "text": "Виправлення усуває гонку даних у фоновому працівникові.",
+              "runs": 1
+            },
+            {
+              "text": "Патч усуває умову гонки у фоновому воркері.",
+              "runs": 1
+            },
+            {
+              "text": "Патч усуває гонку у фоновому воркере.",
+              "runs": 1
+            },
+            {
+              "text": "Патч усуває умову гонки у фоновому працівнику.",
+              "runs": 1
+            },
+            {
+              "text": "Патч усуває умову гонки в фоновому працівнику.",
+              "runs": 1
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.8,
+          "run_chrf_mean": 92.936,
+          "run_chrf_min": 81.323,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 86.687,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, доки завантаження не буде завершено.",
+              "runs": 4
+            },
+            {
+              "text": "Не закривайте браузер, доки завантаження не завершиться.",
+              "runs": 1
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 81.341,
+          "outputs": [
+            {
+              "text": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 5
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Shvyd працює в Chrome та Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 93.387,
+          "outputs": [
+            {
+              "text": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.6,
+          "run_chrf_mean": 97.993,
+          "run_chrf_min": 96.317,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 87.896,
+          "outputs": [
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступної сесії. Натисніть Escape або клацніть за межами панелі, щоб її закрити. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не втративши ваше виділення.",
+              "runs": 3
+            },
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам'ятає ваш вибір для наступної сесії. Натисніть Escape або клацніть за межами панелі, щоб її закрити. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не втративши ваше виділення.",
+              "runs": 1
+            },
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам'ятає ваш вибір для наступної сесії. Натисніть Escape або клацніть за межами панелі, щоб її закрити. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не втративши вашого виділення.",
+              "runs": 1
+            }
+          ]
+        }
+      }
+    },
+    "go-qwen3.8-flash": {
+      "label": "Go Qwen3.8 Flash",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 9,
+      "distinct_outputs_mean": 1.692,
+      "modal_share_mean": 0.846,
+      "run_chrf_mean": 94.842,
+      "run_chrf_min": 33.927,
+      "check_passes": 61,
+      "check_pass_rate": 0.9384615384615385,
+      "items_always_passing": 12,
+      "reference_chrf_mean": 77.922,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 13.316,
+          "outputs": [
+            {
+              "text": "Я сумую.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 42.34,
+          "outputs": [
+            {
+              "text": "Зрештою він розкрив таємницю.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.8,
+          "run_chrf_mean": 74.845,
+          "run_chrf_min": 33.927,
+          "check_passes": 1,
+          "problems": {
+            "missing: дорог / статк / шален / купу грошей / капітал / захмарн / космічн / величезн / безбожн / цілого майна / статок / багатств": 4
+          },
+          "reference_chrf_mean": 47.142,
+          "outputs": [
+            {
+              "text": "Це коштує ціле стан.",
+              "runs": 4
+            },
+            {
+              "text": "Це коштує шалених грошей.",
+              "runs": 1
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Берег річки крутий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 4,
+          "modal_share": 0.4,
+          "run_chrf_mean": 72.12,
+          "run_chrf_min": 56.92,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 54.666,
+          "outputs": [
+            {
+              "text": "Виправлення усунуло стан гонитви у фоновому процесі.",
+              "runs": 2
+            },
+            {
+              "text": "Патч усунує стан гонитви у фоновому процесі.",
+              "runs": 1
+            },
+            {
+              "text": "Патч усунув стан гонитви у фоновому процесі.",
+              "runs": 1
+            },
+            {
+              "text": "Патч виправляє стан гонки у фоновому процесі.",
+              "runs": 1
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, доки завантаження не завершиться.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 3,
+          "modal_share": 0.4,
+          "run_chrf_mean": 90.441,
+          "run_chrf_min": 79.655,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 79.024,
+          "outputs": [
+            {
+              "text": "Версію 2.4.1 було випущено 3 березня 2026 року; вона виправляє 12 помилок. Детальніше: https://example.com/notes.",
+              "runs": 2
+            },
+            {
+              "text": "Версію 2.4.1 було випущено 3 березня 2026 року; вона містить виправлення 12 помилок. Детальніше: https://example.com/notes.",
+              "runs": 2
+            },
+            {
+              "text": "Версію 2.4.1 було випущено 3 березня 2026 року; вона виправляє 12 помилок. Докладніше: https://example.com/notes.",
+              "runs": 1
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Shvyd працює в Chrome та Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 95.187,
+          "outputs": [
+            {
+              "text": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено для наступного відкриття браузера.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 4,
+          "modal_share": 0.4,
+          "run_chrf_mean": 95.536,
+          "run_chrf_min": 92.603,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 81.313,
+          "outputs": [
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступної сесії. Щоб закрити панель, натисніть клавішу Escape або клікніть поза її межами. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит завершиться невдало, панель має пояснити причину помилки та запропонувати повторну спробу без втрати виділеного тексту.",
+              "runs": 2
+            },
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, а браузер запам'ятає ваш вибір для наступної сесії. Щоб закрити панель, натисніть клавішу Escape або клікніть поза її межами. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, у панелі слід пояснити причину помилки та запропонувати повторну спробу без втрати виділеного тексту.",
+              "runs": 1
+            },
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступної сесії. Щоб закрити панель, натисніть клавішу Escape або клікніть поза її межами. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити причину помилки та запропонувати повторну спробу без втрати виділеного тексту.",
+              "runs": 1
+            },
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, а браузер запам'ятає ваш вибір для наступної сесії. Щоб закрити панель, натисніть клавішу Escape або клікніть поза її межами. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторну спробу без втрати виділеного тексту.",
+              "runs": 1
+            }
+          ]
+        }
+      }
+    },
+    "groq-qwen-complete": {
+      "label": "Groq Qwen3.8 27B",
+      "attempted": 65,
+      "successful": 65,
+      "failed": 0,
+      "compared_items": 13,
+      "identical_items": 11,
+      "distinct_outputs_mean": 1.154,
+      "modal_share_mean": 0.954,
+      "run_chrf_mean": 98.616,
+      "run_chrf_min": 75.944,
+      "check_passes": 65,
+      "check_pass_rate": 1.0,
+      "items_always_passing": 13,
+      "reference_chrf_mean": 68.997,
+      "items": {
+        "word-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "банк",
+              "runs": 5
+            }
+          ]
+        },
+        "word-save": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Зберегти",
+              "runs": 5
+            }
+          ]
+        },
+        "short-saved": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Ваші зміни збережено.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-blue": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 13.316,
+          "outputs": [
+            {
+              "text": "Я сумую.",
+              "runs": 5
+            }
+          ]
+        },
+        "idiom-beans": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.6,
+          "run_chrf_mean": 87.51,
+          "run_chrf_min": 75.944,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 17.334,
+          "outputs": [
+            {
+              "text": "Врешті-решт він видав секрет.",
+              "runs": 3
+            },
+            {
+              "text": "Врешті-решт він видав все.",
+              "runs": 2
+            }
+          ]
+        },
+        "idiom-arm": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 33.226,
+          "outputs": [
+            {
+              "text": "Це коштує дуже дорого.",
+              "runs": 5
+            }
+          ]
+        },
+        "river-bank": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 45.828,
+          "outputs": [
+            {
+              "text": "Річковий берег крутий.",
+              "runs": 5
+            }
+          ]
+        },
+        "tech-race": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 49.72,
+          "outputs": [
+            {
+              "text": "Патч усуняє стан гонки у фоновому робочому процесі.",
+              "runs": 5
+            }
+          ]
+        },
+        "negation": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 100.0,
+          "outputs": [
+            {
+              "text": "Не закривайте браузер, доки завантаження не завершиться.",
+              "runs": 5
+            }
+          ]
+        },
+        "numbers-url": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 2,
+          "modal_share": 0.8,
+          "run_chrf_mean": 94.5,
+          "run_chrf_min": 86.25,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 84.641,
+          "outputs": [
+            {
+              "text": "Версію 2.4.1 було випущено 3 березня 2026 року; у ній виправлено 12 помилок; див. https://example.com/notes.",
+              "runs": 4
+            },
+            {
+              "text": "Версію 2.4.1 було випущено 3 березня 2026 року, і вона виправляє 12 помилок; див. https://example.com/notes.",
+              "runs": 1
+            }
+          ]
+        },
+        "names": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 83.772,
+          "outputs": [
+            {
+              "text": "Shvyd працює у Chrome та Edge.",
+              "runs": 5
+            }
+          ]
+        },
+        "sentence-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 88.867,
+          "outputs": [
+            {
+              "text": "Ви можете вибрати іншу мову з меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+              "runs": 5
+            }
+          ]
+        },
+        "paragraph-1": {
+          "attempted": 5,
+          "successful": 5,
+          "distinct_outputs": 1,
+          "modal_share": 1.0,
+          "run_chrf_mean": 100.0,
+          "run_chrf_min": 100.0,
+          "check_passes": 5,
+          "problems": {},
+          "reference_chrf_mean": 80.258,
+          "outputs": [
+            {
+              "text": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. Ви можете змінити мову перекладу в цій панелі, і браузер запам'ятає ваш вибір для наступної сесії. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторну спробу без втрати виділення.",
+              "runs": 5
+            }
+          ]
+        }
+      }
+    }
+  }
+}

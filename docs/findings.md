@@ -151,6 +151,20 @@ confusion, and non-obvious constraints.
   `/zen/go/v1/models` before comparing Go runs across dates. The separate
   `deepseek-v4.1-flash-fast` route reports about ten times the `allowance` of
   the standard route for the same text in each response's usage block.
+- OpenCode Go answers HTTP 400 `MissingSessionID` unless a request carries an
+  `x-opencode-session` header (a UUID and `ses_` plus 32 hex digits both
+  work), and Cloudflare answers 403 error 1010 to requests with no
+  `User-Agent`. The current base URL is `https://opencode.ai/inference/go`;
+  `/zen/go/v1` still answers.
+- Groq's free tier limits `qwen/qwen3.8-27b` to 10 requests a minute and 100
+  requests a day (December 2026). Run `scripts/benchmark-cloud.py` with
+  `--groq-interval 6.5`, and expect one full rerun plus one quality run to
+  spend the day's requests.
+- LLM routes at temperature 0 still return different wordings for the same
+  text, mostly in idioms and technical terms; Azure, DeepL and Cloudflare do
+  not. `scripts/score-translations.py` measures this from saved runner results.
+  Its keyword checks miss some valid paraphrases and pass some grammar errors,
+  so read the outputs it lists before trusting a pass rate.
 - `scripts/benchmark-cloud.py` sends one request at a time across all selected
   variants. A slow route, such as Gemini 3.8 Flash taking 30 seconds, holds up
   the others, and DeepL closes an idle keep-alive connection within about two

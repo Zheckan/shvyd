@@ -1,0 +1,702 @@
+{
+  "metadata": {
+    "started_at": "2026-12-20T23:28:53.256038+00:00",
+    "pair": "en->uk",
+    "transport": "Python http.client HTTP/1.1",
+    "rounds": 5,
+    "seed": 42,
+    "local_cache": false,
+    "measurement_mode": "repeated",
+    "input_file": "docs/benchmarks/inputs-quality-en-uk.json",
+    "llm_output_limit": "max(512, source characters), capped at 4000 tokens; Groq also capped by GROQ_MAX_OUTPUT_TOKENS",
+    "groq_max_output_tokens": 1000,
+    "timing": "request start to entire response body; network included",
+    "cohere_minimum_start_interval_seconds": 3.2,
+    "deepl_minimum_start_interval_seconds": 2.0,
+    "new_provider_pacing": {
+      "groq": "30 RPM and conservative 8000 TPM reservation",
+      "groq_output_tokens_per_minute": 1000,
+      "gemini_minimum_seconds": 15.0,
+      "cerebras_minimum_seconds": 2.1,
+      "azure_characters_per_second": 500
+    },
+    "harness_sha256": "843cf45b82adaa19b5c76543eb8ac49103fd549d78c8b75af0e549d4d51ea8b4",
+    "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+    "configuration": {
+      "providers": {
+        "azure": {
+          "configured": true,
+          "region": "",
+          "endpoint": "https://api.cognitive.microsofttranslator.com",
+          "api_version": "2026-06-06"
+        },
+        "deepl": {
+          "configured": true,
+          "endpoint": "https://api-free.deepl.com"
+        },
+        "cohere": {
+          "configured": true,
+          "endpoint": "https://api.cohere.com",
+          "model": "north-small-translate-09-2026"
+        },
+        "google": {
+          "configured": false,
+          "endpoint": "https://translation.googleapis.com"
+        },
+        "groq": {
+          "configured": true,
+          "endpoint": "https://api.groq.com",
+          "model": "qwen/qwen3.8-27b"
+        },
+        "gemini": {
+          "configured": true,
+          "endpoint": "https://generativelanguage.googleapis.com",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "cerebras": {
+          "configured": false,
+          "endpoint": "https://api.cerebras.ai",
+          "model": "qwen-3.8-27b"
+        },
+        "cloudflare": {
+          "configured": true,
+          "endpoint": "https://api.cloudflare.com",
+          "model": "@cf/meta/m2m100-1.2b",
+          "token_present": true,
+          "account_id_present": true
+        }
+      }
+    },
+    "finished_at": "2026-12-20T23:29:35.453166+00:00"
+  },
+  "inputs": [
+    {
+      "id": "word-bank",
+      "size": "word",
+      "text": "bank",
+      "reference": "банк",
+      "expect": [
+        [
+          "банк",
+          "берег"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "word-save",
+      "size": "word",
+      "text": "Save",
+      "reference": "Зберегти",
+      "expect": [
+        [
+          "збер"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "short-saved",
+      "size": "short",
+      "text": "Your changes have been saved.",
+      "reference": "Ваші зміни збережено.",
+      "expect": [
+        [
+          "збережен"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "idiom-blue",
+      "size": "short",
+      "text": "I am feeling blue.",
+      "reference": "Мені сумно.",
+      "expect": [
+        [
+          "сум",
+          "пригніч",
+          "смут",
+          "журб",
+          "туж",
+          "туг",
+          "депрес",
+          "невесел",
+          "засмуч",
+          "хандр",
+          "кепськ",
+          "не в настрої"
+        ]
+      ],
+      "avoid": [
+        "синь",
+        "синій",
+        "синя",
+        "синім",
+        "блакит",
+        "голуб"
+      ]
+    },
+    {
+      "id": "idiom-beans",
+      "size": "short",
+      "text": "He eventually spilled the beans.",
+      "reference": "Зрештою він проговорився.",
+      "expect": [
+        [
+          "розповів",
+          "проговори",
+          "вибовка",
+          "розбовка",
+          "розкри",
+          "зізна",
+          "видав",
+          "виказа",
+          "таємниц",
+          "секрет",
+          "правд",
+          "прохопи",
+          "вибалака"
+        ]
+      ],
+      "avoid": [
+        "боб",
+        "квасол",
+        "розсипа",
+        "просипа",
+        "пролив",
+        "розлив"
+      ]
+    },
+    {
+      "id": "idiom-arm",
+      "size": "short",
+      "text": "It costs an arm and a leg.",
+      "reference": "Це коштує шалених грошей.",
+      "expect": [
+        [
+          "дорог",
+          "статк",
+          "шален",
+          "купу грошей",
+          "капітал",
+          "захмарн",
+          "космічн",
+          "величезн",
+          "безбожн",
+          "цілого майна"
+        ]
+      ],
+      "avoid": [
+        "рук",
+        "ног"
+      ]
+    },
+    {
+      "id": "river-bank",
+      "size": "short",
+      "text": "The river bank is steep.",
+      "reference": "Берег річки крутий.",
+      "expect": [
+        [
+          "берег"
+        ]
+      ],
+      "avoid": [
+        "банк"
+      ]
+    },
+    {
+      "id": "tech-race",
+      "size": "sentence",
+      "text": "The patch addresses a race condition in the background worker.",
+      "reference": "Патч усуває стан гонитви у фоновому обробнику.",
+      "expect": [
+        [
+          "гонк",
+          "гонитв",
+          "змаган",
+          "race condition"
+        ]
+      ],
+      "avoid": [
+        "расов",
+        "перегон"
+      ]
+    },
+    {
+      "id": "negation",
+      "size": "sentence",
+      "text": "Do not close the browser until the download is finished.",
+      "reference": "Не закривайте браузер, доки завантаження не завершиться.",
+      "expect": [
+        [
+          "не закрива",
+          "не закрийте"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "numbers-url",
+      "size": "sentence",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "reference": "Версію 2.4.1 випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+      "expect": [
+        [
+          "2.4.1"
+        ],
+        [
+          "3 берез"
+        ],
+        [
+          "2026"
+        ],
+        [
+          "12 "
+        ],
+        [
+          "https://example.com/notes"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "names",
+      "size": "short",
+      "text": "Shvyd works in Chrome and Edge.",
+      "reference": "Shvyd працює в Chrome та Edge.",
+      "expect": [
+        [
+          "shvyd",
+          "швид"
+        ],
+        [
+          "chrome",
+          "хром"
+        ],
+        [
+          "edge",
+          "едж"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "sentence-1",
+      "size": "sentence",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "reference": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено до наступного відкриття браузера.",
+      "expect": [
+        [
+          "мов"
+        ],
+        [
+          "меню"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "paragraph-1",
+      "size": "paragraph",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "reference": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір до наступного сеансу. Щоб закрити панель, натисніть Escape або клацніть за її межами. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не скасовуючи виділення.",
+      "expect": [
+        [
+          "кнопк"
+        ],
+        [
+          "панел"
+        ],
+        [
+          "escape",
+          "esc"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    }
+  ],
+  "variants": [
+    {
+      "id": "groq-qwen-complete",
+      "provider": "groq",
+      "endpoint": "https://api.groq.com",
+      "model": "qwen/qwen3.8-27b",
+      "stream": false,
+      "detect": true
+    }
+  ],
+  "preflight": [],
+  "samples": [
+    {
+      "started_at": "2026-12-20T23:28:53.256533+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 358.79,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 359.165,
+      "variant": "groq-qwen-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.231592182,
+        "prompt_tokens": 29,
+        "prompt_time": 0.004865284,
+        "completion_tokens": 4,
+        "completion_time": 0.022620019,
+        "total_tokens": 33,
+        "total_time": 0.027485303
+      },
+      "phase": "cold-first",
+      "round": -1
+    },
+    {
+      "started_at": "2026-12-20T23:28:57.329320+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 106.418,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 106.723,
+      "variant": "groq-qwen-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "Патч усуняє стан гонки у фоновому робочому процесі.",
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.016692438,
+        "prompt_tokens": 39,
+        "prompt_time": 0.00249356,
+        "completion_tokens": 22,
+        "completion_time": 0.042063601,
+        "total_tokens": 61,
+        "total_time": 0.044557161
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:29:01.259449+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 71.921,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 72.111,
+      "variant": "groq-qwen-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Річковий берег крутий.",
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.017007422,
+        "prompt_tokens": 34,
+        "prompt_time": 0.002293633,
+        "completion_tokens": 10,
+        "completion_time": 0.01923862,
+        "total_tokens": 44,
+        "total_time": 0.021532253
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:05.208430+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 69.909,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 70.226,
+      "variant": "groq-qwen-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.017337612,
+        "prompt_tokens": 34,
+        "prompt_time": 0.002155505,
+        "completion_tokens": 10,
+        "completion_time": 0.01920791,
+        "total_tokens": 44,
+        "total_time": 0.021363415
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:09.393637+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 247.582,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 247.669,
+      "variant": "groq-qwen-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версію 2.4.1 було випущено 3 березня 2026 року; у ній виправлено 12 помилок; див. https://example.com/notes.",
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.020663468,
+        "prompt_tokens": 61,
+        "prompt_time": 0.00925329,
+        "completion_tokens": 48,
+        "completion_time": 0.185995691,
+        "total_tokens": 109,
+        "total_time": 0.195248981
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:29:15.277588+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 1325.594,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 1325.802,
+      "variant": "groq-qwen-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на веб-сторінці, поруч із ним з’являється невелика кнопка перекладу. Натисніть кнопку, щоб відкрити панель із перекладом. Ви можете змінити мову перекладу в цій панелі, і браузер запам’ятає ваш вибір для наступної сесії. Натисніть Escape або клацніть поза панеллю, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторну спробу без втрати виділення.",
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.022891821,
+        "prompt_tokens": 127,
+        "prompt_time": 0.017583245,
+        "completion_tokens": 184,
+        "completion_time": 1.254002112,
+        "total_tokens": 311,
+        "total_time": 1.271585357
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:29:19.215508+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 72.501,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 72.769,
+      "variant": "groq-qwen-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Це коштує дуже дорого.",
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.017224441,
+        "prompt_tokens": 36,
+        "prompt_time": 0.00249051,
+        "completion_tokens": 8,
+        "completion_time": 0.015388551,
+        "total_tokens": 44,
+        "total_time": 0.017879061
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:23.494301+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 181.733,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 182.002,
+      "variant": "groq-qwen-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову з меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.061618005,
+        "prompt_tokens": 51,
+        "prompt_time": 5.7399e-05,
+        "completion_tokens": 32,
+        "completion_time": 0.091254597,
+        "total_tokens": 83,
+        "total_time": 0.091311996
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:29:27.544494+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 203.778,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 204.059,
+      "variant": "groq-qwen-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.028737623,
+        "prompt_tokens": 39,
+        "prompt_time": 0.000118239,
+        "completion_tokens": 19,
+        "completion_time": 0.153569627,
+        "total_tokens": 58,
+        "total_time": 0.153687866
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:29:31.452213+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 108.284,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 108.425,
+      "variant": "groq-qwen-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я сумую.",
+      "finish_reason": "stop",
+      "usage": {
+        "queue_time": 0.052077152,
+        "prompt_tokens": 33,
+        "prompt_time": 0.002669378,
+        "completion_tokens": 5,
+        "completion_time": 0.025097379,
+        "total_tokens": 38,
+        "total_time": 0.027766757
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:35.412372+00:00",
+      "ok": false,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 429,
+      "headers_ms": 35.082,
+      "retry_after": "6",
+      "connection_reused": true,
+      "milliseconds": 35.387,
+      "variant": "groq-qwen-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "provider_error": {
+        "error": {
+          "message": "Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_REDACTED` service tier `on_demand` on requests per minute (RPM): Limit 10, Used 10, Requested 1. Please try again in 6s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing",
+          "type": "requests",
+          "code": "rate_limit_exceeded"
+        }
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    }
+  ],
+  "blocked": [
+    {
+      "provider": "google",
+      "reason": "No Google Cloud Translation API key configured"
+    },
+    {
+      "provider": "groq",
+      "reason": "Authentication, billing, or quota rejection; further requests stopped"
+    }
+  ],
+  "summary": {
+    "groq-qwen-complete": {
+      "cold-first": {
+        "attempted": 1,
+        "successful": 1,
+        "failed": 0,
+        "median_ms": 359.17,
+        "p95_ms": 359.17,
+        "min_ms": 359.17,
+        "max_ms": 359.17,
+        "reused_connections": 0
+      },
+      "warm": {
+        "attempted": 10,
+        "successful": 9,
+        "failed": 1,
+        "median_ms": 108.42,
+        "p95_ms": 1325.8,
+        "min_ms": 70.23,
+        "max_ms": 1325.8,
+        "reused_connections": 9
+      }
+    }
+  }
+}

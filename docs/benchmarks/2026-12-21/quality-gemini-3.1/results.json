@@ -1,0 +1,2728 @@
+{
+  "metadata": {
+    "started_at": "2026-12-20T23:28:53.253794+00:00",
+    "pair": "en->uk",
+    "transport": "Python http.client HTTP/1.1",
+    "rounds": 5,
+    "seed": 42,
+    "local_cache": false,
+    "measurement_mode": "repeated",
+    "input_file": "docs/benchmarks/inputs-quality-en-uk.json",
+    "llm_output_limit": "max(512, source characters), capped at 4000 tokens; Groq also capped by GROQ_MAX_OUTPUT_TOKENS",
+    "groq_max_output_tokens": 1000,
+    "timing": "request start to entire response body; network included",
+    "cohere_minimum_start_interval_seconds": 3.2,
+    "deepl_minimum_start_interval_seconds": 2.0,
+    "new_provider_pacing": {
+      "groq": "30 RPM and conservative 8000 TPM reservation",
+      "groq_output_tokens_per_minute": 1000,
+      "gemini_minimum_seconds": 15.0,
+      "cerebras_minimum_seconds": 2.1,
+      "azure_characters_per_second": 500
+    },
+    "harness_sha256": "843cf45b82adaa19b5c76543eb8ac49103fd549d78c8b75af0e549d4d51ea8b4",
+    "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+    "configuration": {
+      "providers": {
+        "azure": {
+          "configured": true,
+          "region": "",
+          "endpoint": "https://api.cognitive.microsofttranslator.com",
+          "api_version": "2026-06-06"
+        },
+        "deepl": {
+          "configured": true,
+          "endpoint": "https://api-free.deepl.com"
+        },
+        "cohere": {
+          "configured": true,
+          "endpoint": "https://api.cohere.com",
+          "model": "north-small-translate-09-2026"
+        },
+        "google": {
+          "configured": false,
+          "endpoint": "https://translation.googleapis.com"
+        },
+        "groq": {
+          "configured": true,
+          "endpoint": "https://api.groq.com",
+          "model": "qwen/qwen3.8-27b"
+        },
+        "gemini": {
+          "configured": true,
+          "endpoint": "https://generativelanguage.googleapis.com",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "cerebras": {
+          "configured": false,
+          "endpoint": "https://api.cerebras.ai",
+          "model": "qwen-3.8-27b"
+        },
+        "cloudflare": {
+          "configured": true,
+          "endpoint": "https://api.cloudflare.com",
+          "model": "@cf/meta/m2m100-1.2b",
+          "token_present": true,
+          "account_id_present": true
+        }
+      }
+    },
+    "finished_at": "2026-12-20T23:45:54.025931+00:00"
+  },
+  "inputs": [
+    {
+      "id": "word-bank",
+      "size": "word",
+      "text": "bank",
+      "reference": "банк",
+      "expect": [
+        [
+          "банк",
+          "берег"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "word-save",
+      "size": "word",
+      "text": "Save",
+      "reference": "Зберегти",
+      "expect": [
+        [
+          "збер"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "short-saved",
+      "size": "short",
+      "text": "Your changes have been saved.",
+      "reference": "Ваші зміни збережено.",
+      "expect": [
+        [
+          "збережен"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "idiom-blue",
+      "size": "short",
+      "text": "I am feeling blue.",
+      "reference": "Мені сумно.",
+      "expect": [
+        [
+          "сум",
+          "пригніч",
+          "смут",
+          "журб",
+          "туж",
+          "туг",
+          "депрес",
+          "невесел",
+          "засмуч",
+          "хандр",
+          "кепськ",
+          "не в настрої"
+        ]
+      ],
+      "avoid": [
+        "синь",
+        "синій",
+        "синя",
+        "синім",
+        "блакит",
+        "голуб"
+      ]
+    },
+    {
+      "id": "idiom-beans",
+      "size": "short",
+      "text": "He eventually spilled the beans.",
+      "reference": "Зрештою він проговорився.",
+      "expect": [
+        [
+          "розповів",
+          "проговори",
+          "вибовка",
+          "розбовка",
+          "розкри",
+          "зізна",
+          "видав",
+          "виказа",
+          "таємниц",
+          "секрет",
+          "правд",
+          "прохопи",
+          "вибалака"
+        ]
+      ],
+      "avoid": [
+        "боб",
+        "квасол",
+        "розсипа",
+        "просипа",
+        "пролив",
+        "розлив"
+      ]
+    },
+    {
+      "id": "idiom-arm",
+      "size": "short",
+      "text": "It costs an arm and a leg.",
+      "reference": "Це коштує шалених грошей.",
+      "expect": [
+        [
+          "дорог",
+          "статк",
+          "шален",
+          "купу грошей",
+          "капітал",
+          "захмарн",
+          "космічн",
+          "величезн",
+          "безбожн",
+          "цілого майна"
+        ]
+      ],
+      "avoid": [
+        "рук",
+        "ног"
+      ]
+    },
+    {
+      "id": "river-bank",
+      "size": "short",
+      "text": "The river bank is steep.",
+      "reference": "Берег річки крутий.",
+      "expect": [
+        [
+          "берег"
+        ]
+      ],
+      "avoid": [
+        "банк"
+      ]
+    },
+    {
+      "id": "tech-race",
+      "size": "sentence",
+      "text": "The patch addresses a race condition in the background worker.",
+      "reference": "Патч усуває стан гонитви у фоновому обробнику.",
+      "expect": [
+        [
+          "гонк",
+          "гонитв",
+          "змаган",
+          "race condition"
+        ]
+      ],
+      "avoid": [
+        "расов",
+        "перегон"
+      ]
+    },
+    {
+      "id": "negation",
+      "size": "sentence",
+      "text": "Do not close the browser until the download is finished.",
+      "reference": "Не закривайте браузер, доки завантаження не завершиться.",
+      "expect": [
+        [
+          "не закрива",
+          "не закрийте"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "numbers-url",
+      "size": "sentence",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "reference": "Версію 2.4.1 випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+      "expect": [
+        [
+          "2.4.1"
+        ],
+        [
+          "3 берез"
+        ],
+        [
+          "2026"
+        ],
+        [
+          "12 "
+        ],
+        [
+          "https://example.com/notes"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "names",
+      "size": "short",
+      "text": "Shvyd works in Chrome and Edge.",
+      "reference": "Shvyd працює в Chrome та Edge.",
+      "expect": [
+        [
+          "shvyd",
+          "швид"
+        ],
+        [
+          "chrome",
+          "хром"
+        ],
+        [
+          "edge",
+          "едж"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "sentence-1",
+      "size": "sentence",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "reference": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено до наступного відкриття браузера.",
+      "expect": [
+        [
+          "мов"
+        ],
+        [
+          "меню"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "paragraph-1",
+      "size": "paragraph",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "reference": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір до наступного сеансу. Щоб закрити панель, натисніть Escape або клацніть за її межами. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не скасовуючи виділення.",
+      "expect": [
+        [
+          "кнопк"
+        ],
+        [
+          "панел"
+        ],
+        [
+          "escape",
+          "esc"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    }
+  ],
+  "variants": [
+    {
+      "id": "gemini-flash-lite-complete",
+      "provider": "gemini",
+      "endpoint": "https://generativelanguage.googleapis.com",
+      "model": "gemini-3.1-flash-lite",
+      "stream": false,
+      "detect": true
+    }
+  ],
+  "preflight": [],
+  "samples": [
+    {
+      "started_at": "2026-12-20T23:28:53.254381+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 410.777,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 410.944,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 3,
+        "totalTokenCount": 21,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "cold-first",
+      "round": -1
+    },
+    {
+      "started_at": "2026-12-20T23:29:08.254531+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 319.463,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 319.833,
+      "variant": "gemini-flash-lite-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "Цей патч усуває стан перегонів у фоновому робочому процесі.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 28,
+        "candidatesTokenCount": 21,
+        "totalTokenCount": 49,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:29:23.254636+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 316.699,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 316.79,
+      "variant": "gemini-flash-lite-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки крутий.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 8,
+        "totalTokenCount": 31,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:38.254833+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 288.151,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 288.49,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 29,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:53.254957+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 363.707,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 364.046,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версію 2.4.1 було випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 51,
+        "candidatesTokenCount": 44,
+        "totalTokenCount": 95,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 51
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:30:08.255113+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 897.587,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 897.944,
+      "variant": "gemini-flash-lite-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з’являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам’ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи виділення.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 116,
+        "candidatesTokenCount": 172,
+        "totalTokenCount": 288,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 116
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:30:23.255271+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 596.71,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 597.03,
+      "variant": "gemini-flash-lite-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Це коштує шалених грошей.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 25,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 35,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 25
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:30:38.255431+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 370.387,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 370.73,
+      "variant": "gemini-flash-lite-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 40,
+        "candidatesTokenCount": 26,
+        "totalTokenCount": 66,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 40
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:30:53.255534+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 316.588,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 316.914,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 28,
+        "candidatesTokenCount": 17,
+        "totalTokenCount": 45,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:31:08.255888+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 293.368,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 293.702,
+      "variant": "gemini-flash-lite-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я сумую.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 22,
+        "candidatesTokenCount": 4,
+        "totalTokenCount": 26,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 22
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:31:23.256043+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 292.446,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 292.949,
+      "variant": "gemini-flash-lite-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Зрештою він проговорився.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 9,
+        "totalTokenCount": 32,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:31:38.256233+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 268.594,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 268.96,
+      "variant": "gemini-flash-lite-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 1,
+        "totalTokenCount": 19,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:31:53.256226+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 348.587,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 348.963,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 3,
+        "totalTokenCount": 21,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:32:08.256451+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 262.807,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 263.217,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 26,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 36,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 26
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 0,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:32:23.256692+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 394.627,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 395.02,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 29,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:32:38.256938+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 296.651,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 297.062,
+      "variant": "gemini-flash-lite-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Це коштує шалених грошей.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 25,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 35,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 25
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:32:53.257140+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 440.122,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 440.213,
+      "variant": "gemini-flash-lite-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "Цей патч усуває стан перегонів у фоновому робочому процесі.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 28,
+        "candidatesTokenCount": 21,
+        "totalTokenCount": 49,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:33:08.257297+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 336.055,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 336.985,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 28,
+        "candidatesTokenCount": 17,
+        "totalTokenCount": 45,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:33:23.257342+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 553.914,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 554.0,
+      "variant": "gemini-flash-lite-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки крутий.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 8,
+        "totalTokenCount": 31,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:33:38.257575+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 429.605,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 429.881,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 26,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 36,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 26
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:33:53.257738+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 494.651,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 494.845,
+      "variant": "gemini-flash-lite-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Зрештою він проговорився.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 9,
+        "totalTokenCount": 32,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:34:08.257864+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 351.83,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 352.169,
+      "variant": "gemini-flash-lite-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 40,
+        "candidatesTokenCount": 26,
+        "totalTokenCount": 66,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 40
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:34:23.257989+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 514.884,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 515.19,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версію 2.4.1 було випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 51,
+        "candidatesTokenCount": 44,
+        "totalTokenCount": 95,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 51
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:34:38.258173+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 330.549,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 330.859,
+      "variant": "gemini-flash-lite-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я сумую.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 22,
+        "candidatesTokenCount": 4,
+        "totalTokenCount": 26,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 22
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:34:53.258397+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 376.706,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 376.995,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 3,
+        "totalTokenCount": 21,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:35:08.258643+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 994.894,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 995.257,
+      "variant": "gemini-flash-lite-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з’являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам’ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи виділення.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 116,
+        "candidatesTokenCount": 172,
+        "totalTokenCount": 288,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 116
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:35:23.258790+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 258.803,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 259.123,
+      "variant": "gemini-flash-lite-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 1,
+        "totalTokenCount": 19,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 1,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:35:38.258791+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 327.704,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 328.034,
+      "variant": "gemini-flash-lite-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 40,
+        "candidatesTokenCount": 26,
+        "totalTokenCount": 66,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 40
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:35:53.258942+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 270.971,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 271.117,
+      "variant": "gemini-flash-lite-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Мені сумно.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 22,
+        "candidatesTokenCount": 5,
+        "totalTokenCount": 27,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 22
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:36:08.259063+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 411.252,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 411.612,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 26,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 36,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 26
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:36:23.259297+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 377.282,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 377.676,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 28,
+        "candidatesTokenCount": 17,
+        "totalTokenCount": 45,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:36:38.259407+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 304.419,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 304.512,
+      "variant": "gemini-flash-lite-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "Цей патч усуває стан перегонів у фоновому робочому процесі.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 28,
+        "candidatesTokenCount": 21,
+        "totalTokenCount": 49,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:36:53.259671+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 270.684,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 270.851,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 3,
+        "totalTokenCount": 21,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:37:08.259849+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 688.1,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 689.691,
+      "variant": "gemini-flash-lite-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з’являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам’ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи виділення.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 116,
+        "candidatesTokenCount": 172,
+        "totalTokenCount": 288,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 116
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:37:23.260001+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 442.445,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 442.819,
+      "variant": "gemini-flash-lite-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Це коштує шалених грошей.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 25,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 35,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 25
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:37:38.260157+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 316.851,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 317.132,
+      "variant": "gemini-flash-lite-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки крутий.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 8,
+        "totalTokenCount": 31,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:37:53.260381+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 579.529,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 579.632,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 29,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:38:08.260593+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 336.171,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 336.48,
+      "variant": "gemini-flash-lite-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 1,
+        "totalTokenCount": 19,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:38:23.260811+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 304.195,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 305.544,
+      "variant": "gemini-flash-lite-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Зрештою він проговорився.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 9,
+        "totalTokenCount": 32,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:38:38.260950+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 351.557,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 351.993,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версію 2.4.1 було випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 51,
+        "candidatesTokenCount": 44,
+        "totalTokenCount": 95,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 51
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 2,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:38:53.261087+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 303.349,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 303.73,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 29,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:39:08.261242+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 583.52,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 583.883,
+      "variant": "gemini-flash-lite-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з’являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам’ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи виділення.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 116,
+        "candidatesTokenCount": 172,
+        "totalTokenCount": 288,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 116
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:39:23.261345+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 379.83,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 380.193,
+      "variant": "gemini-flash-lite-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 40,
+        "candidatesTokenCount": 26,
+        "totalTokenCount": 66,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 40
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:39:38.261498+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 407.274,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 407.609,
+      "variant": "gemini-flash-lite-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "Цей патч усуває стан перегонів у фоновому робочому процесі.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 28,
+        "candidatesTokenCount": 21,
+        "totalTokenCount": 49,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:39:53.261512+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 338.838,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 338.962,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 28,
+        "candidatesTokenCount": 17,
+        "totalTokenCount": 45,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:40:08.261619+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 422.749,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 423.095,
+      "variant": "gemini-flash-lite-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я сумую.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 22,
+        "candidatesTokenCount": 4,
+        "totalTokenCount": 26,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 22
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:40:23.261824+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 341.857,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 342.277,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версію 2.4.1 було випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 51,
+        "candidatesTokenCount": 44,
+        "totalTokenCount": 95,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 51
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:40:38.262020+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 238.55,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 238.647,
+      "variant": "gemini-flash-lite-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 1,
+        "totalTokenCount": 19,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:40:53.262116+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 287.18,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 287.476,
+      "variant": "gemini-flash-lite-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Зрештою він проговорився.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 9,
+        "totalTokenCount": 32,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:41:08.262297+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 498.819,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 499.116,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 26,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 36,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 26
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:41:23.262489+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 287.548,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 287.859,
+      "variant": "gemini-flash-lite-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Це коштує шалених грошей.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 25,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 35,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 25
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:41:38.262707+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 380.116,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 380.416,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 3,
+        "totalTokenCount": 21,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:41:53.262776+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 599.131,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 599.209,
+      "variant": "gemini-flash-lite-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки крутий.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 8,
+        "totalTokenCount": 31,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 3,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:42:08.262980+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 287.368,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 287.752,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 6,
+        "totalTokenCount": 29,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:42:23.263030+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 405.921,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 406.223,
+      "variant": "gemini-flash-lite-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено під час наступного відкриття браузера.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 40,
+        "candidatesTokenCount": 26,
+        "totalTokenCount": 66,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 40
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:42:38.263212+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 925.518,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 925.86,
+      "variant": "gemini-flash-lite-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "Цей патч усуває стан перегонів у фоновому робочому процесі.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 28,
+        "candidatesTokenCount": 21,
+        "totalTokenCount": 49,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:42:53.263318+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 317.911,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 318.211,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 3,
+        "totalTokenCount": 21,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:43:08.263423+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 282.534,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 282.607,
+      "variant": "gemini-flash-lite-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки крутий.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 8,
+        "totalTokenCount": 31,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:43:23.263533+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 264.615,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 264.737,
+      "variant": "gemini-flash-lite-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 1,
+        "totalTokenCount": 19,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:43:38.263656+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 769.585,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 769.696,
+      "variant": "gemini-flash-lite-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з’являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам’ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи виділення.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 116,
+        "candidatesTokenCount": 172,
+        "totalTokenCount": 288,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 116
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:43:53.263909+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 262.482,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 262.816,
+      "variant": "gemini-flash-lite-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я сумую.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 22,
+        "candidatesTokenCount": 4,
+        "totalTokenCount": 26,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 22
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:44:08.263887+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 613.117,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 613.222,
+      "variant": "gemini-flash-lite-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Це коштує шалених грошей.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 25,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 35,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 25
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:44:23.263964+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 335.173,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 336.659,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версію 2.4.1 було випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 51,
+        "candidatesTokenCount": 44,
+        "totalTokenCount": 95,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 51
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:44:38.264115+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 640.894,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 641.008,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 26,
+        "candidatesTokenCount": 10,
+        "totalTokenCount": 36,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 26
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:44:53.264705+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 320.29,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 320.45,
+      "variant": "gemini-flash-lite-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Зрештою він проговорився.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 9,
+        "totalTokenCount": 32,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:45:08.264960+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 450.58,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 450.683,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 28,
+        "candidatesTokenCount": 17,
+        "totalTokenCount": 45,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 28
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "warm",
+      "round": 4,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:45:23.264993+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 409.434,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 409.553,
+      "variant": "gemini-flash-lite-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 18,
+        "candidatesTokenCount": 3,
+        "totalTokenCount": 21,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 18
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:45:38.265245+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 395.639,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 395.945,
+      "variant": "gemini-flash-lite-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки крутий.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 23,
+        "candidatesTokenCount": 8,
+        "totalTokenCount": 31,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 23
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:45:53.265271+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 746.246,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 746.61,
+      "variant": "gemini-flash-lite-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з’являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити цільову мову, і браузер запам’ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не вдасться виконати, панель має пояснити, що сталося, і запропонувати повторити спробу, не втрачаючи виділення.",
+      "finish_reason": "STOP",
+      "usage": {
+        "promptTokenCount": 116,
+        "candidatesTokenCount": 172,
+        "totalTokenCount": 288,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 116
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "reasoning_characters": 0,
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    }
+  ],
+  "blocked": [
+    {
+      "provider": "google",
+      "reason": "No Google Cloud Translation API key configured"
+    }
+  ],
+  "summary": {
+    "gemini-flash-lite-complete": {
+      "cold-first": {
+        "attempted": 1,
+        "successful": 1,
+        "failed": 0,
+        "median_ms": 410.94,
+        "p95_ms": 410.94,
+        "min_ms": 410.94,
+        "max_ms": 410.94,
+        "reused_connections": 0
+      },
+      "warm": {
+        "attempted": 65,
+        "successful": 65,
+        "failed": 0,
+        "median_ms": 348.96,
+        "p95_ms": 769.7,
+        "min_ms": 238.65,
+        "max_ms": 995.26,
+        "reused_connections": 65
+      },
+      "fresh": {
+        "attempted": 3,
+        "successful": 3,
+        "failed": 0,
+        "median_ms": 409.55,
+        "p95_ms": 746.61,
+        "min_ms": 395.94,
+        "max_ms": 746.61,
+        "reused_connections": 0
+      }
+    }
+  }
+}
