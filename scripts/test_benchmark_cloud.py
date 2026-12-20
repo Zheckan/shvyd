@@ -57,6 +57,25 @@ class BenchmarkPacingTests(unittest.TestCase):
         # 42.72 seconds to fit a 1,000-output-token/minute refill budget.
         self.assertGreaterEqual(starts[1] - starts[0], 42.72)
 
+    def test_truncated_groq_generation_still_spends_output_token_budget(self):
+        starts = []
+
+        def translate(text, started):
+            starts.append((text, started))
+            if text.startswith("b"):
+                # The account's output ceiling cuts the generation short: the
+                # request fails, but Groq still counts the 1,000 generated tokens.
+                return {"ok": False, "status": 200, "finish_reason": "length",
+                        "usage": {"completion_tokens": 1000}, "translation": "частковий"}
+            return {"ok": True, "status": 200, "usage": {"completion_tokens": 10},
+                    "translation": "переклад"}
+
+        self.run_simulated(translate)
+        truncated = next(index for index, (text, _) in enumerate(starts) if text.startswith("b"))
+        # Any request after a spent 1,000-token budget reserves at least 512
+        # tokens, so it waits at least 512 tokens' worth of refill (30.72 s).
+        self.assertGreaterEqual(starts[truncated + 1][1] - starts[truncated][1], 30.72)
+
     def test_quota_rejection_during_fresh_phase_stops_remaining_requests(self):
         attempts = []
 

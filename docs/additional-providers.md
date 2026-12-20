@@ -2,7 +2,7 @@
 
 Researched on 2026-10-02. The project prioritizes English to Ukrainian, short selections, low latency, a small extension, and a useful recurring free allowance. These are candidates for further measurement. Published token-generation speeds do not establish the time until a complete translation arrives.
 
-The later [model research](benchmarks/2026-10-02/model-research.md) and [model comparison](benchmarks/2026-10-02/model-comparison-report.md) cover Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, and five models through OpenCode Go. Go generation became available in that later run. Cerebras is now excluded at the user's request; its earlier setup notes below remain historical context.
+The later [model research](benchmarks/2026-10-02/model-research.md) and [model comparison](benchmarks/2026-10-02/model-comparison-report.md) cover Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, and five models through OpenCode Go. Go generation became available in that later run. The [2026-12-20 rerun](benchmarks/2026-12-20/comparison-report.md) repeats every cloud route and adds Go's DeepSeek V4.1 Flash 1214 update and its Fast route. Cerebras is now excluded at the user's request; its earlier setup notes below remain historical context.
 
 ## Researched shortlist
 
@@ -35,7 +35,7 @@ The attempt also collected an Azure control: one initial request and 36 warm att
 
 Raw attempt: [go-195318/results.json](benchmarks/2026-10-02/go-195318/results.json). The earlier completed comparison remains [cloud-report.md](benchmarks/2026-10-02/cloud-report.md).
 
-The reusable [Go runner](../scripts/benchmark-opencode-go.py) defaults to the 18-input corpus and three rounds. Each run sends one request at a time, without hidden retries, using persistent HTTP/1.1 connections. It reports first translated text separately from reasoning output and full completion. MiMo requests disable thinking. GLM uses `reasoning_effort=low`; the later live test found that Go rejects Z.ai's native `thinking` field, so that field is omitted for GLM. DeepSeek V4 requests also set `reasoning_effort=none`, because the native disable field alone did not prevent reasoning on that route. V4.1 returned no reasoning with the native disable setting. Qwen uses the documented Anthropic-compatible Messages endpoint. The later model report preserves both the original requests and the corrected configurations.
+The reusable [Go runner](../scripts/benchmark-opencode-go.py) defaults to the 18-input corpus and three rounds. Each run sends one request at a time, without hidden retries, using persistent HTTP/1.1 connections. It reports first translated text separately from reasoning output and full completion. MiMo requests disable thinking. GLM uses `reasoning_effort=low`; the later live test found that Go rejects Z.ai's native `thinking` field, so that field is omitted for GLM. DeepSeek V4 requests also set `reasoning_effort=none`, because the native disable field alone did not prevent reasoning on that route; Go has since dropped V4, and the runner no longer offers it. V4.1 and V4.1 Fast returned no reasoning with the native disable setting. Qwen uses the documented Anthropic-compatible Messages endpoint. The later model report preserves both the original requests and the corrected configurations.
 
 To repeat after the account's five-hour allowance becomes available:
 

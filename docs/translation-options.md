@@ -1,6 +1,6 @@
 # Translation options and prototype recommendation
 
-Updated 2026-10-03. Measurements were collected on 2026-10-02, translating English to Ukrainian from an Apple M4 Pro / 48 GiB Mac.
+Updated 2026-12-20. The timings below come from the 2026-12-20 matched rerun on an Intel Core i7-10510U / 15 GiB Linux laptop. Earlier measurements were collected on 2026-10-02 from an Apple M4 Pro / 48 GiB Mac. All translate English to Ukrainian.
 
 ## Working recommendation
 
@@ -12,14 +12,14 @@ The choice is about the API contract as well as the model. A dedicated service a
 
 ## What our practical choices are
 
-| Choice                                        | Proposed role                            | Why consider it                                                                                       | Main limitation observed                                                                                                 |
-| --------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Azure Translator, standard NMT                | Default for the prototype                | Fast completed results across the tested sizes; automatic source detection in the translation request | Some idiom wording was awkward                                                                                           |
-| DeepL, latency optimized                      | Selectable alternative                   | More natural wording on our small idiom sample; completed the full realistic repeated corpus          | Slower than Azure; the configured free allowance is finite                                                               |
-| Groq, Qwen3.8 27B, reasoning off              | Optional short-text streaming experiment | Fastest observed first text for the matched paragraph; competitive completion time                    | Account output limits prevented reliable repeated large-text tests                                                       |
-| Gemini 3.5 Flash-Lite, minimal thinking       | General LLM alternative if needed        | All 18 selected warm requests completed, covering all six sizes                                       | Slower complete translations than Azure and DeepL in the matched samples                                                 |
-| Cohere North Small Translate                  | Translation-focused LLM alternative      | Starts text quickly; natural handling of the sampled idioms                                           | Long translations take much longer to finish; trial and production terms need to fit usage                               |
-| OpenCode Go, DeepSeek V4 Flash, reasoning off | Recorded experiment                      | Strongest tested Go route across the text sizes after correcting reasoning settings                   | Slower completion than the dedicated APIs; Go is intended for coding-agent use rather than being our translation service |
+| Choice                                               | Proposed role                            | Why consider it                                                                                       | Main limitation observed                                                                                                                               |
+| ---------------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Azure Translator, standard NMT                       | Default for the prototype                | Fast completed results across the tested sizes; automatic source detection in the translation request | Some idiom wording was awkward                                                                                                                         |
+| DeepL, latency optimized                             | Selectable alternative                   | More natural wording on our small idiom sample; completed the full realistic repeated corpus          | Slower than Azure; the configured free allowance is finite                                                                                             |
+| Groq, Qwen3.8 27B, reasoning off                     | Optional short-text streaming experiment | Fastest observed first text for the matched paragraph; competitive completion time                    | Account output limits prevented reliable repeated large-text tests                                                                                     |
+| Gemini 3.5 Flash-Lite, minimal thinking              | General LLM alternative if needed        | All 18 selected warm requests completed, covering all six sizes                                       | Slower complete translations than Azure and DeepL in the matched samples                                                                               |
+| Cohere North Small Translate                         | Translation-focused LLM alternative      | Starts text quickly; natural handling of the sampled idioms                                           | Long translations take much longer to finish: 24.8 s for 623 words in December, up from 6.3 s in October; trial and production terms need to fit usage |
+| OpenCode Go, DeepSeek V4.1 Flash Fast, reasoning off | Recorded experiment                      | Fastest Go route measured; close to Gemini Flash-Lite at every size in the December rerun             | Uses about ten times the Go allowance of the standard route; Go is intended for coding-agent use rather than being our translation service             |
 
 North Small Translate is a purpose-built generative translation model, between the usual dedicated NMT service and a general chat model. Its [official documentation](https://docs.cohere.com/docs/north-small-translate-1.0) describes free-tier access and separate commercial terms. The working model ID in our account was `north-small-translate-09-2026`.
 
@@ -27,23 +27,24 @@ OpenCode Go's intended use and subscription limits are described in its [officia
 
 ## Comparable timings
 
-Seconds, medians of three successful warm repeats of each identical source. The sentence has 21 words, the paragraph 90 words, and the large passage 623 words. Earlier and later providers ran in different batches; service load and provider caching were not controlled.
+Seconds, medians of three successful warm repeats of each identical source, all from the [2026-12-20 rerun](benchmarks/2026-12-20/comparison-report.md). The sentence has 21 words, the paragraph 90 words, and the large passage 623 words. The routes ran in one session, in overlapping processes against different hosts. Service load and provider caching were not controlled. The rerun report also lists the October numbers, which came from a different machine and network.
 
-| Route                               | Sentence complete |     Paragraph first text | Paragraph complete | Large passage complete |
-| ----------------------------------- | ----------------: | -----------------------: | -----------------: | ---------------------: |
-| Azure, automatic source             |             0.157 | 0.481, complete response |              0.481 |                  0.398 |
-| DeepL speed, automatic source       |             0.242 | 0.758, complete response |              0.758 |                  1.007 |
-| DeepL quality, automatic source     |             0.281 | 1.003, complete response |              1.003 |                  1.315 |
-| Groq Qwen3.8 27B                    |             0.261 |                    0.064 |              0.444 |  Not measured reliably |
-| North Small Translate               |             0.331 |                    0.216 |              1.023 |                  6.303 |
-| Gemini 3.5 Flash-Lite               |             0.641 |                    0.677 |              1.199 |                  3.884 |
-| Go DeepSeek V4 Flash, reasoning off |             0.587 |                    0.544 |              1.030 |                  5.218 |
+| Route                                      | Sentence complete |     Paragraph first text | Paragraph complete |      Large passage complete |
+| ------------------------------------------ | ----------------: | -----------------------: | -----------------: | --------------------------: |
+| Azure, automatic source                    |             0.136 | 0.337, complete response |              0.337 |                       0.362 |
+| DeepL speed, automatic source              |             0.223 | 0.623, complete response |              0.623 |                       0.737 |
+| DeepL quality, automatic source            |             0.197 | 0.770, complete response |              0.770 |                       1.131 |
+| Groq Qwen3.8 27B                           |             0.191 |                    0.104 |              0.630 | Cut off by the output limit |
+| North Small Translate                      |             0.780 |                    0.261 |              3.502 |                      24.763 |
+| Gemini 3.1 Flash-Lite                      |             0.455 |                    0.355 |              0.710 |                       3.142 |
+| Gemini 3.5 Flash-Lite                      |             0.492 |                    0.373 |              0.790 |                       5.479 |
+| Go DeepSeek V4.1 Flash Fast, reasoning off |             0.342 |                    0.471 |              0.806 |                       4.039 |
 
-Azure and DeepL return complete responses on the tested routes; the other rows stream. Starting text quickly can make a popup feel responsive, but it does not mean the translation is finished. Groq shows that LLMs are not universally slower. Its paragraph completion was slightly faster than Azure's in these batches, while the account's 1,000-output-token restriction blocked the largest repeated request.
+Azure and DeepL return complete responses on the tested routes; the other rows stream. Starting text quickly can make a popup feel responsive, but it does not mean the translation is finished. Groq shows that LLMs are not universally slower: it starts text in about 0.1 seconds and finishes the sentence faster than DeepL. The account's 1,000-output-token limit cut off every large request.
 
 These are service-call timings, including network and response reading, not extension click-to-visible measurements. A longer passage being faster than a paragraph in one provider's sample is not a general rule. The small matched sample does not establish a stable latency ranking or independent translation-quality score.
 
-The earlier dedicated-provider comparison covered 18 distinct texts, three at each of six sizes, repeated three times. Azure, both DeepL modes, and North completed all 54 warm requests per variant. The newer model comparison uses one source at each size, repeated three times. Both datasets remain available rather than treating their sample counts as interchangeable.
+The earlier dedicated-provider comparison covered 18 distinct texts, three at each of six sizes, repeated three times. Azure, both DeepL modes, and North completed all 54 warm requests per variant. The model comparisons use one source at each size, repeated three times. Both datasets remain available rather than treating their sample counts as interchangeable.
 
 ## Free usage and setup
 
@@ -56,10 +57,10 @@ Provider credentials and setup instructions are in [api-keys.md](api-keys.md). K
 
 ## Other tested routes
 
-- Gemini 3.8 Flash was slower than 3.5 Flash-Lite in our run and completed 14 of 18 warm attempts. High-demand errors and an account-specific daily limit were retained in the archive.
-- Go GLM-5.3 Flash started the sentence slightly faster than Gemini 3.5 Flash-Lite, but its paragraph took 9.375 seconds to complete and all three large requests timed out. Raycast's Vercel route was not measured, so this is not a result for Raycast.
-- Go DeepSeek V4.1 Flash, Qwen3.8 Flash, and MiMo-V2.6 Flash were slower than the corrected V4 route in the matched samples.
-- Command R7B had translation errors and slow long-text completion. Cloudflare M2M100 omitted source content in at least 24 of 54 warm responses. MyMemory had weaker sampled idiom handling. None is recommended as the default from this evidence.
+- Gemini 3.8 Flash was overloaded in the December rerun: 7 of 15 warm attempts completed, taking 13 to 34 seconds, and the rest returned HTTP 503 or timed out. In October it was slower than 3.5 Flash-Lite and completed 14 of 18. The free tier allows this account 20 requests per day for the model.
+- Go GLM-5.3 Flash completed the 623-word passage in December, in a median 28.9 seconds, after all three large requests timed out in October. Its sentence took 1.9 seconds, up from 0.6. Raycast's Vercel route was not measured, so this is not a result for Raycast.
+- Go dropped DeepSeek V4 Flash, October's best Go route, by December 2026. The standard `deepseek-v4.1-flash` route, which now serves the 1214 update, Qwen3.8 Flash, and MiMo-V2.6 Flash were slower than the V4.1 Fast route at every size.
+- Command R7B had translation errors and slow long-text completion. Cloudflare M2M100 omitted source content in at least 24 of 54 warm responses in October, and dropped most of the long and large passages in every December round. MyMemory had weaker sampled idiom handling. None is recommended as the default from this evidence.
 
 ## First prototype scope
 
@@ -79,5 +80,6 @@ Offline mode and a tiny open-weight browser LLM remain speculative, outside the 
 - [Azure, DeepL, and Cohere comparison, including actual idiom outputs](benchmarks/2026-10-02/cloud-report.md)
 - [Groq, earlier Gemini, and Cloudflare results and quota failures](benchmarks/2026-10-02/additional-cloud-report.md)
 - [New Gemini and five OpenCode Go models](benchmarks/2026-10-02/model-comparison-report.md)
+- [December matched rerun of every cloud route, including Go DeepSeek V4.1 Flash Fast](benchmarks/2026-12-20/comparison-report.md)
 - [Model-size research and browser-LLM opinion](benchmarks/2026-10-02/model-research.md)
 - [All dated runs and reproduction instructions](benchmarks/README.md)

@@ -486,7 +486,9 @@ def run_benchmark(args, config):
                 time.sleep(delay)
             last_start[provider] = time.monotonic()
         sample = translate(item, text, connection, config)
-        if provider == "groq" and sample.get("ok"):
+        # A generation cut short by the output ceiling still spent its tokens,
+        # so debit every response that generated output, not only successes.
+        if provider == "groq" and sample.get("status") == 200:
             now = time.monotonic()
             groq_budget["remaining"] = min(args.groq_output_tpm, groq_budget["remaining"] +
                                            (now - groq_budget["updated"]) * args.groq_output_tpm / 60)

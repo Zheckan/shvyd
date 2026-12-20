@@ -1,0 +1,1699 @@
+{
+  "metadata": {
+    "started_at": "2026-12-20T21:36:09.812538+00:00",
+    "pair": "en->uk",
+    "transport": "Python http.client HTTP/1.1",
+    "rounds": 3,
+    "seed": 42,
+    "local_cache": false,
+    "measurement_mode": "repeated",
+    "input_file": "docs/benchmarks/inputs-groq-paced-en-uk.json",
+    "llm_output_limit": "max(512, source characters), capped at 4000 tokens; Groq also capped by GROQ_MAX_OUTPUT_TOKENS",
+    "groq_max_output_tokens": 1000,
+    "timing": "request start to entire response body; network included",
+    "cohere_minimum_start_interval_seconds": 3.2,
+    "deepl_minimum_start_interval_seconds": 2.0,
+    "new_provider_pacing": {
+      "groq": "30 RPM and conservative 8000 TPM reservation",
+      "groq_output_tokens_per_minute": 1000,
+      "gemini_minimum_seconds": 15.0,
+      "cerebras_minimum_seconds": 2.1,
+      "azure_characters_per_second": 500
+    },
+    "harness_sha256": "689217b81626bb8c24d9d55f20c2ffe5da4af15e424a84213b916a84dca4f15c",
+    "input_sha256": "6754f9ede48659704044aa1fa2130a795df37a424b882eef30860df8c61e4181",
+    "configuration": {
+      "providers": {
+        "azure": {
+          "configured": true,
+          "region": "",
+          "endpoint": "https://api.cognitive.microsofttranslator.com",
+          "api_version": "2026-06-06"
+        },
+        "deepl": {
+          "configured": true,
+          "endpoint": "https://api-free.deepl.com"
+        },
+        "cohere": {
+          "configured": true,
+          "endpoint": "https://api.cohere.com",
+          "model": "north-small-translate-09-2026"
+        },
+        "google": {
+          "configured": false,
+          "endpoint": "https://translation.googleapis.com"
+        },
+        "groq": {
+          "configured": true,
+          "endpoint": "https://api.groq.com",
+          "model": "qwen/qwen3.8-27b"
+        },
+        "gemini": {
+          "configured": true,
+          "endpoint": "https://generativelanguage.googleapis.com",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "cerebras": {
+          "configured": false,
+          "endpoint": "https://api.cerebras.ai",
+          "model": "qwen-3.8-27b"
+        },
+        "cloudflare": {
+          "configured": true,
+          "endpoint": "https://api.cloudflare.com",
+          "model": "@cf/meta/m2m100-1.2b",
+          "token_present": true,
+          "account_id_present": true
+        }
+      }
+    },
+    "finished_at": "2026-12-20T21:41:02.708056+00:00"
+  },
+  "inputs": [
+    {
+      "id": "word-1",
+      "size": "word",
+      "text": "bank"
+    },
+    {
+      "id": "short-1",
+      "size": "short",
+      "text": "Open the settings."
+    },
+    {
+      "id": "sentence-1",
+      "size": "sentence",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser."
+    },
+    {
+      "id": "paragraph-1",
+      "size": "paragraph",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection."
+    },
+    {
+      "id": "long-1",
+      "size": "long",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result."
+    },
+    {
+      "id": "large-1",
+      "size": "large",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.\n\nNetwork connections make a measurable difference. The first request can include DNS lookup, a TCP connection, and a TLS handshake before the service receives any text. Later requests may reuse that connection. A benchmark should show both cases and should record the time until the entire translation is available. For a streamed response, also record when the first translated characters arrive.\n\nTranslation quality depends on context. A river bank and a financial bank share the same English spelling but require different Ukrainian words. Idioms such as feeling blue and spilling the beans should preserve their intended meaning. A fast engine that translates these expressions literally can make a paragraph harder to understand. Evaluate complete passages as well as isolated labels.\n\nLong passages need enough space in the panel to remain readable. Set a maximum height and allow the text to scroll inside it. Preserve paragraph boundaries where possible, and keep the close button accessible while scrolling. Keyboard users should be able to move focus into the panel, copy the translation, and return to the original page without losing their place.\n\nFailures should leave the source selection intact. A temporary network error, an exhausted allowance, and an invalid key require different recovery actions. Show a concise message with the relevant action. A retry should use the same source text and target language. Avoid repeatedly retrying a rejected credential because another request will not fix the configuration.\n\nMeasurements should describe the environment in which they were collected. Browser version, hardware, network connection, input length, model identifier, and source-language settings can all affect the result. Keep the raw timings together with the actual translations so that a later run can be compared against the same inputs. A single unusually fast request does not establish the normal experience.\n\nThe first prototype can concentrate on selection, translation, language preference, and closing the panel. Additional actions should be added only when they remove a frequent obstacle. A small interface can still be dependable if it handles stale requests, keyboard focus, page boundaries, and clear errors. These details matter more to everyday speed than a long list of optional features."
+    }
+  ],
+  "variants": [
+    {
+      "id": "cohere-north-stream",
+      "provider": "cohere",
+      "endpoint": "https://api.cohere.com",
+      "model": "north-small-translate-09-2026",
+      "stream": true,
+      "detect": true
+    },
+    {
+      "id": "cohere-r7b-stream",
+      "provider": "cohere",
+      "endpoint": "https://api.cohere.com",
+      "model": "command-r7b-12-2024",
+      "stream": true,
+      "detect": true
+    }
+  ],
+  "preflight": [],
+  "samples": [
+    {
+      "started_at": "2026-12-20T21:36:09.812852+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 296.062,
+      "status": 200,
+      "headers_ms": 295.707,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 15,
+      "connection_reused": false,
+      "milliseconds": 461.133,
+      "variant": "cohere-north-stream",
+      "text": "Open the settings.",
+      "characters": 18,
+      "translation": "Відкрийте налаштування.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 19,
+          "output_tokens": 11
+        },
+        "tokens": {
+          "input_tokens": 45,
+          "output_tokens": 14
+        },
+        "cached_tokens": 32
+      },
+      "phase": "cold-first",
+      "round": -1
+    },
+    {
+      "started_at": "2026-12-20T21:36:13.012989+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 270.001,
+      "status": 200,
+      "headers_ms": 269.909,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 12,
+      "connection_reused": false,
+      "milliseconds": 380.544,
+      "variant": "cohere-r7b-stream",
+      "text": "Open the settings.",
+      "characters": 18,
+      "translation": "Відкрийте налаштування.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 516,
+          "output_tokens": 11
+        },
+        "cached_tokens": 480
+      },
+      "phase": "cold-first",
+      "round": -1
+    },
+    {
+      "started_at": "2026-12-20T21:36:16.213180+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 238.629,
+      "status": 200,
+      "headers_ms": 238.222,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 12,
+      "connection_reused": true,
+      "milliseconds": 356.978,
+      "variant": "cohere-r7b-stream",
+      "text": "Open the settings.",
+      "characters": 18,
+      "translation": "Відкрийте налаштування.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 516,
+          "output_tokens": 11
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 1,
+      "input_id": "short-1",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T21:36:19.413402+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 300.285,
+      "status": 200,
+      "headers_ms": 299.894,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 1496,
+      "connection_reused": true,
+      "milliseconds": 24763.069,
+      "variant": "cohere-north-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.\n\nNetwork connections make a measurable difference. The first request can include DNS lookup, a TCP connection, and a TLS handshake before the service receives any text. Later requests may reuse that connection. A benchmark should show both cases and should record the time until the entire translation is available. For a streamed response, also record when the first translated characters arrive.\n\nTranslation quality depends on context. A river bank and a financial bank share the same English spelling but require different Ukrainian words. Idioms such as feeling blue and spilling the beans should preserve their intended meaning. A fast engine that translates these expressions literally can make a paragraph harder to understand. Evaluate complete passages as well as isolated labels.\n\nLong passages need enough space in the panel to remain readable. Set a maximum height and allow the text to scroll inside it. Preserve paragraph boundaries where possible, and keep the close button accessible while scrolling. Keyboard users should be able to move focus into the panel, copy the translation, and return to the original page without losing their place.\n\nFailures should leave the source selection intact. A temporary network error, an exhausted allowance, and an invalid key require different recovery actions. Show a concise message with the relevant action. A retry should use the same source text and target language. Avoid repeatedly retrying a rejected credential because another request will not fix the configuration.\n\nMeasurements should describe the environment in which they were collected. Browser version, hardware, network connection, input length, model identifier, and source-language settings can all affect the result. Keep the raw timings together with the actual translations so that a later run can be compared against the same inputs. A single unusually fast request does not establish the normal experience.\n\nThe first prototype can concentrate on selection, translation, language preference, and closing the panel. Additional actions should be added only when they remove a frequent obstacle. A small interface can still be dependable if it handles stale requests, keyboard focus, page boundaries, and clear errors. These details matter more to everyday speed than a long list of optional features.",
+      "characters": 4023,
+      "translation": "Надійна панель перекладу починається з чіткого зв'язку між виділеним текстом і запитом, який його представляє. Під час перетягування курсора по абзацу браузер може генерувати кілька подій виділення. Надсилання запиту на кожну таку подію марнує час і створює враження нестабільності інтерфейсу. Дочекайтеся завершення виділення, збережіть вихідний текст у пам'яті та надішліть запит лише після натискання кнопки перекладу.\n\nКористувач має бачити панель одразу після натискання кнопки. Її розташування залежить від видимого прямокутника виділення та вільного простору навколо нього. Біля правого краю сторінки панель, можливо, доведеться змістити вліво; біля нижнього краю — відкрити над виділеним текстом. Під час прокручування сторінки панель не повинна залишатися поверх нерелевантного вмісту. Ці коригування мають виконуватися локально й не затримувати надсилання запиту на переклад.\n\nДруге виділення може бути здійснене до завершення першого перекладу. Призначайте кожному запиту унікальний ідентифікатор і порівнюйте його з поточним виділенням перед відображенням результату. Скасовуйте запит, якщо транспортний механізм підтримує скасування; якщо скасування недоступне — ігноруйте застарілу відповідь. Важливо, щоб результат завжди відповідав тексту, який користувач останнім просив перекласти.\n\nЗберігайте цільову мову після її зміни. Для користувача, який зазвичай перекладає текст українською, збережене налаштування усуває необхідність додаткової дії при кожному запиті. Вихідну мову постачальник може визначити автоматично в межах того самого виклику перекладу. Дуже короткі слова іноді є неоднозначними, тому панель також має надавати можливість (за бажанням) вказати вихідну мову, якщо автоматичне визначення дає неправильний результат.\n\nМережеві з'єднання суттєво впливають на продуктивність. Перший запит може передбачати пошук DNS-адреси, встановлення TCP-з'єднання та TLS-рукостискання, перш ніж сервіс отримає будь-який текст. Наступні запити можуть використовувати це з'єднання повторно. Тестові вимірювання мають охоплювати обидва сценарії та фіксувати час до моменту, коли весь переклад стане доступним. Для потокових відповідей також слід фіксувати момент отримання перших перекладених символів.\n\nЯкість перекладу залежить від контексту. «Берег річки» та «банк» пишуться однаково англійською, але вимагають різних українських слів. Ідіоми, такі як «feel blue» («почуватися пригніченим») та «spill the beans» («розкрити таємницю»), мають зберігати свій первинний сенс. Швидкий рушій, який перекладає такі вирази буквально, може ускладнити розуміння абзацу. Оцінюйте як цілісні уривки, так і окремі фрази.\n\nДля довгих уривків у панелі має бути достатньо місця, щоб текст залишався читабельним. Встановіть максимальну висоту та забезпечте можливість прокручування тексту всередині неї. Де це можливо, зберігайте розриви між абзацами та забезпечте доступність кнопки закриття під час прокручування. Користувачі, які працюють з клавіатурою, мають мати змогу перемістити фокус у панель, скопіювати переклад і повернутися до початкової сторінки, не втрачаючи позиції.\n\nУ разі помилок виділений вихідний текст має залишатися незмінним. Тимчасова помилка мережі, вичерпання ліміту запитів та недійсний ключ вимагають різних дій для відновлення роботи. Показуйте лаконічне повідомлення з відповідною інструкцією. Повторний запит має використовувати той самий вихідний текст і цільову мову. Уникайте багаторазових спроб із використанням відхилених облікових даних, оскільки новий запит не виправить конфігурацію.\n\nРезультати вимірювань мають містити опис середовища, в якому вони були отримані. Версія браузера, апаратне забезпечення, мережеве з'єднання, довжина вхідного тексту, ідентифікатор моделі та налаштування вихідної мови — усе це може впливати на результат. Зберігайте вихідні дані щодо часу разом із отриманими перекладами, щоб під час наступних тестів можна було порівняти результати за тих самих умов. Один незвично швидкий запит не є показовим для типової роботи системи.\n\nПерший прототип може зосередитися на виділенні тексту, перекладі, виборі мови та закритті панелі. Додаткові функції слід впроваджувати лише тоді, коли вони усувають поширені перешкоди. Навіть простий інтерфейс може бути надійним, якщо він правильно обробляє застарілі запити, керує фокусом клавіатури, враховує межі сторінки та чітко повідомляє про помилки. Ці деталі мають більший вплив на повсякденну швидкість роботи, ніж довгий перелік необов'язкових функцій.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 713,
+          "output_tokens": 1493
+        },
+        "tokens": {
+          "input_tokens": 739,
+          "output_tokens": 1496
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 5,
+      "input_id": "large-1",
+      "size": "large"
+    },
+    {
+      "started_at": "2026-12-20T21:36:44.181923+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 273.845,
+      "status": 200,
+      "headers_ms": 273.458,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 30,
+      "connection_reused": true,
+      "milliseconds": 780.495,
+      "variant": "cohere-north-stream",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете обрати іншу мову в меню. Ваш вибір буде збережено до наступного запуску браузера.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 38,
+          "output_tokens": 26
+        },
+        "tokens": {
+          "input_tokens": 64,
+          "output_tokens": 29
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 2,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T21:36:47.382156+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 237.901,
+      "status": 200,
+      "headers_ms": 237.535,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 39,
+      "connection_reused": true,
+      "milliseconds": 706.501,
+      "variant": "cohere-r7b-stream",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову з меню. Ваше вибір пам'ятається на наступний раз, коли ви відкриваєте браузер.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 40,
+          "output_tokens": 35
+        },
+        "tokens": {
+          "input_tokens": 535,
+          "output_tokens": 38
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 2,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T21:36:50.582189+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 236.615,
+      "status": 200,
+      "headers_ms": 236.508,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 151,
+      "connection_reused": true,
+      "milliseconds": 2170.117,
+      "variant": "cohere-r7b-stream",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, а браузер запам'ятатиме ваш вибір на наступну сесію. Пресуйте Escape або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, панель має пояснити, що сталося, і запропонувати спробувати знову, не втративши ваш вибір.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 116,
+          "output_tokens": 147
+        },
+        "tokens": {
+          "input_tokens": 611,
+          "output_tokens": 150
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 3,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T21:36:53.782452+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 231.205,
+      "status": 200,
+      "headers_ms": 230.834,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 6,
+      "connection_reused": true,
+      "milliseconds": 265.847,
+      "variant": "cohere-r7b-stream",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 5
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 0,
+      "input_id": "word-1",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T21:36:56.982649+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 276.579,
+      "status": 200,
+      "headers_ms": 276.43,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 1060,
+      "connection_reused": true,
+      "milliseconds": 14588.307,
+      "variant": "cohere-r7b-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.\n\nNetwork connections make a measurable difference. The first request can include DNS lookup, a TCP connection, and a TLS handshake before the service receives any text. Later requests may reuse that connection. A benchmark should show both cases and should record the time until the entire translation is available. For a streamed response, also record when the first translated characters arrive.\n\nTranslation quality depends on context. A river bank and a financial bank share the same English spelling but require different Ukrainian words. Idioms such as feeling blue and spilling the beans should preserve their intended meaning. A fast engine that translates these expressions literally can make a paragraph harder to understand. Evaluate complete passages as well as isolated labels.\n\nLong passages need enough space in the panel to remain readable. Set a maximum height and allow the text to scroll inside it. Preserve paragraph boundaries where possible, and keep the close button accessible while scrolling. Keyboard users should be able to move focus into the panel, copy the translation, and return to the original page without losing their place.\n\nFailures should leave the source selection intact. A temporary network error, an exhausted allowance, and an invalid key require different recovery actions. Show a concise message with the relevant action. A retry should use the same source text and target language. Avoid repeatedly retrying a rejected credential because another request will not fix the configuration.\n\nMeasurements should describe the environment in which they were collected. Browser version, hardware, network connection, input length, model identifier, and source-language settings can all affect the result. Keep the raw timings together with the actual translations so that a later run can be compared against the same inputs. A single unusually fast request does not establish the normal experience.\n\nThe first prototype can concentrate on selection, translation, language preference, and closing the panel. Additional actions should be added only when they remove a frequent obstacle. A small interface can still be dependable if it handles stale requests, keyboard focus, page boundaries, and clear errors. These details matter more to everyday speed than a long list of optional features.",
+      "characters": 4023,
+      "translation": "Довірний панель з перекладу починається з чіткого зв'язку між обраним текстом і запитом, який його представляє. Браузер може генерувати кілька подій вибору, коли людина перетягує текст. Надсилати запит за кожну подію витратить час і створить відчуття нестабільності інтерфейсу. Чекайте, доки вибір не буде завершено, зберігайте текст-джерело в пам'яті та надсилайте запит, коли натиснете кнопку перекладу.\n\nКористувач має побачити панель одразу після натиснення. Її положення залежить від видимого прямоугольника вибору та вільного простору навколо нього. Біля правого краю сторінки панель може знадобитися перемещение вліво. Білянизу вона може знадобитися для відкриття зверху вибору. Скаролінг не має залишати панель, що пливе над непотрібним вмістом. Ці коригування мають відбуватися локально та не повинні відкладати запит на переклад.\n\nДруга вибірка може бути зроблена перед тим, як завершиться перший переклад. Надавайте кожному запиту унікальний ідентифікатор та порівнюйте його з поточним вибором перед відображенням результату. Скасуйте запит, коли транспорт підтримує скасування. Якщо скасування недоступне, відхиліть застарілі відгуки. Важливим поведінкою є те, що результат завжди належить текстові, який людина найщодавніше запитала на переклад.\n\nЗберіть мову цільової країни після її зміни. Для людини, яка зазвичай перекладає на українську, пам'ятна перевага прибирає додаткову дію з кожного запиту. Мову джерела може визначити провайдер у тому ж запиті на переклад. Дуже короткі слова sometimes є двозначними, тож панель також може знадобитися для вибору мови джерела, коли автоматичне визначення produces неправильний результат.\n\nЗ'єднання з мережею робить значну різницю. Перший запит може включати пошук DNS, TCP-з'єднання та TLS-взаємодію, перш ніж служба отримає будь-який текст. späteren запити можуть використовувати те ж з'єднання. Benchmark має показувати обидва випадки та має записувати час, доки весь переклад не стане доступним. Для відгуку, що передається потоком, також записуйте час, коли з'являться перші перекладені символи.\n\nКачість перекладу залежить від контексту. Річка і фінансовий банк мають однакові англійські орфограми, але вимагають різних українських слів. Ідиоми, такі як відчуття блакиті та розголошення таємниці, мають зберігати свій намічений значення. Сучасний двигун, який перекладає ці вирази буквально, може зробити параграф важчим для розуміння. Оцінюйте повні тексти, а також ізольовані ярлики.\n\nДовгі тексти потребують достатнього простору в панелі, щоб залишатися читабельними. Встановіть максимальну висоту та дозволяйте текст скролити в ньому. Зберігайте межі параграфів, де це можливо, та зберігайте кнопку закриття доступною, коли скролите. Користувачі клавіатури мають бути здатні перемістити фокус у панель, скопіювати переклад та повернутися до оригінальної сторінки, не втративши місця.\n\nПомилки мають залишати вибір джерела незмінним. Temporary мережевий помилок, вичерпані дозволи та невірний ключ вимагають різних дій з відновлення. Покажіть стислу інформацію з відповідною дією. Спроба має використовувати той же джерело та цільову мову. Оминьте repeatedly спроби знову надіслати відхилений凭ів, адже інший запит не виправить конфігурацію.\n\nМіркування мають описувати середовище, в якому вони були зібрані. Версія браузера, апаратне забезпечення, з'єднання з мережею, довжина введення, ідентифікатор моделі та налаштування мови джерела можуть впливати на результат. Зберігайте вичерпні часові показники разом із реальними перекладами, щоб можна було порівняти їх із тими ж введеннями. Однією unusually швидкою запит не визначає звичну досвід.\n\nПерший прототип може зосереджуватися на виборі, перекладі, перевазі мови та закритті панелі. Додаткові дії мають додаватися лише тоді, коли вони прибирають часте перешкоду. Малий інтерфейс все ж може бути надійним, якщо він обіцяє застарілі запити, фокус клавіатури, межі сторінок та чіткі помилки. Ці деталі важливіші для щоденного часу, ніж довгий список опціоналних функцій.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 737,
+          "output_tokens": 1074
+        },
+        "tokens": {
+          "input_tokens": 1232,
+          "output_tokens": 1077
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 5,
+      "input_id": "large-1",
+      "size": "large"
+    },
+    {
+      "started_at": "2026-12-20T21:37:11.578244+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 295.869,
+      "status": 200,
+      "headers_ms": 295.767,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 202,
+      "connection_reused": true,
+      "milliseconds": 4308.508,
+      "variant": "cohere-north-stream",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Щоб закрити панель, натисніть клавішу Escape або клацніть мишею за межами панелі. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, у панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 114,
+          "output_tokens": 198
+        },
+        "tokens": {
+          "input_tokens": 140,
+          "output_tokens": 201
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 3,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T21:37:15.892160+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 262.034,
+      "status": 200,
+      "headers_ms": 261.686,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 572,
+      "connection_reused": true,
+      "milliseconds": 12256.743,
+      "variant": "cohere-north-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.",
+      "characters": 1694,
+      "translation": "Надійна панель перекладу починається з чіткого зв'язку між виділеним текстом і запитом, який його представляє. Під час перетягування курсора по абзацу браузер може генерувати кілька подій виділення. Надсилання запиту на кожну таку подію марнує час і створює враження нестабільності інтерфейсу. Дочекайтеся завершення виділення, збережіть вихідний текст у пам'яті та надішліть запит лише після натискання кнопки перекладу.\n\nКористувач має бачити панель одразу після натискання. Її розташування залежить від видимого прямокутника виділення та вільного простору навколо нього. Біля правого краю сторінки панель, можливо, доведеться змістити вліво; біля нижнього краю — відкрити її над виділеним текстом. Під час прокручування панель не повинна залишатися поверх стороннього вмісту. Ці коригування мають виконуватися локально й не затримувати надсилання запиту на переклад.\n\nДруге виділення може бути зроблене до завершення першого перекладу. Призначте кожному запиту унікальний ідентифікатор і перед відображенням результату порівняйте його з поточним виділенням. Скасуйте запит, якщо транспортний механізм підтримує функцію скасування. Якщо скасування недоступне, ігноруйте застарілу відповідь. Важливо, щоб результат завжди відповідав тексту, який користувач останнім просив перекласти.\n\nЗберігайте обрану мову перекладу після її зміни. Для користувача, який зазвичай перекладає на українську, збережене налаштування усуває необхідність виконувати додаткову дію під час кожного запиту. Мову вихідного тексту постачальник може визначити в межах того самого виклику перекладу. Дуже короткі слова іноді є неоднозначними, тому панель також може потребувати додаткової можливості вибору мови вихідного тексту, якщо автоматичне визначення дає неправильний результат.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 312,
+          "output_tokens": 569
+        },
+        "tokens": {
+          "input_tokens": 338,
+          "output_tokens": 572
+        },
+        "cached_tokens": 320
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 4,
+      "input_id": "long-1",
+      "size": "long"
+    },
+    {
+      "started_at": "2026-12-20T21:37:28.156500+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 287.986,
+      "status": 200,
+      "headers_ms": 287.496,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 6,
+      "connection_reused": true,
+      "milliseconds": 351.959,
+      "variant": "cohere-north-stream",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 5
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 0,
+      "input_id": "word-1",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T21:37:31.356609+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 272.647,
+      "status": 200,
+      "headers_ms": 272.314,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 15,
+      "connection_reused": true,
+      "milliseconds": 536.497,
+      "variant": "cohere-north-stream",
+      "text": "Open the settings.",
+      "characters": 18,
+      "translation": "Відкрийте налаштування.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 19,
+          "output_tokens": 11
+        },
+        "tokens": {
+          "input_tokens": 45,
+          "output_tokens": 14
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 1,
+      "input_id": "short-1",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T21:37:34.556744+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 230.667,
+      "status": 200,
+      "headers_ms": 230.496,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 434,
+      "connection_reused": true,
+      "milliseconds": 6144.088,
+      "variant": "cohere-r7b-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.",
+      "characters": 1694,
+      "translation": "Довірний панель з перекладу починається з чіткого зв'язку між обраним текстом і запитом, який його представляє. Браузер може генерувати кілька подій вибору, коли людина перетягує текст. Надсилання запиту за кожну подію витрачає час і робить інтерфейс відчутним нестабільним. Чекайте, доки вибір не буде завершено, зберігайте джерільний текст у пам'яті та надсилайте запит, коли натиснете кнопку перекладу.\n\nКористувач має побачити панель одразу після натиснення. Її положення залежить від видимого прямоугольника вибору та вільного простору навколо нього. Біля правого краю сторінки панель може знадобитися перемістити вліво. Білянизу вона може знадобитися відкрити зверху вибору. Скаролінг не має залишати панель漂ущою над непотрібним вмістом. Ці коригування мають відбуватися локально та не повинні відкладати запит на переклад.\n\nДруга вибірка може бути зроблена перед тим, як завершиться перший переклад. Надавайте кожному запиту унікальний ідентифікатор та порівнюйте його з поточним вибором перед відображенням результату. Скасуйте запит, коли транспорт підтримує скасування. Якщо скасування недоступне, відхиліть застарілу відповідь. Важливим поведінкою є те, що результат завжди належить текстові, який людина найщодавніше попросила перекласти.\n\nЗберіть цільову мову після її зміни. Для людини, яка зазвичай перекладає до української, пам'ятна перевага прибирає зайву дію з кожного запиту. Джерельну мову можна визначити провайдером у тому ж виклику перекладу. Дуже короткі слова sometimes є двозначними, тож панель також може знадобитися опціональним способом вибирати джерельну мову, коли автоматичне визначення produce неправильний результат.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 321,
+          "output_tokens": 436
+        },
+        "tokens": {
+          "input_tokens": 816,
+          "output_tokens": 439
+        },
+        "cached_tokens": 800
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 4,
+      "input_id": "long-1",
+      "size": "long"
+    },
+    {
+      "started_at": "2026-12-20T21:37:40.703431+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 286.02,
+      "status": 200,
+      "headers_ms": 285.878,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 1486,
+      "connection_reused": true,
+      "milliseconds": 35929.506,
+      "variant": "cohere-north-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.\n\nNetwork connections make a measurable difference. The first request can include DNS lookup, a TCP connection, and a TLS handshake before the service receives any text. Later requests may reuse that connection. A benchmark should show both cases and should record the time until the entire translation is available. For a streamed response, also record when the first translated characters arrive.\n\nTranslation quality depends on context. A river bank and a financial bank share the same English spelling but require different Ukrainian words. Idioms such as feeling blue and spilling the beans should preserve their intended meaning. A fast engine that translates these expressions literally can make a paragraph harder to understand. Evaluate complete passages as well as isolated labels.\n\nLong passages need enough space in the panel to remain readable. Set a maximum height and allow the text to scroll inside it. Preserve paragraph boundaries where possible, and keep the close button accessible while scrolling. Keyboard users should be able to move focus into the panel, copy the translation, and return to the original page without losing their place.\n\nFailures should leave the source selection intact. A temporary network error, an exhausted allowance, and an invalid key require different recovery actions. Show a concise message with the relevant action. A retry should use the same source text and target language. Avoid repeatedly retrying a rejected credential because another request will not fix the configuration.\n\nMeasurements should describe the environment in which they were collected. Browser version, hardware, network connection, input length, model identifier, and source-language settings can all affect the result. Keep the raw timings together with the actual translations so that a later run can be compared against the same inputs. A single unusually fast request does not establish the normal experience.\n\nThe first prototype can concentrate on selection, translation, language preference, and closing the panel. Additional actions should be added only when they remove a frequent obstacle. A small interface can still be dependable if it handles stale requests, keyboard focus, page boundaries, and clear errors. These details matter more to everyday speed than a long list of optional features.",
+      "characters": 4023,
+      "translation": "Надійна панель перекладу починається з чіткого зв'язку між виділеним текстом і запитом, який його представляє. Під час перетягування курсора по абзацу браузер може генерувати кілька подій виділення. Надсилання запиту на кожну таку подію марнує час і створює враження нестабільності інтерфейсу. Дочекайтеся завершення виділення, збережіть вихідний текст у пам'яті та надішліть запит лише після натискання кнопки перекладу.\n\nКористувач має бачити панель одразу після натискання кнопки. Її розташування залежить від видимого прямокутника виділення та вільного простору навколо нього. Біля правого краю сторінки панель, можливо, доведеться змістити вліво; біля нижнього краю — відкрити над виділеним текстом. Під час прокручування панель не повинна залишатися поверх нерелевантного вмісту. Ці коригування мають виконуватися локально й не затримувати надсилання запиту на переклад.\n\nДруге виділення може бути здійснене до завершення першого перекладу. Призначайте кожному запиту унікальний ідентифікатор і порівнюйте його з поточним виділенням перед відображенням результату. Скасовуйте запит, якщо транспортний механізм підтримує скасування; якщо скасування недоступне — ігноруйте застарілу відповідь. Важливо, щоб результат завжди відповідав тексту, який користувач останнім просив перекласти.\n\nЗберігайте цільову мову після її зміни. Для користувача, який зазвичай перекладає текст українською, збережене налаштування усуває зайвий крок під час кожного запиту. Вихідну мову постачальник може визначити в межах того самого виклику перекладу. Дуже короткі слова іноді є неоднозначними, тому панель також має надавати можливість (за бажанням) вказати вихідну мову, якщо автоматичне визначення дає неправильний результат.\n\nМережеві з'єднання суттєво впливають на продуктивність. Перший запит може передбачати пошук DNS-адреси, встановлення TCP-з'єднання та TLS-рукостискання, перш ніж сервіс отримає будь-який текст. Наступні запити можуть використовувати це з'єднання повторно. Тестові вимірювання мають охоплювати обидва сценарії та фіксувати час до моменту отримання повного перекладу. Для потокових відповідей також слід фіксувати момент появи перших перекладених символів.\n\nЯкість перекладу залежить від контексту. «Берег річки» та «банк» пишуться однаково англійською, але вимагають різних українських слів. Ідіоми, такі як «feel blue» («почуватися пригніченим») та «spill the beans» («розкрити таємницю»), мають зберігати свій первинний сенс. Швидкий рушій, який перекладає такі вирази буквально, може ускладнити розуміння абзацу. Оцінюйте цілісні уривки, а не лише окремі фрази чи терміни.\n\nДля довгих уривків у панелі має бути достатньо місця, щоб текст залишався читабельним. Встановіть максимальну висоту та забезпечте можливість прокручування тексту всередині неї. Де це можливо, зберігайте розриви між абзацами й забезпечте доступність кнопки закриття під час прокручування. Користувачі, які працюють з клавіатурою, мають мати змогу перемістити фокус у панель, скопіювати переклад і повернутися до початкової сторінки, не втрачаючи позиції.\n\nУ разі помилок виділений вихідний текст має залишатися незмінним. Тимчасова помилка мережі, вичерпання ліміту запитів та недійсний ключ вимагають різних дій для відновлення роботи. Показуйте лаконічне повідомлення з відповідною інструкцією. Повторний запит має використовувати той самий вихідний текст і цільову мову. Уникайте багаторазових спроб із використанням відхилених облікових даних, оскільки новий запит не виправить конфігурацію.\n\nРезультати вимірювань мають містити опис середовища, в якому вони були отримані. Версія браузера, апаратне забезпечення, мережеве з'єднання, довжина вхідних даних, ідентифікатор моделі та налаштування вихідної мови — усе це може впливати на результат. Зберігайте початкові часові показники разом із отриманими перекладами, щоб під час наступних тестів можна було порівняти результати за однакових умов. Один незвично швидкий запит не є показовим для типової роботи системи.\n\nПерший прототип може зосередитися на функціях виділення, перекладу, вибору мови та закриття панелі. Додаткові функції слід впроваджувати лише тоді, коли вони усувають поширені перешкоди. Навіть простий інтерфейс може бути надійним, якщо він правильно обробляє застарілі запити, керує фокусом клавіатури, враховує межі сторінки та чітко повідомляє про помилки. Ці деталі мають більший вплив на щоденну швидкість роботи, ніж довгий перелік необов'язкових функцій.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 713,
+          "output_tokens": 1483
+        },
+        "tokens": {
+          "input_tokens": 739,
+          "output_tokens": 1486
+        },
+        "cached_tokens": 736
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 5,
+      "input_id": "large-1",
+      "size": "large"
+    },
+    {
+      "started_at": "2026-12-20T21:38:16.635079+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 238.913,
+      "status": 200,
+      "headers_ms": 238.789,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 12,
+      "connection_reused": true,
+      "milliseconds": 353.995,
+      "variant": "cohere-r7b-stream",
+      "text": "Open the settings.",
+      "characters": 18,
+      "translation": "Відкрийте налаштування.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 516,
+          "output_tokens": 11
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 1,
+      "input_id": "short-1",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T21:38:19.835286+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 249.536,
+      "status": 200,
+      "headers_ms": 249.216,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 30,
+      "connection_reused": true,
+      "milliseconds": 566.566,
+      "variant": "cohere-north-stream",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете обрати іншу мову в меню. Ваш вибір буде збережено до наступного запуску браузера.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 38,
+          "output_tokens": 26
+        },
+        "tokens": {
+          "input_tokens": 64,
+          "output_tokens": 29
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 2,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T21:38:23.035518+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 229.336,
+      "status": 200,
+      "headers_ms": 228.968,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 154,
+      "connection_reused": true,
+      "milliseconds": 2209.508,
+      "variant": "cohere-r7b-stream",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, а браузер запам'ятатиме ваш вибір на наступну сесію. Натискайте Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати знову, не втративши ваш вибір.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 116,
+          "output_tokens": 150
+        },
+        "tokens": {
+          "input_tokens": 611,
+          "output_tokens": 153
+        },
+        "cached_tokens": 608
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 3,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T21:38:26.235805+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 232.253,
+      "status": 200,
+      "headers_ms": 231.795,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 437,
+      "connection_reused": true,
+      "milliseconds": 5319.789,
+      "variant": "cohere-r7b-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.",
+      "characters": 1694,
+      "translation": "Довірний панель з перекладу починається з чіткого зв'язку між обраним текстом і запитом, який його представляє. Браузер може генерувати кілька подій вибору, коли людина перетягує текст. Надсилання запиту за кожну подію витрачає час і робить інтерфейс відчутним нестабільним. Чекайте, доки вибір не буде завершено, зберігайте джерільний текст у пам'яті та надсилайте запит, коли натиснете кнопку перекладу.\n\nКористувач має побачити панель одразу після натиснення. Її положення залежить від видимого прямоугольника вибору та доступного простору навколо нього. Біля правого краю сторінки панель може знадобитися перемістити вліво. Білянизу вона може знадобитися відкрити зверху вибору. Скаролінг не має залишати панель漂ущою над непотрібним вмістом. Ці коригування мають відбуватися локально та не мають відкладати запит на переклад.\n\nДруга вибірка може бути зроблена перед тим, як завершиться перший переклад. Надавайте кожному запиту унікальний ідентифікатор та порівнюйте його з поточним вибором перед відображенням результату. Скасуйте запит, коли транспорт підтримує скасування. Якщо скасування недоступне, відхиліть застарілі відгуки. Важливим поведінкою є те, що результат завжди належить текстові, який людина найщодавніше попросила перекласти.\n\nЗберіть цільову мову після її зміни. Для людини, яка зазвичай перекладає до української, пам'ятна перевага прибирає зайву дію з кожного запиту. Джерільну мову можна detectувати провайдером у тому ж виклику перекладу. Дуже короткі слова sometimes є двозначними, тож панель також може знадобитися опціональним способом вибирати джерільну мову, коли автоматичне detectування produces неправильний результат.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 321,
+          "output_tokens": 439
+        },
+        "tokens": {
+          "input_tokens": 816,
+          "output_tokens": 442
+        },
+        "cached_tokens": 800
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 4,
+      "input_id": "long-1",
+      "size": "long"
+    },
+    {
+      "started_at": "2026-12-20T21:38:31.565739+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 223.295,
+      "status": 200,
+      "headers_ms": 222.9,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 6,
+      "connection_reused": true,
+      "milliseconds": 253.622,
+      "variant": "cohere-r7b-stream",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 5
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 0,
+      "input_id": "word-1",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T21:38:34.765914+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 264.436,
+      "status": 200,
+      "headers_ms": 264.098,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 587,
+      "connection_reused": true,
+      "milliseconds": 8695.959,
+      "variant": "cohere-north-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.",
+      "characters": 1694,
+      "translation": "Надійна панель перекладу починається з чіткого зв'язку між виділеним текстом і запитом, який його представляє. Під час перетягування курсором по абзацу браузер може генерувати кілька подій виділення. Надсилання запиту на кожну таку подію марнує час і створює враження нестабільності інтерфейсу. Дочекайтеся завершення виділення, збережіть вихідний текст у пам'яті та надішліть запит лише після натискання кнопки перекладу.\n\nКористувач має бачити панель одразу після натискання. Її положення залежить від видимого прямокутника виділення та вільного простору навколо нього. Якщо виділення розташоване поблизу правого краю сторінки, панель може потребувати зміщення вліво; якщо поблизу нижнього краю — вона може відкриватися над виділеним текстом. Під час прокручування сторінки панель не повинна залишатися поверх нерелевантного вмісту. Ці коригування мають виконуватися локально й не затримувати надсилання запиту на переклад.\n\nДруге виділення може бути зроблене до завершення першого перекладу. Призначайте кожному запиту унікальний ідентифікатор і порівнюйте його з поточним виділенням перед відображенням результату. Скасовуйте запит, якщо транспортний механізм підтримує функцію скасування; якщо скасування недоступне — ігноруйте застарілу відповідь. Важливо, щоб результат завжди відповідав тексту, який користувач останнім просив перекласти.\n\nЗберігайте обрану мову перекладу після її зміни. Для користувача, який зазвичай перекладає текст українською, збережене налаштування усуває необхідність виконувати додаткову дію під час кожного запиту. Мову вихідного тексту постачальник може визначити автоматично в межах того самого виклику перекладу. Дуже короткі слова іноді є неоднозначними, тому панель також може потребувати додаткової можливості вручну обрати мову вихідного тексту, якщо автоматичне визначення дає неправильний результат.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 312,
+          "output_tokens": 584
+        },
+        "tokens": {
+          "input_tokens": 338,
+          "output_tokens": 587
+        },
+        "cached_tokens": 320
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 4,
+      "input_id": "long-1",
+      "size": "long"
+    },
+    {
+      "started_at": "2026-12-20T21:38:43.473432+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 235.721,
+      "status": 200,
+      "headers_ms": 235.372,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 39,
+      "connection_reused": true,
+      "milliseconds": 704.481,
+      "variant": "cohere-r7b-stream",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову з меню. Ваше вибір пам'ятається на наступний раз, коли ви відкриваєте браузер.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 40,
+          "output_tokens": 35
+        },
+        "tokens": {
+          "input_tokens": 535,
+          "output_tokens": 38
+        },
+        "cached_tokens": 528
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 2,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T21:38:46.673492+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 257.777,
+      "status": 200,
+      "headers_ms": 257.685,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 200,
+      "connection_reused": true,
+      "milliseconds": 3309.893,
+      "variant": "cohere-north-stream",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Щоб закрити панель, натисніть клавішу Escape або клікніть за межами панелі. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, у панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 114,
+          "output_tokens": 196
+        },
+        "tokens": {
+          "input_tokens": 140,
+          "output_tokens": 199
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 3,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T21:38:49.987267+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 247.82,
+      "status": 200,
+      "headers_ms": 247.517,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 15,
+      "connection_reused": true,
+      "milliseconds": 434.841,
+      "variant": "cohere-north-stream",
+      "text": "Open the settings.",
+      "characters": 18,
+      "translation": "Відкрийте налаштування.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 19,
+          "output_tokens": 11
+        },
+        "tokens": {
+          "input_tokens": 45,
+          "output_tokens": 14
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 1,
+      "input_id": "short-1",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T21:38:53.187383+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 253.305,
+      "status": 200,
+      "headers_ms": 253.137,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 1057,
+      "connection_reused": true,
+      "milliseconds": 12274.65,
+      "variant": "cohere-r7b-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.\n\nNetwork connections make a measurable difference. The first request can include DNS lookup, a TCP connection, and a TLS handshake before the service receives any text. Later requests may reuse that connection. A benchmark should show both cases and should record the time until the entire translation is available. For a streamed response, also record when the first translated characters arrive.\n\nTranslation quality depends on context. A river bank and a financial bank share the same English spelling but require different Ukrainian words. Idioms such as feeling blue and spilling the beans should preserve their intended meaning. A fast engine that translates these expressions literally can make a paragraph harder to understand. Evaluate complete passages as well as isolated labels.\n\nLong passages need enough space in the panel to remain readable. Set a maximum height and allow the text to scroll inside it. Preserve paragraph boundaries where possible, and keep the close button accessible while scrolling. Keyboard users should be able to move focus into the panel, copy the translation, and return to the original page without losing their place.\n\nFailures should leave the source selection intact. A temporary network error, an exhausted allowance, and an invalid key require different recovery actions. Show a concise message with the relevant action. A retry should use the same source text and target language. Avoid repeatedly retrying a rejected credential because another request will not fix the configuration.\n\nMeasurements should describe the environment in which they were collected. Browser version, hardware, network connection, input length, model identifier, and source-language settings can all affect the result. Keep the raw timings together with the actual translations so that a later run can be compared against the same inputs. A single unusually fast request does not establish the normal experience.\n\nThe first prototype can concentrate on selection, translation, language preference, and closing the panel. Additional actions should be added only when they remove a frequent obstacle. A small interface can still be dependable if it handles stale requests, keyboard focus, page boundaries, and clear errors. These details matter more to everyday speed than a long list of optional features.",
+      "characters": 4023,
+      "translation": "Довірний панель з перекладу починається з чіткого зв'язку між обраним текстом і запитом, який його представляє. Браузер може генерувати кілька подій вибору, коли людина перетягує текст. Надсилати запит за кожну подію витратить час і зніме відчуття стабільності інтерфейсу. Чекайте, доки вибір не буде завершено, зберігайте текст-джерело в пам'яті та надсилайте запит, коли натиснете кнопку перекладу.\n\nКористувач має побачити панель одразу після натиснення. Її положення залежить від видимого прямоугольника вибору та вільного простору навколо нього. Біля правого краю сторінки панель може знадобитися перемістити вліво. Білянизу вона може знадобитися відкрити над вибором. Скаролінг не має залишати панель, що пливе над непотрібним вмістом. Ці коригування мають відбуватися локально та не повинні відкладати запит на переклад.\n\nДруга вибірка може бути зроблена перед тим, як завершиться перший переклад. Надавайте кожному запиту унікальний ідентифікатор та порівнюйте його з поточним вибором перед тим, як показати результат. Скасуйте запит, коли транспорт підтримує скасування. Якщо скасування недоступне, відхиліть застарілу відповідь. Важливим поведінкою є те, що результат завжди належить тому текстові, який людина найщодавніше попросила перекласти.\n\nЗберіть цільову мову після її зміни. Для людини, яка зазвичай перекладає на українську, пам'ятна перевага прибирає додаткову дію з кожного запиту. Мова джерела може бути визначена провайдером у тому ж запиті на переклад. Дуже короткі слова sometimes є двозначними, тож панель також може знадобитися опціональний спосіб вибору мови джерела, коли автоматичне визначення produces неправильний результат.\n\nЗ'єднання з мережею робить значну різницю. Перший запит може включати пошук DNS, TCP-з'єднання та TLS-вихід, перед тим, як служба отримає будь-який текст. späteren запитах можуть використовувати те ж з'єднання. Benchmark має показувати обидва випадки та має записувати час, доки весь переклад не стане доступним. Для потоку відповіді також записуйте, коли з'являться перші перекладені символи.\n\nКачість перекладу залежить від контексту. Річка і фінансовий банк мають однакові англійські орфограми, але вимагають різних українських слів. Ідиоми, такі як відчувати себе блакитним та розказувати все, мають зберігати свій намічений значення. Сучасний двигун, який перекладає ці вирази буквально, може зробити параграф важким для розуміння. Оцінюйте повні段и, а також ізольовані ярлики.\n\nДовгі段и потребують достатнього простору в панелі, щоб залишатися читабельними. Встановіть максимальну висоту та дозволяйте текст скролити в ньому. Зберігайте межі段ів, де це можливо, та зберігайте кнопку закриття доступною, коли скролите. Користувачі клавіатури мають бути здатні перемістити фокус у панель, скопіювати переклад та повернутися до оригінальної сторінки, не втративши місця.\n\nПомилки мають залишати вибір джерела неушкодженим. Temporary мережевий помилок, вичерпані дозволи та невірний ключ вимагають різних дій з відновленням. Покажіть стислу消息 з відповідною дією. Спроба має використовувати той самий текст-джерело та цільову мову. Остерігайтеся repeatedly пробувати знову rejected凭據, адже інший запит не виправить конфігурацію.\n\nЗбірки мають описувати середовище, в якому вони були зібрані. Версія браузера, апаратне забезпечення, з'єднання з мережею, довжина введення, ідентифікатор моделі та налаштування мови джерела можуть впливати на результат. Зберігайте прості часові показники разом із реальними перекладами, щоб можна було порівняти later run з тими самими введеннями. Одне незвично швидко запит не встановлює нормального досвіду.\n\nПерший прототип може зосереджуватися на виборі, перекладі, перевазі мови та закритті панелі. Додаткові дії мають додаватися лише тоді, коли вони прибирають часте перешкоду. Маленький інтерфейс все ж може бути надійним, якщо він обіцяє застарілу запити, фокус клавіатури, межі сторінок та чіткі помилки. Ці деталі важливіші для щоденного часу, ніж довгий список опціональних функцій.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 737,
+          "output_tokens": 1071
+        },
+        "tokens": {
+          "input_tokens": 1232,
+          "output_tokens": 1074
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 5,
+      "input_id": "large-1",
+      "size": "large"
+    },
+    {
+      "started_at": "2026-12-20T21:39:05.475364+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 374.049,
+      "status": 200,
+      "headers_ms": 373.678,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 6,
+      "connection_reused": true,
+      "milliseconds": 429.058,
+      "variant": "cohere-north-stream",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 5
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 0,
+      "input_id": "word-1",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T21:39:08.675442+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 251.916,
+      "status": 200,
+      "headers_ms": 251.517,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 39,
+      "connection_reused": true,
+      "milliseconds": 722.74,
+      "variant": "cohere-r7b-stream",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову з меню. Ваше вибір пам'ятається на наступний раз, коли ви відкриваєте браузер.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 40,
+          "output_tokens": 35
+        },
+        "tokens": {
+          "input_tokens": 535,
+          "output_tokens": 38
+        },
+        "cached_tokens": 528
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 2,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T21:39:11.875536+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 235.103,
+      "status": 200,
+      "headers_ms": 234.958,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 437,
+      "connection_reused": true,
+      "milliseconds": 5907.817,
+      "variant": "cohere-r7b-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.",
+      "characters": 1694,
+      "translation": "Довірний панель з перекладу починається з чіткого зв'язку між обраним текстом і запитом, який його представляє. Браузер може генерувати кілька подій вибору, коли людина перетягує текст. Надсилати запит за кожну подію витратить час і зробить інтерфейс відчувати нестабільність. Чекайте, доки вибір не буде завершено, зберігайте джерільний текст у пам'яті та надсилайте запит, коли натиснете кнопку перекладу.\n\nКористувач має побачити панель одразу після натиснення. Її положення залежить від видимого прямоугольника вибору та доступного простору навколо нього. Біля правого краю сторінки панель може знадобитися перемістити вліво. Білянизу вона може знадобитися відкрити над вибором. Скаролінг не має залишати панель漂ущою над непотрібним вмістом. Ці коригування мають відбуватися локально та не повинні відкладати запит на переклад.\n\nДруга вибірка може бути зроблена перед тим, як завершиться перший переклад. Надавайте кожному запиту унікальний ідентифікатор та порівнюйте його з поточним вибором перед тим, як показати результат. Скасуйте запит, коли транспорт підтримує скасування. Якщо скасування недоступне, відхиліть застарілу відповідь. Важливим поведінкою є те, що результат завжди належить текстові, який людина найщодавніше попросила перекласти.\n\nЗберігаєте цільову мову після її зміни. Для людини, яка зазвичай перекладає до української, пам'ятна перевага прибирає додаткову дію з кожного запиту. Джерельну мову можна detectувати провайдером у тому ж виклику перекладу. Дуже короткі слова sometimes є двозначними, тож панель також може знадобитися опціональним способом вибирати джерельну мову, коли автоматичне detectування produces неправильний результат.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 321,
+          "output_tokens": 439
+        },
+        "tokens": {
+          "input_tokens": 816,
+          "output_tokens": 442
+        },
+        "cached_tokens": 800
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 4,
+      "input_id": "long-1",
+      "size": "long"
+    },
+    {
+      "started_at": "2026-12-20T21:39:17.786615+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 235.04,
+      "status": 200,
+      "headers_ms": 234.948,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 1493,
+      "connection_reused": true,
+      "milliseconds": 11059.792,
+      "variant": "cohere-north-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.\n\nNetwork connections make a measurable difference. The first request can include DNS lookup, a TCP connection, and a TLS handshake before the service receives any text. Later requests may reuse that connection. A benchmark should show both cases and should record the time until the entire translation is available. For a streamed response, also record when the first translated characters arrive.\n\nTranslation quality depends on context. A river bank and a financial bank share the same English spelling but require different Ukrainian words. Idioms such as feeling blue and spilling the beans should preserve their intended meaning. A fast engine that translates these expressions literally can make a paragraph harder to understand. Evaluate complete passages as well as isolated labels.\n\nLong passages need enough space in the panel to remain readable. Set a maximum height and allow the text to scroll inside it. Preserve paragraph boundaries where possible, and keep the close button accessible while scrolling. Keyboard users should be able to move focus into the panel, copy the translation, and return to the original page without losing their place.\n\nFailures should leave the source selection intact. A temporary network error, an exhausted allowance, and an invalid key require different recovery actions. Show a concise message with the relevant action. A retry should use the same source text and target language. Avoid repeatedly retrying a rejected credential because another request will not fix the configuration.\n\nMeasurements should describe the environment in which they were collected. Browser version, hardware, network connection, input length, model identifier, and source-language settings can all affect the result. Keep the raw timings together with the actual translations so that a later run can be compared against the same inputs. A single unusually fast request does not establish the normal experience.\n\nThe first prototype can concentrate on selection, translation, language preference, and closing the panel. Additional actions should be added only when they remove a frequent obstacle. A small interface can still be dependable if it handles stale requests, keyboard focus, page boundaries, and clear errors. These details matter more to everyday speed than a long list of optional features.",
+      "characters": 4023,
+      "translation": "Надійна панель перекладу починається з чіткого зв'язку між виділеним текстом і запитом, який його представляє. Під час перетягування курсора по абзацу браузер може генерувати кілька подій виділення. Надсилання запиту на кожну таку подію марнує час і створює враження нестабільності інтерфейсу. Дочекайтеся завершення виділення, збережіть вихідний текст у пам'яті та надішліть запит лише після натискання кнопки перекладу.\n\nКористувач має бачити панель одразу після натискання. Її розташування залежить від видимого прямокутника виділення та вільного простору навколо нього. Близько до правого краю сторінки панель, можливо, доведеться змістити вліво; біля нижнього краю — відкрити над виділеним текстом. Під час прокручування панель не повинна залишатися поверх стороннього вмісту. Ці коригування мають виконуватися локально й не затримувати надсилання запиту на переклад.\n\nДруге виділення може бути здійснене до завершення першого перекладу. Призначте кожному запиту унікальний ідентифікатор і порівняйте його з поточним виділенням перед відображенням результату. Скасуйте запит, якщо транспортний механізм підтримує скасування; якщо скасування недоступне — відхиліть застарілу відповідь. Важливо, щоб результат завжди відповідав тексту, який користувач останнім просив перекласти.\n\nЗбережіть цільову мову після її зміни. Для користувача, який зазвичай перекладає текст українською, збережене налаштування усуває зайвий крок під час кожного запиту. Вихідну мову постачальник може визначити в межах того самого виклику перекладу. Дуже короткі слова іноді є неоднозначними, тому панель також має надавати можливість (за бажанням) вказати вихідну мову, якщо автоматичне визначення дає неправильний результат.\n\nМережеві з'єднання суттєво впливають на продуктивність. Перший запит може передбачати пошук DNS-адреси, встановлення TCP-з'єднання та TLS-рукостискання, перш ніж сервіс отримає будь-який текст. Наступні запити можуть використовувати це з'єднання повторно. Тестові вимірювання мають охоплювати обидва сценарії та фіксувати час до моменту, коли весь переклад стане доступним. Для потокових відповідей також слід фіксувати момент отримання перших перекладених символів.\n\nЯкість перекладу залежить від контексту. «Берег річки» та «банк» пишуться однаково англійською, але вимагають різних українських слів. Ідіоми, такі як «feel blue» («почуватися пригніченим») та «spill the beans» («розкрити таємницю»), мають зберігати свій первинний сенс. Швидкий рушій, який перекладає такі вирази буквально, може ускладнити розуміння абзацу. Оцінюйте цілісні уривки, а не лише окремі фрази чи терміни.\n\nДля довгих уривків у панелі має бути достатньо місця, щоб текст залишався читабельним. Встановіть максимальну висоту та забезпечте можливість прокручування тексту всередині неї. Де це можливо, зберігайте розділові знаки між абзацами та забезпечте доступність кнопки закриття під час прокручування. Користувачі, які працюють з клавіатурою, мають мати змогу перемістити фокус у панель, скопіювати переклад і повернутися до початкової сторінки, не втрачаючи позиції.\n\nУ разі помилок виділений вихідний текст має залишатися незмінним. Тимчасова помилка мережі, вичерпання ліміту запитів та недійсний ключ вимагають різних дій для відновлення роботи. Показуйте лаконічне повідомлення з відповідною інструкцією. Повторний запит має використовувати той самий вихідний текст і цільову мову. Уникайте багаторазових спроб із використанням відхилених облікових даних, оскільки новий запит не виправить конфігурацію.\n\nРезультати вимірювань мають містити опис середовища, в якому вони були отримані. Версія браузера, апаратне забезпечення, мережеве з'єднання, довжина вхідних даних, ідентифікатор моделі та налаштування вихідної мови — усе це може впливати на результат. Зберігайте початкові часові показники разом із отриманими перекладами, щоб під час наступних тестів можна було порівняти результати за тих самих вхідних умов. Один незвично швидкий запит не є показовим для типової роботи системи.\n\nПерший прототип може зосередитися на виділенні тексту, перекладі, виборі мови та закритті панелі. Додаткові функції слід впроваджувати лише тоді, коли вони усувають поширені перешкоди. Навіть простий інтерфейс може бути надійним, якщо він правильно обробляє застарілі запити, керує фокусом клавіатури, враховує межі сторінки та чітко повідомляє про помилки. Ці деталі мають більший вплив на повсякденну швидкість роботи, ніж довгий перелік необов'язкових функцій.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 713,
+          "output_tokens": 1490
+        },
+        "tokens": {
+          "input_tokens": 739,
+          "output_tokens": 1493
+        },
+        "cached_tokens": 736
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 5,
+      "input_id": "large-1",
+      "size": "large"
+    },
+    {
+      "started_at": "2026-12-20T21:39:28.856490+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 270.895,
+      "status": 200,
+      "headers_ms": 270.623,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 30,
+      "connection_reused": true,
+      "milliseconds": 796.859,
+      "variant": "cohere-north-stream",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете обрати іншу мову в меню. Ваш вибір буде збережено до наступного запуску браузера.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 38,
+          "output_tokens": 26
+        },
+        "tokens": {
+          "input_tokens": 64,
+          "output_tokens": 29
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 2,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T21:39:32.056612+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 241.316,
+      "status": 200,
+      "headers_ms": 241.209,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 1053,
+      "connection_reused": true,
+      "milliseconds": 24462.042,
+      "variant": "cohere-r7b-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.\n\nNetwork connections make a measurable difference. The first request can include DNS lookup, a TCP connection, and a TLS handshake before the service receives any text. Later requests may reuse that connection. A benchmark should show both cases and should record the time until the entire translation is available. For a streamed response, also record when the first translated characters arrive.\n\nTranslation quality depends on context. A river bank and a financial bank share the same English spelling but require different Ukrainian words. Idioms such as feeling blue and spilling the beans should preserve their intended meaning. A fast engine that translates these expressions literally can make a paragraph harder to understand. Evaluate complete passages as well as isolated labels.\n\nLong passages need enough space in the panel to remain readable. Set a maximum height and allow the text to scroll inside it. Preserve paragraph boundaries where possible, and keep the close button accessible while scrolling. Keyboard users should be able to move focus into the panel, copy the translation, and return to the original page without losing their place.\n\nFailures should leave the source selection intact. A temporary network error, an exhausted allowance, and an invalid key require different recovery actions. Show a concise message with the relevant action. A retry should use the same source text and target language. Avoid repeatedly retrying a rejected credential because another request will not fix the configuration.\n\nMeasurements should describe the environment in which they were collected. Browser version, hardware, network connection, input length, model identifier, and source-language settings can all affect the result. Keep the raw timings together with the actual translations so that a later run can be compared against the same inputs. A single unusually fast request does not establish the normal experience.\n\nThe first prototype can concentrate on selection, translation, language preference, and closing the panel. Additional actions should be added only when they remove a frequent obstacle. A small interface can still be dependable if it handles stale requests, keyboard focus, page boundaries, and clear errors. These details matter more to everyday speed than a long list of optional features.",
+      "characters": 4023,
+      "translation": "Довірний панель з перекладу починається з чіткого зв'язку між обраним текстом і запитом, який його представляє. Браузер може генерувати кілька подій вибору, коли людина перетягує текст. Надсилати запит на кожну подію витратить час і створить відчуття нестабільності інтерфейсу. Чекайте, доки вибір не буде завершено, зберігайте текст-джерело в пам'яті та надсилайте запит, коли натиснете кнопку перекладу.\n\nКористувач має побачити панель одразу після натиснення. Її положення залежить від видимого прямоугольника вибору та вільного простору навколо нього. Біля правого краю сторінки панель може знадобитися перемістити вліво. Білянизу вона може знадобитися відкрити над вибором. Скаролінг не має залишати панель, що пливе над непотрібним вмістом. Ці коригування мають відбуватися локально та не повинні відкладати запит на переклад.\n\nДруга вибірка може бути зроблена перед тим, як завершиться перший переклад. Надавайте кожному запиту унікальний ідентифікатор та порівнюйте його з поточним вибором перед тим, як показати результат. Скасуйте запит, коли транспорт підтримує скасування. Якщо скасування недоступне, відхиліть застарілу відповідь. Важливим поведінкою є те, що результат завжди належить тому текстові, який людина найщодавніше попросила перекласти.\n\nЗберіть мову цільової країни після її зміни. Для людини, яка зазвичай перекладає на українську, пам'ятна перевага прибирає зайву дію з кожного запиту. Мову джерела може визначити провайдер у тому ж запиті на переклад. Дуже короткі слова sometimes є двозначними, тож панель також може знадобитися опціональним способом вибору мови джерела, коли автоматичне визначення produces неправильний результат.\n\nЗ'єднання з мережею робить значну різницю. Перший запит може включати пошук DNS, зв'язок TCP та рукостискання TLS, перш ніж служба отримає будь-який текст. späteren запити можуть використовувати той зв'язок. Benchmark має показувати обидва випадки та має записувати час, доки весь переклад не стане доступним. Для потоку відповіді також записуйте, коли з'являться перші перекладені символи.\n\nКачість перекладу залежить від контексту. Річка і фінансовий банк мають однакові англійські орфограми, але вимагають різних українських слів. Ідиоми, такі як відчувати себе блакитним та розказувати все, мають зберігати свій намічений значення. Сучасний двигун, який перекладає ці вирази буквально, може зробити параграф важчим для розуміння. Оцінюйте повні段и, а також ізольовані ярлики.\n\nДовгі段и потребують достатнього простору в панелі, щоб залишатися читабельними. Встановіть максимальну висоту та дозволяйте текст скролити в ньому. Зберігайте межі段ів, де це можливо, та зберігайте кнопку закриття доступною, коли скролите. Користувачі клавіатури мають бути здатні перемістити фокус у панель, скопіювати переклад та повернутися до оригінальної сторінки, не втративши місця.\n\nПомилки мають залишати вибір джерела незмінним. Temporary мережевий помилок, вичерпані дозволи та невірний ключ вимагають різних дій з відновленням. Покажіть стислу消息 з відповідною дією. Спроба має використовувати той самий текст-джерело та мову цільової країни. Оминьте repeatedly спроби знову надіслати відхилений凭іре, адже інший запит не виправить конфігурацію.\n\nМіркування мають описувати середовище, в якому вони збиралися. Версія браузера, апаратне забезпечення, з'єднання з мережею, довжина вводу, ідентифікатор моделі та налаштування мови джерела можуть впливати на результат. Зберігайте прості часові показники разом із справжніми перекладами, щоб можна було порівняти later run з тими самими вводами. Однією unusually fast запит не визначає звичну досвід.\n\nПерший прототип може зосереджуватися на виборі, перекладі, перевазі мови та закритті панелі. Додаткові дії мають додаватися лише тоді, коли вони прибирають часте перешкоду. Маленький інтерфейс все ж може бути надійним, якщо він обіцяє застарілі запити, фокус клавіатури, межі сторінок та чіткі помилки. Ці деталі важливіші для щоденного часу, ніж довгий список опціональних функцій.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 737,
+          "output_tokens": 1067
+        },
+        "tokens": {
+          "input_tokens": 1232,
+          "output_tokens": 1070
+        },
+        "cached_tokens": 1216
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 5,
+      "input_id": "large-1",
+      "size": "large"
+    },
+    {
+      "started_at": "2026-12-20T21:39:56.534770+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 222.849,
+      "status": 200,
+      "headers_ms": 222.714,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 15,
+      "connection_reused": true,
+      "milliseconds": 279.156,
+      "variant": "cohere-north-stream",
+      "text": "Open the settings.",
+      "characters": 18,
+      "translation": "Відкрийте налаштування.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 19,
+          "output_tokens": 11
+        },
+        "tokens": {
+          "input_tokens": 45,
+          "output_tokens": 14
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 1,
+      "input_id": "short-1",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T21:39:59.734908+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 259.255,
+      "status": 200,
+      "headers_ms": 258.81,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 6,
+      "connection_reused": true,
+      "milliseconds": 293.548,
+      "variant": "cohere-r7b-stream",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 5
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 0,
+      "input_id": "word-1",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T21:40:02.935122+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 232.891,
+      "status": 200,
+      "headers_ms": 232.549,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 6,
+      "connection_reused": true,
+      "milliseconds": 239.21,
+      "variant": "cohere-north-stream",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 5
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 0,
+      "input_id": "word-1",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T21:40:06.135330+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 250.851,
+      "status": 200,
+      "headers_ms": 250.564,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 585,
+      "connection_reused": true,
+      "milliseconds": 8878.669,
+      "variant": "cohere-north-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.",
+      "characters": 1694,
+      "translation": "Надійна панель перекладу починається з чіткого зв'язку між виділеним текстом і запитом, що його представляє. Під час перетягування курсора по абзацу браузер може генерувати кілька подій виділення. Надсилання запиту на кожну таку подію марнує час і створює враження нестабільності інтерфейсу. Дочекайтеся завершення виділення, збережіть вихідний текст у пам'яті та надішліть запит лише після натискання кнопки перекладу.\n\nКористувач має бачити панель одразу після натискання. Її розташування залежить від видимого прямокутника виділення та вільного простору навколо нього. Якщо виділення розташоване поблизу правого краю сторінки, панель може потребувати зміщення вліво; якщо поблизу нижнього краю — вона може відкриватися над виділеним текстом. Під час прокручування панель не повинна залишатися поверх стороннього вмісту. Ці коригування мають виконуватися локально й не затримувати надсилання запиту на переклад.\n\nДруге виділення може бути зроблене до завершення першого перекладу. Призначайте кожному запиту унікальний ідентифікатор і порівнюйте його з поточним виділенням перед відображенням результату. Скасовуйте запит, якщо транспортний механізм підтримує функцію скасування; якщо скасування недоступне — ігноруйте застарілу відповідь. Головне, щоб результат завжди відповідав тексту, який користувач останнім просив перекласти.\n\nЗберігайте обрану мову перекладу після її зміни. Для користувача, який зазвичай перекладає текст українською, збережене налаштування усуває необхідність виконувати додаткову дію під час кожного запиту. Мову вихідного тексту постачальник може визначити автоматично в межах того самого виклику перекладу. Дуже короткі слова іноді є неоднозначними, тому панель також може потребувати додаткової можливості ручного вибору мови вихідного тексту, якщо автоматичне визначення дає неправильний результат.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 312,
+          "output_tokens": 582
+        },
+        "tokens": {
+          "input_tokens": 338,
+          "output_tokens": 585
+        },
+        "cached_tokens": 336
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 4,
+      "input_id": "long-1",
+      "size": "long"
+    },
+    {
+      "started_at": "2026-12-20T21:40:15.017544+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 241.131,
+      "status": 200,
+      "headers_ms": 241.034,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 155,
+      "connection_reused": true,
+      "milliseconds": 2220.577,
+      "variant": "cohere-r7b-stream",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, а браузер запам'ятатиме ваш вибір для наступної сесії. Натискайте Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати ще раз, не втративши ваш вибір.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 116,
+          "output_tokens": 151
+        },
+        "tokens": {
+          "input_tokens": 611,
+          "output_tokens": 154
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 3,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T21:40:18.217672+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 232.113,
+      "status": 200,
+      "headers_ms": 231.999,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 12,
+      "connection_reused": true,
+      "milliseconds": 346.49,
+      "variant": "cohere-r7b-stream",
+      "text": "Open the settings.",
+      "characters": 18,
+      "translation": "Відкрийте налаштування.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 516,
+          "output_tokens": 11
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 1,
+      "input_id": "short-1",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T21:40:21.417738+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 261.306,
+      "status": 200,
+      "headers_ms": 261.217,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 202,
+      "connection_reused": true,
+      "milliseconds": 3501.652,
+      "variant": "cohere-north-stream",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Щоб закрити панель, натисніть клавішу Escape або клацніть мишею за межами панелі. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, у панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 114,
+          "output_tokens": 198
+        },
+        "tokens": {
+          "input_tokens": 140,
+          "output_tokens": 201
+        },
+        "cached_tokens": 128
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 3,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T21:40:24.926241+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 296.272,
+      "status": 200,
+      "headers_ms": 295.927,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 15,
+      "connection_reused": false,
+      "milliseconds": 490.588,
+      "variant": "cohere-north-stream",
+      "text": "Open the settings.",
+      "characters": 18,
+      "translation": "Відкрийте налаштування.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 19,
+          "output_tokens": 11
+        },
+        "tokens": {
+          "input_tokens": 45,
+          "output_tokens": 14
+        },
+        "cached_tokens": 32
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 1,
+      "input_id": "short-1",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T21:40:28.126381+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 304.155,
+      "status": 200,
+      "headers_ms": 303.8,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 202,
+      "connection_reused": false,
+      "milliseconds": 3722.539,
+      "variant": "cohere-north-stream",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Щоб закрити панель, натисніть клавішу Escape або клацніть мишею за межами панелі. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, у панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 114,
+          "output_tokens": 198
+        },
+        "tokens": {
+          "input_tokens": 140,
+          "output_tokens": 201
+        },
+        "cached_tokens": 128
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 3,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T21:40:31.857294+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 243.33,
+      "status": 200,
+      "headers_ms": 243.003,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 1490,
+      "connection_reused": false,
+      "milliseconds": 11237.227,
+      "variant": "cohere-north-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.\n\nNetwork connections make a measurable difference. The first request can include DNS lookup, a TCP connection, and a TLS handshake before the service receives any text. Later requests may reuse that connection. A benchmark should show both cases and should record the time until the entire translation is available. For a streamed response, also record when the first translated characters arrive.\n\nTranslation quality depends on context. A river bank and a financial bank share the same English spelling but require different Ukrainian words. Idioms such as feeling blue and spilling the beans should preserve their intended meaning. A fast engine that translates these expressions literally can make a paragraph harder to understand. Evaluate complete passages as well as isolated labels.\n\nLong passages need enough space in the panel to remain readable. Set a maximum height and allow the text to scroll inside it. Preserve paragraph boundaries where possible, and keep the close button accessible while scrolling. Keyboard users should be able to move focus into the panel, copy the translation, and return to the original page without losing their place.\n\nFailures should leave the source selection intact. A temporary network error, an exhausted allowance, and an invalid key require different recovery actions. Show a concise message with the relevant action. A retry should use the same source text and target language. Avoid repeatedly retrying a rejected credential because another request will not fix the configuration.\n\nMeasurements should describe the environment in which they were collected. Browser version, hardware, network connection, input length, model identifier, and source-language settings can all affect the result. Keep the raw timings together with the actual translations so that a later run can be compared against the same inputs. A single unusually fast request does not establish the normal experience.\n\nThe first prototype can concentrate on selection, translation, language preference, and closing the panel. Additional actions should be added only when they remove a frequent obstacle. A small interface can still be dependable if it handles stale requests, keyboard focus, page boundaries, and clear errors. These details matter more to everyday speed than a long list of optional features.",
+      "characters": 4023,
+      "translation": "Надійна панель перекладу починається з чіткого зв'язку між виділеним текстом і запитом, який його представляє. Під час перетягування курсора по абзацу браузер може генерувати кілька подій виділення. Надсилання запиту на кожну таку подію марнує час і створює враження нестабільності інтерфейсу. Дочекайтеся завершення виділення, збережіть вихідний текст у пам'яті та надішліть запит лише після натискання кнопки перекладу.\n\nКористувач має бачити панель одразу після натискання кнопки. Її розташування залежить від видимого прямокутника виділення та вільного простору навколо нього. Поблизу правого краю сторінки панель, можливо, доведеться змістити вліво; поблизу нижнього краю — відкрити її над виділеним текстом. Під час прокручування панель не повинна залишатися поверх стороннього вмісту. Ці коригування мають виконуватися локально й не затримувати надсилання запиту на переклад.\n\nДруге виділення може бути здійснене до завершення першого перекладу. Призначте кожному запиту унікальний ідентифікатор і перед відображенням результату порівняйте його з поточним виділенням. Скасуйте запит, якщо транспортний механізм підтримує скасування; якщо скасування недоступне — відхиліть застарілу відповідь. Важливо, щоб результат завжди відповідав тексту, який користувач останнім просив перекласти.\n\nЗберігайте цільову мову після її зміни. Для користувача, який зазвичай перекладає текст українською, збережене налаштування усуває зайвий крок під час кожного запиту. Вихідну мову постачальник може визначити в межах того самого виклику перекладу. Дуже короткі слова іноді є неоднозначними, тому панель також має надавати можливість (за бажанням) вказати вихідну мову, якщо автоматичне визначення дає неправильний результат.\n\nМережеві з'єднання суттєво впливають на продуктивність. Перший запит може передбачати пошук DNS-адреси, встановлення TCP-з'єднання та TLS-рукостискання, перш ніж сервіс отримає будь-який текст. Наступні запити можуть використовувати це з'єднання повторно. Тестові вимірювання мають охоплювати обидва сценарії та фіксувати час до моменту, коли весь переклад стане доступним. Для потокових відповідей також слід фіксувати момент отримання перших перекладених символів.\n\nЯкість перекладу залежить від контексту. «Берег річки» та «банк» пишуться однаково англійською, але вимагають різних українських слів. Ідіоми, такі як «feel blue» («почуватися пригніченим») та «spill the beans» («розкрити таємницю»), мають зберігати свій первинний сенс. Швидкий рушій, який перекладає такі вирази буквально, може ускладнити розуміння абзацу. Оцінюйте цілісні уривки, а не лише окремі фрази чи терміни.\n\nДля довгих уривків у панелі має бути достатньо місця, щоб текст залишався читабельним. Встановіть максимальну висоту та забезпечте можливість прокручування тексту всередині неї. Де це можливо, зберігайте розриви між абзацами й забезпечте доступність кнопки закриття під час прокручування. Користувачі, які працюють з клавіатурою, мають мати змогу перемістити фокус у панель, скопіювати переклад і повернутися до початкової сторінки, не втрачаючи позиції.\n\nУ разі помилок виділений вихідний текст має залишатися незмінним. Тимчасова помилка мережі, вичерпання ліміту запитів та недійсний ключ вимагають різних дій для відновлення роботи. Показуйте лаконічне повідомлення з відповідною інструкцією. Повторний запит має використовувати той самий вихідний текст і цільову мову. Уникайте багаторазових спроб із використанням відхилених облікових даних, оскільки новий запит не виправить конфігурацію.\n\nРезультати вимірювань мають містити опис середовища, в якому вони були отримані. Версія браузера, апаратне забезпечення, мережеве з'єднання, довжина вхідних даних, ідентифікатор моделі та налаштування вихідної мови — усе це може впливати на результат. Зберігайте початкові часові показники разом із отриманими перекладами, щоб під час наступних тестів можна було порівняти результати за тих самих вхідних умов. Один незвично швидкий запит не є показовим для типової роботи системи.\n\nПерший прототип може зосередитися на виділенні тексту, перекладі, виборі мови та закритті панелі. Додаткові функції слід впроваджувати лише тоді, коли вони усувають поширені перешкоди. Навіть простий інтерфейс може бути надійним, якщо він правильно обробляє застарілі запити, керує фокусом клавіатури, враховує межі сторінки та чітко повідомляє про помилки. Ці деталі мають більший вплив на повсякденну швидкість роботи, ніж довгий перелік необов'язкових функцій.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 713,
+          "output_tokens": 1487
+        },
+        "tokens": {
+          "input_tokens": 739,
+          "output_tokens": 1490
+        },
+        "cached_tokens": 736
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 5,
+      "input_id": "large-1",
+      "size": "large"
+    },
+    {
+      "started_at": "2026-12-20T21:40:43.101918+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 254.012,
+      "status": 200,
+      "headers_ms": 253.919,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 12,
+      "connection_reused": false,
+      "milliseconds": 356.401,
+      "variant": "cohere-r7b-stream",
+      "text": "Open the settings.",
+      "characters": 18,
+      "translation": "Відкрийте налаштування.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 516,
+          "output_tokens": 11
+        },
+        "cached_tokens": 512
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 1,
+      "input_id": "short-1",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T21:40:46.302031+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 254.756,
+      "status": 200,
+      "headers_ms": 254.649,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 153,
+      "connection_reused": false,
+      "milliseconds": 2084.528,
+      "variant": "cohere-r7b-stream",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, і браузер запам'ятає ваш вибір на наступну сесію. Натисніть Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати ще раз, не втративши ваш вибір.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 116,
+          "output_tokens": 149
+        },
+        "tokens": {
+          "input_tokens": 611,
+          "output_tokens": 152
+        },
+        "cached_tokens": 608
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 3,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T21:40:49.502168+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": 274.586,
+      "status": 200,
+      "headers_ms": 274.477,
+      "retry_after": null,
+      "reasoning_characters": 0,
+      "stream_events": 1050,
+      "connection_reused": false,
+      "milliseconds": 13200.408,
+      "variant": "cohere-r7b-stream",
+      "text": "A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.\n\nThe user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.\n\nA second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.\n\nPersist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.\n\nNetwork connections make a measurable difference. The first request can include DNS lookup, a TCP connection, and a TLS handshake before the service receives any text. Later requests may reuse that connection. A benchmark should show both cases and should record the time until the entire translation is available. For a streamed response, also record when the first translated characters arrive.\n\nTranslation quality depends on context. A river bank and a financial bank share the same English spelling but require different Ukrainian words. Idioms such as feeling blue and spilling the beans should preserve their intended meaning. A fast engine that translates these expressions literally can make a paragraph harder to understand. Evaluate complete passages as well as isolated labels.\n\nLong passages need enough space in the panel to remain readable. Set a maximum height and allow the text to scroll inside it. Preserve paragraph boundaries where possible, and keep the close button accessible while scrolling. Keyboard users should be able to move focus into the panel, copy the translation, and return to the original page without losing their place.\n\nFailures should leave the source selection intact. A temporary network error, an exhausted allowance, and an invalid key require different recovery actions. Show a concise message with the relevant action. A retry should use the same source text and target language. Avoid repeatedly retrying a rejected credential because another request will not fix the configuration.\n\nMeasurements should describe the environment in which they were collected. Browser version, hardware, network connection, input length, model identifier, and source-language settings can all affect the result. Keep the raw timings together with the actual translations so that a later run can be compared against the same inputs. A single unusually fast request does not establish the normal experience.\n\nThe first prototype can concentrate on selection, translation, language preference, and closing the panel. Additional actions should be added only when they remove a frequent obstacle. A small interface can still be dependable if it handles stale requests, keyboard focus, page boundaries, and clear errors. These details matter more to everyday speed than a long list of optional features.",
+      "characters": 4023,
+      "translation": "Довірний панель з перекладу починається з чіткого зв'язку між обраним текстом і запитом, який його представляє. Браузер може генерувати кілька подій вибору, коли людина перетягує текст. Надсилати запит за кожну подію витратить час і зробить інтерфейс відчувати нестабільність. Чекайте, доки вибір не буде завершено, зберігайте текст у пам'яті та надсилайте запит, коли натиснете кнопку перекладу.\n\nКористувач має побачити панель одразу після натиснення. Її положення залежить від видимого прямоугольника вибору та доступного простору навколо нього. Біля правого краю сторінки панель може знадобитися перемістити вліво. Білянизу вона може знадобитися відкрити над вибором. Скаролінг не має залишати панель, що пливе над непотрібним вмістом. Ці коригування мають відбуватися локально та не повинні відкладати запит на переклад.\n\nДруга вибірка може бути зроблена, доки перший переклад не буде завершено. Надавайте кожному запиту унікальний ідентифікатор та порівнюйте його з поточним вибором, доки результат не буде відображено. Скасуйте запит, коли транспорт підтримує скасування. Якщо скасування недоступне, відхиліть застарілу відповідь. Важливим поведінкою є те, що результат завжди належить текстові, який людина найщодавніше попросила перекласти.\n\nЗберіть цільову мову після її зміни. Для людини, яка зазвичай перекладає на українську, пам'ятна перевага прибирає додаткову дію з кожного запиту. Мову джерела може визначити провайдер у тому ж запиті на переклад. Дуже короткі слова sometimes є двозначними, тож панель також може знадобитися опціональним способом вибору мови джерела, коли автоматичне визначення produces неправильний результат.\n\nЗ'єднання з мережею робить значну різницю. Перший запит може включати пошук DNS, TCP-з'єднання та TLS-взаємодію, доки служба не отримає жодного тексту. späteren запити можуть використовувати те ж з'єднання. Benchmark має показувати обидва випадки та має записувати час, доки весь переклад не буде готовий. Для потоку відповіді також записуйте, коли з'являться перші перекладені символи.\n\nКачість перекладу залежить від контексту. Річка і фінансовий банк мають однакові англійські орфограми, але вимагають різних українських слів. Ідиоми, такі як відчувати смуток і розказувати все, мають зберігати намічений значення. Сучасний двигун, який перекладає ці вирази буквально, може зробити параграф важчим для розуміння. Оцінюйте повні тексти, а також ізольовані ярлики.\n\nДовгі тексти потребують достатнього простору в панелі, щоб залишатися читабельними. Встановіть максимальну висоту та дозволяйте текст скролити в ньому. Зберігайте межі параграфів, де це можливо, та зберігайте кнопку закриття доступною, доки скролите. Користувачі клавіатури мають бути здатні перемістити фокус у панель, скопіювати переклад та повернутися до оригінальної сторінки, не втративши місця.\n\nПомилки мають залишати вибір джерела неушкодженим. Temporary мережевий помилок, вичерпані дозволи та невірний ключ вимагають різних дій з відновлення. Покажіть стислу消息 з відповідною дією. Спроба має використовувати те ж джерело та цільову мову. Оминьте repeatedly спроби знову надіслати відхилений凭ів, адже інший запит не виправить конфігурацію.\n\nМіркування мають описувати середовище, в якому вони були зібрані. Версія браузера, апаратне забезпечення, з'єднання з мережею, довжина вводу, ідентифікатор моделі та налаштування мови джерела можуть вплинути на результат. Зберігайте прості часові показники разом із реальними перекладами, щоб можна було порівняти later run з тим же вводом. Одне незвично швидко запит не встановлює нормального досвіду.\n\nПерший прототип може зосереджуватися на виборі, перекладі, перевазі мови та закритті панелі. Додаткові дії мають додаватися лише тоді, коли вони прибирають часте перешкоду. Маленький інтерфейс все ще може бути надійним, якщо він впорається з застарілими запитами, фокусуванням клавіатури, межами сторінки та чіткими помилками. Ці деталі важливіші для щоденного часу, ніж довгий список опціональних функцій.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 737,
+          "output_tokens": 1065
+        },
+        "tokens": {
+          "input_tokens": 1232,
+          "output_tokens": 1067
+        },
+        "cached_tokens": 1216
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 5,
+      "input_id": "large-1",
+      "size": "large"
+    }
+  ],
+  "blocked": [
+    {
+      "provider": "google",
+      "reason": "No Google Cloud Translation API key configured"
+    }
+  ],
+  "summary": {
+    "cohere-north-stream": {
+      "cold-first": {
+        "attempted": 1,
+        "successful": 1,
+        "failed": 0,
+        "median_ms": 461.13,
+        "p95_ms": 461.13,
+        "min_ms": 461.13,
+        "max_ms": 461.13,
+        "reused_connections": 0,
+        "first_text_median_ms": 296.06,
+        "first_text_p95_ms": 296.06
+      },
+      "warm": {
+        "attempted": 18,
+        "successful": 18,
+        "failed": 0,
+        "median_ms": 2053.38,
+        "p95_ms": 35929.51,
+        "min_ms": 239.21,
+        "max_ms": 35929.51,
+        "reused_connections": 18,
+        "first_text_median_ms": 263.24,
+        "first_text_p95_ms": 374.05
+      },
+      "fresh": {
+        "attempted": 3,
+        "successful": 3,
+        "failed": 0,
+        "median_ms": 3722.54,
+        "p95_ms": 11237.23,
+        "min_ms": 490.59,
+        "max_ms": 11237.23,
+        "reused_connections": 0,
+        "first_text_median_ms": 296.27,
+        "first_text_p95_ms": 304.15
+      }
+    },
+    "cohere-r7b-stream": {
+      "cold-first": {
+        "attempted": 1,
+        "successful": 1,
+        "failed": 0,
+        "median_ms": 380.54,
+        "p95_ms": 380.54,
+        "min_ms": 380.54,
+        "max_ms": 380.54,
+        "reused_connections": 0,
+        "first_text_median_ms": 270.0,
+        "first_text_p95_ms": 270.0
+      },
+      "warm": {
+        "attempted": 18,
+        "successful": 18,
+        "failed": 0,
+        "median_ms": 1446.43,
+        "p95_ms": 24462.04,
+        "min_ms": 253.62,
+        "max_ms": 24462.04,
+        "reused_connections": 18,
+        "first_text_median_ms": 237.26,
+        "first_text_p95_ms": 276.58
+      },
+      "fresh": {
+        "attempted": 3,
+        "successful": 3,
+        "failed": 0,
+        "median_ms": 2084.53,
+        "p95_ms": 13200.41,
+        "min_ms": 356.4,
+        "max_ms": 13200.41,
+        "reused_connections": 0,
+        "first_text_median_ms": 254.76,
+        "first_text_p95_ms": 274.59
+      }
+    }
+  }
+}

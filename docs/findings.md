@@ -145,3 +145,14 @@ confusion, and non-obvious constraints.
 - A tab opened in the background renders no frames, so CSS transitions freeze in
   screenshots of it. Browser checks open the toolbar menu as a background tab
   (keeping the fixture active) and turn transitions off before capturing it.
+- OpenCode Go model IDs are not pinned versions. By 2026-12-20 Go answered
+  `deepseek-v4-flash` with HTTP 400 ("isn't included in OpenCode Go"), and
+  `deepseek-v4.1-flash` served the December 14 "1214" update. Check
+  `/zen/go/v1/models` before comparing Go runs across dates. The separate
+  `deepseek-v4.1-flash-fast` route reports about ten times the `allowance` of
+  the standard route for the same text in each response's usage block.
+- `scripts/benchmark-cloud.py` sends one request at a time across all selected
+  variants. A slow route, such as Gemini 3.8 Flash taking 30 seconds, holds up
+  the others, and DeepL closes an idle keep-alive connection within about two
+  minutes; the next DeepL request then fails in about 1.5 ms with
+  `RemoteDisconnected`. Run slow routes in their own process.
