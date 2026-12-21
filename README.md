@@ -68,7 +68,7 @@ With your key set, Shvyd calls Azure directly instead of going through the relay
 
 DeepL is optional and needs your own key. Its free API plan gives 1 million characters in total, not per month. Paste the key into **Your DeepL API key**, then choose DeepL under **Translate with**.
 
-OpenCode Go is optional too and needs a key from a Go subscription, which starts at $10 a month. Settings list the three quickest Go models Shvyd measured, each with its speed, how many accuracy checks it passed, and how often it gave the same translation twice. You can also enter any other Go model ID. Know this before you use it: OpenCode designs Go for coding agents and monitors its traffic for abuse. Translation is not coding-agent traffic, so using your Go key in Shvyd may break Go's terms and put your account at risk. To try it anyway, paste the key into **Your OpenCode Go API key**, pick a model, then choose OpenCode Go under **Translate with**.
+OpenCode Go is optional too and needs a key from a Go subscription, which starts at $10 a month. Settings list the three quickest Go models Shvyd measured, each with its speed, how many accuracy checks it passed, and how often it gave the same translation twice. You can also enter any other Go model ID. OpenCode's terms allow Go for your own use and forbid sharing or reselling your key. Paste the key into **Your OpenCode Go API key**, pick a model, then choose OpenCode Go under **Translate with**.
 
 Your keys stay in the extension's own storage. Pages you visit never see them, and Shvyd builds contain no keys. See the [privacy policy](PRIVACY.md) for what is sent where.
 

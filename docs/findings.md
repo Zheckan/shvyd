@@ -156,6 +156,12 @@ confusion, and non-obvious constraints.
   work), and Cloudflare answers 403 error 1010 to requests with no
   `User-Agent`. The current base URL is `https://opencode.ai/inference/go`;
   `/zen/go/v1` still answers.
+- OpenCode's Terms of Use allow use "for your own internal use" and forbid
+  reselling or sharing an API key; they do not limit Go to coding. Go's
+  coding-agent wording is design intent on its docs page. Offer Go only with
+  each user's own key, never through the relay or a bundled key.
+- Chromium ignores a `User-Agent` header set in `fetch`, so extension requests
+  always carry the browser's User-Agent.
 - In the extension, Go model IDs are free text. `openCodeModel()` returns the
   listed settings for the three measured models and sends any other ID to the
   chat completions endpoint with default settings; that endpoint also answered
