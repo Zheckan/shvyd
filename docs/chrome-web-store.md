@@ -29,14 +29,15 @@ popup next to the selection.
 
 **Permission justifications:**
 
-| Permission                                    | Why                                                                         |
-| --------------------------------------------- | --------------------------------------------------------------------------- |
-| `storage`                                     | Saves settings, the user's API keys, usage counts, and hidden sites locally |
-| Content script on `http://*/*`, `https://*/*` | Shows the Translate button next to selected text on any page                |
-| Host: `api.cognitive.microsofttranslator.com` | Sends translations with the user's own Azure key                            |
-| Host: `api-free.deepl.com`, `api.deepl.com`   | Sends translations and allowance checks with the user's DeepL key           |
-| Host: `opencode.ai`                           | Sends translations and connection tests with the user's OpenCode Go key     |
-| Host: the Shvyd relay (`*.workers.dev`)       | Included Azure access without a key                                         |
+| Permission                                    | Why                                                                                                                                    |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `storage`                                     | Saves settings, the user's API keys, usage counts, and hidden sites locally                                                            |
+| `declarativeNetRequestWithHostAccess`         | Names Shvyd in the User-Agent header of its own OpenCode Go requests, as OpenCode asks. It changes no other request and blocks nothing |
+| Content script on `http://*/*`, `https://*/*` | Shows the Translate button next to selected text on any page                                                                           |
+| Host: `api.cognitive.microsofttranslator.com` | Sends translations with the user's own Azure key                                                                                       |
+| Host: `api-free.deepl.com`, `api.deepl.com`   | Sends translations and allowance checks with the user's DeepL key                                                                      |
+| Host: `opencode.ai`                           | Sends translations and connection tests with the user's OpenCode Go key                                                                |
+| Host: the Shvyd relay (`*.workers.dev`)       | Included Azure access without a key                                                                                                    |
 
 **Remote code:** none. All scripts ship in the package.
 

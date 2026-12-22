@@ -160,8 +160,12 @@ confusion, and non-obvious constraints.
   reselling or sharing an API key; they do not limit Go to coding. Go's
   coding-agent wording is design intent on its docs page. Offer Go only with
   each user's own key, never through the relay or a bundled key.
-- Chromium ignores a `User-Agent` header set in `fetch`, so extension requests
-  always carry the browser's User-Agent.
+- Chromium ignores a `User-Agent` header set in `fetch`. Shvyd names itself to
+  Go (`Shvyd/<version>`) with a dynamic `declarativeNetRequest` rule that
+  `background.ts` writes on install and update. `initiatorDomains` set to the
+  extension's own ID limits it to Shvyd's requests, so opencode.ai pages keep
+  the browser's User-Agent. `declarativeNetRequestWithHostAccess` adds no
+  permission warning; plain `declarativeNetRequest` would.
 - In the extension, Go model IDs are free text. `openCodeModel()` returns the
   listed settings for the three measured models and sends any other ID to the
   chat completions endpoint with default settings; that endpoint also answered

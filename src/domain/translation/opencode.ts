@@ -63,6 +63,38 @@ export function openCodeRequest({
   }
 }
 
+/**
+ * A browser header rule that names Shvyd in Go requests, as Go asks clients to
+ * do. Chromium ignores a User-Agent passed to `fetch`. Only requests started by
+ * the extension match, so opencode.ai pages keep the browser's User-Agent.
+ */
+export function openCodeUserAgentRule({
+  extensionId,
+  version,
+}: {
+  extensionId: string
+  version: string
+}) {
+  return {
+    id: 1,
+    condition: {
+      urlFilter: `|${BASE_URL}/`,
+      initiatorDomains: [extensionId],
+      resourceTypes: ['xmlhttprequest' as const],
+    },
+    action: {
+      type: 'modifyHeaders' as const,
+      requestHeaders: [
+        {
+          header: 'User-Agent',
+          operation: 'set' as const,
+          value: `Shvyd/${version}`,
+        },
+      ],
+    },
+  }
+}
+
 function unreadable(message: string): TranslationError {
   return new TranslationError('provider', message)
 }
