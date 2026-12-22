@@ -8,6 +8,11 @@ export const TIMEOUT_MESSAGE = 'Translation took too long. Try again.'
 
 const STATUS_ERRORS: Record<number, [ErrorCode, string]> = {
   401: ['authentication', 'The API key was rejected. Check Shvyd settings.'],
+  // OpenCode Go answers 402 once the plan's usage allowance is spent.
+  402: [
+    'quota',
+    "Your plan's usage allowance is spent. Check your plan or choose another provider in settings.",
+  ],
   403: ['authentication', 'The API key was rejected. Check Shvyd settings.'],
   429: [
     'rate-limit',
@@ -17,7 +22,7 @@ const STATUS_ERRORS: Record<number, [ErrorCode, string]> = {
   504: ['timeout', TIMEOUT_MESSAGE],
 }
 
-/** Classifies an HTTP status from Azure, DeepL, or the shared relay. */
+/** Classifies an HTTP status from Azure, DeepL, OpenCode Go, or the shared relay. */
 export function errorForStatus(
   status: number,
   fallbackMessage: string

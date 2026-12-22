@@ -89,6 +89,21 @@
                       ></span
                     >
                   </label>
+                  <label class="provider-card">
+                    <input
+                      type="radio"
+                      name="provider"
+                      value="opencode"
+                      aria-label="OpenCode Go"
+                    />
+                    <span
+                      ><strong>OpenCode Go</strong
+                      ><small>Language models with your own Go key</small
+                      ><span class="provider-ready" data-key-state="opencode"
+                        >Needs a key</span
+                      ></span
+                    >
+                  </label>
                 </div>
               </fieldset>
               <hr />
@@ -260,15 +275,89 @@
                   </button>
                 </div>
               </div>
+              <hr />
+              <div class="provider-credentials" data-credentials="opencode">
+                <div class="section-heading">
+                  <h3>OpenCode Go</h3>
+                  <output
+                    id="opencode-test-status"
+                    class="connection-status"
+                    role="status"
+                    aria-live="polite"
+                    >No key yet</output
+                  >
+                </div>
+                <label for="opencode-key">Your OpenCode Go API key</label>
+                <div class="key-field">
+                  <input
+                    id="opencode-key"
+                    name="opencodeKey"
+                    type="password"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="Paste your OpenCode Go API key"
+                    aria-describedby="connection-note opencode-test-status"
+                  />
+                  <button
+                    type="button"
+                    data-show-key="opencodeKey"
+                    aria-label="Show OpenCode Go key"
+                    aria-pressed="false"
+                  >
+                    Show
+                  </button>
+                </div>
+                <fieldset class="model-picker">
+                  <legend>Model</legend>
+                  <div id="opencode-models" class="model-list">
+                    <label class="model-choice">
+                      <input type="radio" name="opencodeModel" value="custom" />
+                      <span
+                        ><strong>Another Go model</strong
+                        ><small id="custom-model-facts"></small
+                      ></span>
+                    </label>
+                  </div>
+                  <label class="model-id"
+                    >Model ID<input
+                      name="opencodeCustomModel"
+                      type="text"
+                      spellcheck="false"
+                      autocomplete="off"
+                      placeholder="For example glm-5.3-flash"
+                      aria-describedby="model-note"
+                  /></label>
+                </fieldset>
+                <div class="credential-row">
+                  <p id="model-note" class="hint">
+                    Times are medians of three runs in December 2026, from a
+                    script calling each model directly. Accuracy and
+                    repeatability come from 13 test texts, each translated five
+                    times.
+                  </p>
+                  <button
+                    class="button"
+                    type="button"
+                    data-test-provider="opencode"
+                  >
+                    Test connection
+                  </button>
+                </div>
+              </div>
               <div class="credential-notes">
                 <p class="hint">
                   Azure uses included access until you add your own key.
-                  Removing your Azure key restores included access. DeepL is
-                  available only with your own key.
+                  Removing your Azure key restores included access. DeepL and
+                  OpenCode Go are available only with your own key.
+                </p>
+                <p class="hint">
+                  OpenCode’s terms allow Go for your own use and forbid sharing
+                  or reselling your key.
                 </p>
                 <p id="connection-note" class="hint">
                   Test connection sends “Hello” to that provider for translation
-                  into Ukrainian. Each test uses 5 characters of your allowance.
+                  into Ukrainian. Each test uses 5 characters of your Azure or
+                  DeepL allowance, or one short request of your Go allowance.
                 </p>
               </div>
             </section>

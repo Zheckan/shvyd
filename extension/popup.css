@@ -36,6 +36,9 @@ body.quick {
 .quick-row .segments {
   height: 34px;
 }
+.quick-row .segments[aria-labelledby='provider-label'] {
+  --segment-count: 3;
+}
 .quick-row select {
   width: 100%;
 }

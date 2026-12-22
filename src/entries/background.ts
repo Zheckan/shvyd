@@ -2,6 +2,7 @@ import { createSettingsStore } from '@/domain/settings/createSettingsStore'
 import { createSiteStore } from '@/domain/sites/createSiteStore'
 import { parseReleaseConfig } from '@/domain/settings/release-config'
 import { createTranslationService } from '@/domain/translation/createTranslationService'
+import { openCodeUserAgentRule } from '@/domain/translation/opencode'
 import type { TranslationEvent } from '@/domain/translation/translation'
 import type { TabMessage } from '@/domain/translation/translation-client'
 import { createUsageStore } from '@/domain/usage/createUsageStore'
@@ -69,6 +70,19 @@ const handle = createExtensionRouter({
     })
   ),
   openSettings: () => chrome.runtime.openOptionsPage(),
+})
+
+// The browser keeps this rule across restarts; an update replaces the version in it.
+chrome.runtime.onInstalled.addListener(() => {
+  const rule = openCodeUserAgentRule({
+    extensionId: chrome.runtime.id,
+    version: chrome.runtime.getManifest().version,
+  })
+
+  void chrome.declarativeNetRequest.updateDynamicRules({
+    removeRuleIds: [rule.id],
+    addRules: [rule],
+  })
 })
 
 const SETTINGS_PAGE = chrome.runtime.getURL('options.html')

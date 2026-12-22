@@ -1,11 +1,12 @@
 import {
-  getLanguage,
   isLanguage,
+  providerLanguage,
   type Provider,
 } from '@/domain/languages/languages'
 import { isProvider, type Settings } from '@/domain/settings/settings'
 import { isRecord } from '@/utils/isRecord'
 import { createRequestCache } from './createRequestCache'
+import { openCodeRequest, readOpenCodeText } from './opencode'
 import {
   errorForStatus,
   isAzureQuotaPayload,
@@ -28,6 +29,9 @@ export type Fetcher = (url: string, init: RequestInit) => Promise<Response>
 const AZURE_TRANSLATE_URL =
   'https://api.cognitive.microsofttranslator.com/translate?api-version=2026-06-06'
 const REQUEST_TIMEOUT_MS = 15_000
+// Language models write the translation token by token; a long selection on a
+// slower model took 12 to 29 seconds in the 2026-12-20 benchmark.
+const LLM_TIMEOUT_MS = 60_000
 const CACHE_LIMIT = 32
 const CACHE_BYTE_LIMIT = 512 * 1024
 
@@ -40,7 +44,10 @@ type ProviderCall = {
   text: string
   format: TranslationFormat
   target: string
+  /** The provider's language code, or the language's English name for a model prompt. */
   providerTarget: string
+  /** OpenCode Go routes and caches by this ID; one per service instance. */
+  session: string
 }
 
 type HttpRequest = {
@@ -58,6 +65,17 @@ function httpRequest(call: ProviderCall): HttpRequest {
       headers: { 'Content-Type': 'application/json' },
       body: { text, format, target: call.target },
     }
+  }
+
+  if (provider === 'opencode') {
+    return openCodeRequest({
+      key: settings.opencode.key,
+      model: settings.opencode.model,
+      session: call.session,
+      text,
+      format,
+      language: providerTarget,
+    })
   }
 
   if (provider === 'azure') {
@@ -102,6 +120,37 @@ function httpRequest(call: ProviderCall): HttpRequest {
   }
 }
 
+/**
+ * Go answers an unknown or withdrawn model ID with 400 or 404 and says so in
+ * its error message. Other rejections keep their details out of the popup.
+ */
+async function openCodeRejection(
+  response: Response
+): Promise<TranslationError> {
+  let message = ''
+
+  try {
+    const payload: unknown = await response.json()
+    const error = isRecord(payload) ? payload.error : undefined
+    message =
+      isRecord(error) && typeof error.message === 'string' ? error.message : ''
+  } catch {
+    // An unreadable body is treated like any other rejected request.
+  }
+
+  return /\bmodel\b/i.test(message)
+    ? new TranslationError(
+        'configuration',
+        'OpenCode Go did not accept this model. Choose another model in Shvyd settings.',
+        response.status
+      )
+    : new TranslationError(
+        'provider',
+        'OpenCode Go could not handle this request. Try again.',
+        response.status
+      )
+}
+
 async function assertResponseOk(
   response: Response,
   provider: Provider,
@@ -123,6 +172,13 @@ async function assertResponseOk(
     if (isAzureQuotaPayload(payload)) {
       throw new TranslationError('quota', QUOTA_MESSAGE, response.status)
     }
+  }
+
+  if (
+    provider === 'opencode' &&
+    (response.status === 400 || response.status === 404)
+  ) {
+    throw await openCodeRejection(response)
   }
 
   const error = errorForStatus(
@@ -241,16 +297,26 @@ async function requestText(
     throw unreadable('The provider returned an unreadable response. Try again.')
   }
 
-  return call.provider === 'azure'
-    ? readAzureText(payload)
-    : readDeepLText(payload)
+  switch (call.provider) {
+    case 'azure':
+      return readAzureText(payload)
+    case 'deepl':
+      return readDeepLText(payload)
+    case 'opencode':
+      return readOpenCodeText(payload, call.settings.opencode.model)
+    default: {
+      const _exhaustive: never = call.provider
+      throw unreadable(`Unknown provider ${String(_exhaustive)}.`)
+    }
+  }
 }
 
 /** Validates a request against current settings and decides where it goes. */
 function planCall(
   request: TranslationRequest,
   settings: Settings,
-  managedAzureUrl: string | undefined
+  managedAzureUrl: string | undefined,
+  session: string
 ): ProviderCall {
   const format = request.format ?? 'plain'
 
@@ -276,7 +342,7 @@ function planCall(
     )
   }
 
-  const providerTarget = getLanguage(request.target)?.[provider]
+  const providerTarget = providerLanguage(request.target, provider)
 
   if (!providerTarget) {
     throw new TranslationError(
@@ -304,6 +370,7 @@ function planCall(
     format,
     target: request.target,
     providerTarget,
+    session,
   }
 }
 
@@ -323,15 +390,19 @@ export function createTranslationService({
   fetcher = fetch,
   managedAzureUrl,
   requestTimeoutMs = REQUEST_TIMEOUT_MS,
+  llmTimeoutMs = LLM_TIMEOUT_MS,
   onEvent,
 }: {
   readSettings: () => Promise<Settings>
   fetcher?: Fetcher
   managedAzureUrl?: string
   requestTimeoutMs?: number
+  /** Deadline for language model providers, which take longer per request. */
+  llmTimeoutMs?: number
   onEvent?: (event: TranslationEvent) => void
 }) {
   const encoder = new TextEncoder()
+  const session = `ses_${crypto.randomUUID().replaceAll('-', '')}`
   const cache = createRequestCache<Translation>({
     maxEntries: CACHE_LIMIT,
     maxBytes: CACHE_BYTE_LIMIT,
@@ -355,7 +426,11 @@ export function createTranslationService({
     const characters = call.text.length
 
     try {
-      const text = await requestText(call, fetcher, requestTimeoutMs)
+      const text = await requestText(
+        call,
+        fetcher,
+        provider === 'opencode' ? llmTimeoutMs : requestTimeoutMs
+      )
       const durationMs = Math.round(performance.now() - started)
       report({
         kind: 'provider-call',
@@ -393,7 +468,12 @@ export function createTranslationService({
 
   async function translate(request: TranslationRequest): Promise<Translation> {
     const token = cache.token()
-    const call = planCall(request, await readSettings(), managedAzureUrl)
+    const call = planCall(
+      request,
+      await readSettings(),
+      managedAzureUrl,
+      session
+    )
     const { value, source } = await cache.load(
       cacheKey(call),
       () => callProvider(call),

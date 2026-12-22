@@ -1,3 +1,4 @@
+import { PROVIDERS, type Provider } from '@/domain/languages/languages'
 import {
   isProvider,
   parsePreferences,
@@ -12,22 +13,28 @@ import { quickTargets, targetChange } from './logic/quickTargets'
 
 type QuickState = {
   preferences: Preferences
-  providers: { azure: boolean; deepl: boolean }
+  /** Whether each provider can translate now. */
+  providers: Record<Provider, boolean>
 }
 
 function parseQuickState(value: unknown): QuickState {
+  const available = isRecord(value) ? value.providers : undefined
+
   if (
     !isRecord(value) ||
-    !isRecord(value.providers) ||
-    typeof value.providers.azure !== 'boolean' ||
-    typeof value.providers.deepl !== 'boolean'
+    !isRecord(available) ||
+    !PROVIDERS.every((provider) => typeof available[provider] === 'boolean')
   ) {
     throw new Error('Quick settings could not be read.')
   }
 
   return {
     preferences: parsePreferences(value.preferences),
-    providers: { azure: value.providers.azure, deepl: value.providers.deepl },
+    providers: {
+      azure: available.azure === true,
+      deepl: available.deepl === true,
+      opencode: available.opencode === true,
+    },
   }
 }
 

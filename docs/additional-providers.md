@@ -25,7 +25,9 @@ Amazon Translate is another dedicated API supporting Ukrainian, but account prov
 
 The user has chosen direct cloud API requests for this project. No OpenCode CLI translation was started; the CLI was used only to list models during the earlier investigation. The two early API attempts below remain archived as rejected experiments. The later model comparison uses the direct model-listing and generation endpoints and includes successful Go translations.
 
-Go has direct API endpoints and currently lists MiMo V2.6 Flash, GLM 5.3 Flash, and Qwen3.8 Flash. Its basic subscription costs $10/month; Go Plus costs $40/month. However, its documented client scope is coding agents sending typical coding-agent traffic. Treat this as an internal model experiment. Use a provider's normal API for a distributed translation extension, or obtain an explicit supported-use answer from OpenCode first.
+Go has direct API endpoints and currently lists MiMo V2.6 Flash, GLM 5.3 Flash, and Qwen3.8 Flash. Its basic subscription costs $10/month; Go Plus costs $40/month. Its documentation describes Go as designed for coding agents and asks clients to send typical coding-agent traffic.
+
+OpenCode's [Terms of Use](https://opencode.ai/legal/terms-of-service), reread in December 2026, do not limit Go to coding. They allow use "for your own internal use" and forbid reselling, sublicensing, or making an API key available to anyone else without written approval. The coding-agent wording appears only on the Go page, as what Go "is designed for" and what clients "should" send. Shvyd therefore offers Go only with each user's own key. A Go key shipped with Shvyd or used behind the relay would break those terms. Azure stays the default.
 
 The installed OpenCode CLI listed both tested model IDs. The local `opencode-go` credential was read only from the explicitly selected auth file, without copying it into the project or displaying it.
 

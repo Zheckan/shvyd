@@ -6,6 +6,8 @@ test('each provider resolves to the access the settings page describes', () => {
   expect(credentialAccess('azure', false, true)).toBe('included')
   expect(credentialAccess('azure', false, false)).toBe('unconfigured')
   expect(credentialAccess('deepl', false, true)).toBe('needs-key')
+  expect(credentialAccess('opencode', false, true)).toBe('needs-key')
+  expect(credentialAccess('opencode', true, true)).toBe('own-key')
   expect(canTranslate('included')).toBe(true)
   expect(canTranslate('needs-key')).toBe(false)
 })
@@ -25,4 +27,7 @@ test('labels match the previous settings copy', () => {
     summary: 'Azure included',
   })
   expect(accessText('deepl', 'needs-key', true).summary).toBeUndefined()
+  expect(accessText('opencode', 'own-key', true).summary).toBe(
+    'OpenCode Go · your key'
+  )
 })

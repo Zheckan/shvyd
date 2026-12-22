@@ -1,6 +1,7 @@
 import {
   LANGUAGES,
   languageTitle,
+  PROVIDER_NAMES,
   supportedLanguages,
   supportsLanguage,
   type Language,
@@ -230,7 +231,7 @@ export function mountLanguageSettings(
 
           if (!supportsLanguage(language.code, preferences.provider)) {
             const note = document.createElement('small')
-            note.textContent = 'Available with the other provider'
+            note.textContent = 'Available with another provider'
             text.append(note)
           }
 
@@ -257,7 +258,7 @@ export function mountLanguageSettings(
         text.textContent = languageTitle(language.code)
         if (!supportsLanguage(language.code, preferences.provider)) {
           const note = document.createElement('small')
-          note.textContent = 'Available with the other provider'
+          note.textContent = 'Available with another provider'
           text.append(note)
         }
 
@@ -398,7 +399,7 @@ export function mountLanguageSettings(
       if (notice) {
         const fallback = initialTarget(preferences)
         notice.hidden = previous === fallback
-        notice.textContent = `${languageTitle(previous)} is unavailable with ${provider === 'azure' ? 'Azure' : 'DeepL'}. New popups will use ${languageTitle(fallback)}.`
+        notice.textContent = `${languageTitle(previous)} is unavailable with ${PROVIDER_NAMES[provider]}. New popups will use ${languageTitle(fallback)}.`
       }
     },
   }
