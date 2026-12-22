@@ -3,7 +3,7 @@
 Shvyd follows [semantic versioning](https://semver.org/). Each release is a
 credential-free ZIP built with `bun run package`.
 
-## Unreleased
+## 0.1.0 – 2026-12-23
 
 ### Added
 
