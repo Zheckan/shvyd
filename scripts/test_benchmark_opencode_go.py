@@ -46,7 +46,7 @@ class GoStreamTests(unittest.TestCase):
             result = subprocess.run(
                 [sys.executable, str(Path(__file__).with_name("benchmark-opencode-go.py")),
                  "--env", str(env), "--dry-run", "--models",
-                 "glm-5.3-flash,mimo-v2.6-flash,deepseek-v4-flash,deepseek-v4.1-flash"],
+                 "glm-5.3-flash,mimo-v2.6-flash,deepseek-v4.1-flash,deepseek-v4.1-flash-fast"],
                 capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertNotIn("synthetic-secret", result.stdout)
@@ -61,8 +61,6 @@ class GoStreamTests(unittest.TestCase):
                     self.assertEqual(row["body"]["reasoning_effort"], "low")
                 else:
                     self.assertEqual(row["body"]["thinking"]["type"], "disabled")
-                    if model == "deepseek-v4-flash":
-                        self.assertEqual(row["body"]["reasoning_effort"], "none")
 
     def test_free_route_rejects_models_that_would_require_paid_zen_usage(self):
         with tempfile.TemporaryDirectory() as directory:

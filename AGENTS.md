@@ -88,7 +88,7 @@ bun run build && python3 scripts/check-extension.py
 ```
 
 Python benchmark tests: `python3 -m pytest scripts/test_benchmark_cloud.py
-scripts/test_benchmark_opencode_go.py -q`.
+scripts/test_benchmark_opencode_go.py scripts/test_score_translations.py -q`.
 
 CI (`.github/workflows/ci.yml`) runs format, lint, typecheck, unit tests,
 build, and the Python benchmark tests on every pull request.

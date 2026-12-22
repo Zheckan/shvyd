@@ -19,8 +19,11 @@ MODELS = {
     "mimo-v2.6-flash": {"thinking": {"type": "disabled"}},
     # Go's current GLM upstream rejects Z.ai's native `thinking` field.
     "glm-5.3-flash": {"reasoning_effort": "low"},
-    "deepseek-v4-flash": {"thinking": {"type": "disabled"}, "reasoning_effort": "none"},
+    # Go dropped deepseek-v4-flash in December 2026; the 2026-10-02 archive
+    # keeps the settings it needed. deepseek-v4.1-flash now serves the 1214
+    # update, and the -fast route is a separate, faster deployment of it.
     "deepseek-v4.1-flash": {"thinking": {"type": "disabled"}},
+    "deepseek-v4.1-flash-fast": {"thinking": {"type": "disabled"}},
     "qwen3.8-flash": {"thinking": {"type": "disabled"}},
 }
 ENDPOINT = "https://opencode.ai/zen/go/v1/chat/completions"

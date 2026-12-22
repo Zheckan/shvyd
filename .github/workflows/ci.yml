@@ -61,7 +61,7 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: |
           python3 -m pip install --quiet pytest
-          python3 -m pytest scripts/test_benchmark_cloud.py scripts/test_benchmark_opencode_go.py -q
+          python3 -m pytest scripts/test_benchmark_cloud.py scripts/test_benchmark_opencode_go.py scripts/test_score_translations.py -q
 
       - name: Results
         if: ${{ always() }}

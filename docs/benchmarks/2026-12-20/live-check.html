@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shvyd live check</title>
+<meta name="claude:search" content="A test page for timing the Shvyd translation extension in a real browser. Select one of six English texts, from one word to a long article, translate it with the extension, and the page times how long the translation takes to appear. A results table compares each time with the benchmark and copies the results out. Also called a latency test bench or translation stopwatch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#121110,#f1ede8);--panel:light-dark(#fff,#221f1c);--muted:light-dark(#5b5650,#a9a198);--line:light-dark(#cfcac3,#3a3531);--accent:light-dark(#c8371e,#ec6248);--ref:light-dark(#8d8780,#6f6860);--ok:light-dark(#1d6b3a,#6fcf8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800}
+h2{font-size:20px;line-height:1.2;margin:0;font-weight:800}
+h3{font-size:17px;margin:0 0 8px}
+p{margin:0 0 10px}
+.lead{max-width:68ch;font-size:17px}
+.controls{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin-top:18px}
+label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+select,input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 10px}
+input{width:min(320px,100%)}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#found{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-weight:600}
+#found::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ref)}
+#found[data-s=on]::before{background:var(--ok)}
+#found[data-s=off]::before{background:var(--accent)}
+#help{max-width:68ch;color:var(--accent);font-weight:600;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start;padding-top:0}
+#side{position:sticky;top:12px;display:grid;gap:16px;max-height:calc(100vh - 24px);overflow:auto;padding-bottom:4px}
+#samples{display:grid;gap:16px}
+article,.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+article header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:10px}
+article header .meta{color:var(--muted);font-size:14px;margin-right:auto}
+.text{font-size:17px;max-width:68ch}
+.text p:last-child{margin-bottom:0}
+.bars{display:grid;gap:6px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.bar{display:grid;grid-template-columns:10em minmax(0,1fr) 5.2em;gap:10px;align-items:center;font-size:14px}
+.bar span{color:var(--muted)}
+.bar i{display:block;height:12px;border-radius:3px;background:var(--ref);width:var(--w,0%)}
+.bar.you i{background:var(--accent)}
+.bar b{text-align:right}
+.clock{background:var(--ink);color:var(--bg);border:0}
+.clock .label{font-size:14px;opacity:.8}
+#time{font-size:clamp(44px,6vw,64px);font-weight:800;line-height:1.05;margin:4px 0}
+#time[data-s=run]{color:light-dark(#ffb4a5,#c8371e)}
+#what{font-size:16px;font-weight:600;margin:0}
+#vs{font-size:14px;opacity:.8;margin:2px 0 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+td.err{white-space:normal;min-width:12em}
+th{color:var(--muted);font-weight:600}
+td.err{color:var(--accent)}
+.empty{color:var(--muted);margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#out{width:100%;min-height:160px;margin-top:12px;font-size:13px}
+#copied{margin:8px 0 0;color:var(--muted);font-size:14px}
+.notes{border-top:1px solid var(--line)}
+.notes .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.notes p,.notes li{color:var(--muted);max-width:68ch}
+.notes ul{margin:0;padding-left:20px}
+code{overflow-wrap:anywhere;font-size:.92em}
+@media(max-width:999px){.grid{display:flex;flex-direction:column;align-items:stretch}#side{display:contents}.clock{position:sticky;top:0;z-index:2;order:-1;padding:12px 16px;border-radius:0 0 12px 12px}#time{font-size:40px}#log{order:2}#samples{order:1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 4.6em}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <h1>Shvyd live check</h1>
+    <p class="lead">Select one of the texts below, click Shvyd's Translate button, and this page times how long the translation takes to appear. Record your screen while you go, then copy the results at the end.</p>
+    <div class="controls">
+      <div id="found" data-s="wait" role="status">Looking for Shvyd…</div>
+      <label for="route">Route you're testing
+        <select id="route">
+          <option value="relay">Shared Azure relay (no key)</option>
+          <option value="azure">Azure with your key</option>
+          <option value="deepl">DeepL with your key</option>
+        </select>
+      </label>
+      <label for="note">Note for the results
+        <input id="note" type="text" placeholder="Browser, version, Wi-Fi or wired" autocomplete="off">
+      </label>
+    </div>
+    <p id="help" hidden>Shvyd isn't active on this page. Check that it's installed and turned on in <code>chrome://extensions</code>, and that this site isn't in Shvyd's hidden sites. If it's on and this message stays, Shvyd can't run inside this frame: open the local copy of the page instead.</p>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap grid">
+  <section id="samples" aria-label="Texts to translate">
+    <article data-id="word-1" data-name="Word" data-chars="4" data-azure="42.167" data-deepl="123.421">
+      <header><h2>Word</h2><span class="meta">4 characters</span><button type="button" class="pick">Select text</button></header>
+      <div class="text"><p>bank</p></div>
+      <div class="bars"></div>
+    </article>
+    <article data-id="short-1" data-name="Short phrase" data-chars="18" data-azure="57.343" data-deepl="144.71">
+      <header><h2>Short phrase</h2><span class="meta">18 characters</span><button type="button" class="pick">Select text</button></header>
+      <div class="text"><p>Open the settings.</p></div>
+      <div class="bars"></div>
+    </article>
+    <article data-id="sentence-1" data-name="Sentence" data-chars="117" data-azure="135.732" data-deepl="222.874">
+      <header><h2>Sentence</h2><span class="meta">117 characters</span><button type="button" class="pick">Select text</button></header>
+      <div class="text"><p>You can select a different language from the menu. Your choice will be remembered the next time you open the browser.</p></div>
+      <div class="bars"></div>
+    </article>
+    <article data-id="paragraph-1" data-name="Paragraph" data-chars="523" data-azure="336.865" data-deepl="622.579">
+      <header><h2>Paragraph</h2><span class="meta">523 characters</span><button type="button" class="pick">Select text</button></header>
+      <div class="text"><p>When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.</p></div>
+      <div class="bars"></div>
+    </article>
+    <article data-id="long-1" data-name="Long" data-chars="1694" data-azure="355.531" data-deepl="682.321">
+      <header><h2>Long</h2><span class="meta">1,694 characters · 4 paragraphs</span><button type="button" class="pick">Select text</button></header>
+      <div class="text"><p>A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.</p><p>The user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.</p><p>A second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.</p><p>Persist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.</p></div>
+      <div class="bars"></div>
+    </article>
+    <article data-id="large-1" data-name="Large" data-chars="4023" data-azure="362.342" data-deepl="737.299">
+      <header><h2>Large</h2><span class="meta">4,023 characters · 10 paragraphs</span><button type="button" class="pick">Select text</button></header>
+      <div class="text"><p>A reliable translation panel starts with a clear connection between the selected text and the request that represents it. The browser can generate several selection events while a person drags across a paragraph. Sending a request for every event wastes time and makes the interface feel unstable. Wait until the selection is complete, keep the source text in memory, and send the request when the translation button is clicked.</p><p>The user should see the panel immediately after clicking. Its position depends on the visible selection rectangle and the available space around it. Near the right edge of the page, the panel may need to move to the left. Near the bottom, it may need to open above the selection. Scrolling should not leave the panel floating over unrelated content. These adjustments should happen locally and should not delay the translation request.</p><p>A second selection may be made before the first translation finishes. Give each request a unique identifier and compare it with the current selection before displaying the result. Cancel a request when the transport supports cancellation. If cancellation is unavailable, discard the stale response. The important behavior is that the result always belongs to the text the person most recently asked to translate.</p><p>Persist the target language after it changes. For a person who normally translates into Ukrainian, a remembered preference removes an extra action from every request. The source language can be detected by the provider in the same translation call. Very short words are sometimes ambiguous, so the panel may also need an optional way to choose a source language when automatic detection produces the wrong result.</p><p>Network connections make a measurable difference. The first request can include DNS lookup, a TCP connection, and a TLS handshake before the service receives any text. Later requests may reuse that connection. A benchmark should show both cases and should record the time until the entire translation is available. For a streamed response, also record when the first translated characters arrive.</p><p>Translation quality depends on context. A river bank and a financial bank share the same English spelling but require different Ukrainian words. Idioms such as feeling blue and spilling the beans should preserve their intended meaning. A fast engine that translates these expressions literally can make a paragraph harder to understand. Evaluate complete passages as well as isolated labels.</p><p>Long passages need enough space in the panel to remain readable. Set a maximum height and allow the text to scroll inside it. Preserve paragraph boundaries where possible, and keep the close button accessible while scrolling. Keyboard users should be able to move focus into the panel, copy the translation, and return to the original page without losing their place.</p><p>Failures should leave the source selection intact. A temporary network error, an exhausted allowance, and an invalid key require different recovery actions. Show a concise message with the relevant action. A retry should use the same source text and target language. Avoid repeatedly retrying a rejected credential because another request will not fix the configuration.</p><p>Measurements should describe the environment in which they were collected. Browser version, hardware, network connection, input length, model identifier, and source-language settings can all affect the result. Keep the raw timings together with the actual translations so that a later run can be compared against the same inputs. A single unusually fast request does not establish the normal experience.</p><p>The first prototype can concentrate on selection, translation, language preference, and closing the panel. Additional actions should be added only when they remove a frequent obstacle. A small interface can still be dependable if it handles stale requests, keyboard focus, page boundaries, and clear errors. These details matter more to everyday speed than a long list of optional features.</p></div>
+      <div class="bars"></div>
+    </article>
+  </section>
+
+  <aside id="side">
+    <div class="card clock" aria-live="polite">
+      <div class="label">Click to translation on screen</div>
+      <div id="time">0.000 s</div>
+      <p id="what">Waiting for your first translation</p>
+      <p id="vs"></p>
+    </div>
+
+    <div class="card" id="log">
+      <h3>Results</h3>
+      <p class="empty" id="none">Nothing yet. Each translation you make on this page adds a row.</p>
+      <div class="scroll">
+        <table class="stack" id="table" hidden>
+          <thead><tr><th>#</th><th>Text</th><th>Route</th><th>Time</th><th>Chars out / in</th><th>Idle before</th><th>Result</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="row">
+        <button type="button" class="main" id="copy">Copy results</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+      <p id="copied" hidden></p>
+      <textarea id="out" readonly hidden aria-label="Results to copy"></textarea>
+    </div>
+  </aside>
+  </div>
+</main>
+
+<section class="band notes">
+  <div class="wrap cols">
+    <div>
+      <h3>What the timer measures</h3>
+      <p>It starts when you click Shvyd's Translate or Try again button and stops when the translation text or an error appears in the popup. It covers Shvyd's message to its background worker, the network request, and drawing the result. Changing the language in the popup starts a new timing when the loading lines appear.</p>
+    </div>
+    <div>
+      <h3>Reading the numbers</h3>
+      <ul>
+        <li>The benchmark bar is the December 20 median for the same text, sent straight to Azure, or to DeepL in its speed mode, from a script. The shared relay adds a hop through Cloudflare. Your bar counts network results only, not cache hits.</li>
+        <li>Shvyd keeps its last 32 translations in memory. Repeating a text right away can come from that cache; a repeat that finishes in under 50 ms is marked as cache.</li>
+        <li>Chrome stops Shvyd's worker after about 30 seconds without use. The idle column shows the gap, so a slow first try after a long pause is easy to spot.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+  const REF_LABEL = { relay: 'Azure benchmark', azure: 'Azure benchmark', deepl: 'DeepL benchmark' }
+  const ROUTE_NAME = { relay: 'Relay', azure: 'Azure key', deepl: 'DeepL key' }
+  const KEY = 'shvyd-live-check-v1'
+  const CACHE_MS = 50
+  const $ = (id) => document.getElementById(id)
+  const samples = [...document.querySelectorAll('article[data-id]')].map((a) => ({
+    id: a.dataset.id,
+    name: a.dataset.name,
+    chars: Number(a.dataset.chars),
+    ref: { azure: Number(a.dataset.azure), deepl: Number(a.dataset.deepl) },
+    el: a,
+  }))
+  const byId = Object.fromEntries(samples.map((s) => [s.id, s]))
+
+  let attempts = []
+  let cleared = null
+  let root = null
+  let seen = false
+  let pending = null
+  let lastSample = null
+  let lastEnd = null
+  let frame = 0
+
+  const fmt = (ms) => (ms / 1000).toFixed(3) + ' s'
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+  const refFor = (sample, route) => sample?.ref[route === 'deepl' ? 'deepl' : 'azure']
+  const median = (list) => {
+    const v = [...list].sort((a, b) => a - b)
+    const m = v.length >> 1
+    return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2
+  }
+  const idleText = (ms) => (ms === null ? 'first' : ms < 1000 ? '<1 s' : Math.round(ms / 1000) + ' s')
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ attempts }))
+    } catch {}
+  }
+
+  function restore(data) {
+    if (Array.isArray(data?.attempts)) {
+      attempts = data.attempts
+      return
+    }
+    try {
+      const stored = JSON.parse(localStorage.getItem(KEY) || 'null')
+      if (Array.isArray(stored?.attempts)) {
+        attempts = stored.attempts
+      }
+    } catch {}
+  }
+
+  // Which sample the current selection belongs to, if exactly one.
+  function readSelection() {
+    const selection = getSelection()
+    if (!selection || selection.isCollapsed || !selection.rangeCount) {
+      return null
+    }
+    const node = selection.getRangeAt(0).commonAncestorContainer
+    const element = node.nodeType === 1 ? node : node.parentElement
+    const article = element?.closest('article[data-id]')
+    return { id: article ? article.dataset.id : 'other', chars: selection.toString().length }
+  }
+
+  // Shvyd's content script runs on http and https pages only.
+  if (location.protocol === 'file:') {
+    const path = decodeURIComponent(location.pathname)
+    const dir = path.slice(0, path.lastIndexOf('/')) || '/'
+    const name = path.slice(path.lastIndexOf('/') + 1)
+    const help = $('help')
+    help.textContent = "This page is open as a file, and Shvyd doesn't run on file pages. In Terminal, run: "
+    const cmd = document.createElement('code')
+    cmd.textContent = 'python3 -m http.server 8765 --directory "' + dir + '"'
+    const link = document.createElement('a')
+    link.href = 'http://localhost:8765/' + encodeURIComponent(name)
+    link.textContent = link.href
+    help.append(cmd, ' then open ', link, '.')
+  }
+
+  function setFound(state) {
+    const el = $('found')
+    el.dataset.s = state
+    el.textContent = state === 'on' ? 'Shvyd is running on this page' : state === 'off' ? 'Shvyd not found' : 'Looking for Shvyd…'
+    $('help').hidden = state !== 'off'
+  }
+
+  function start(at, trigger) {
+    const picked = trigger === 'button' ? readSelection() : null
+    const target = picked ?? lastSample ?? { id: 'other', chars: 0 }
+    lastSample = target
+    pending = { sample: target.id, inChars: target.chars, start: at, trigger, route: $('route').value, idleMs: lastEnd === null ? null : Math.max(0, at - lastEnd) }
+    const sample = byId[target.id]
+    $('what').textContent = (sample ? sample.name : 'Other text') + ' · translating…'
+    $('vs').textContent = ''
+    $('time').dataset.s = 'run'
+    cancelAnimationFrame(frame)
+    const tick = () => {
+      if (!pending) {
+        return
+      }
+      $('time').textContent = ((performance.now() - pending.start) / 1000).toFixed(2) + ' s'
+      frame = requestAnimationFrame(tick)
+    }
+    tick()
+  }
+
+  function finish(at, result, text) {
+    const p = pending
+    pending = null
+    cancelAnimationFrame(frame)
+    lastEnd = at
+    const ms = Math.max(0, Math.round(at - p.start))
+    const repeat = attempts.some((a) => a.sample === p.sample && a.route === p.route && (a.result === 'ok' || a.result === 'cache'))
+    const attempt = {
+      n: attempts.length ? attempts[attempts.length - 1].n + 1 : 1,
+      sample: p.sample,
+      route: p.route,
+      trigger: p.trigger,
+      ms,
+      inChars: p.inChars,
+      outChars: result === 'ok' ? text.length : 0,
+      idleMs: p.idleMs === null ? null : Math.round(p.idleMs),
+      repeat,
+      result: result === 'ok' && repeat && ms < CACHE_MS ? 'cache' : result,
+      message: result === 'ok' ? '' : text.trim().slice(0, 300),
+      output: result === 'ok' ? text.slice(0, 6000) : '',
+      at: new Date().toLocaleString(),
+    }
+    attempts.push(attempt)
+    save()
+    $('time').dataset.s = ''
+    $('time').textContent = fmt(ms)
+    const sample = byId[p.sample]
+    const label = { ok: 'translated', cache: 'from cache', error: 'error', closed: 'closed before the result' }[attempt.result]
+    $('what').textContent = (sample ? sample.name : 'Other text') + ' · ' + label
+    const ref = refFor(sample, p.route)
+    $('vs').textContent = attempt.result === 'error' ? attempt.message : ref ? REF_LABEL[p.route] + ': ' + fmt(ref) : ''
+    render()
+  }
+
+  function check() {
+    if (!root) {
+      return
+    }
+    const q = (s) => root.querySelector(s)
+    const panel = q('.panel')
+    const loading = q('.loading')
+    const output = q('.translation:not(.measure)')
+    const status = q('.status')
+    if (!panel || !loading || !output || !status) {
+      return
+    }
+    if (!pending && !panel.hidden && !loading.hidden) {
+      start(performance.now(), 'language')
+    }
+    if (!pending) {
+      return
+    }
+    const now = performance.now()
+    if (panel.hidden) {
+      finish(now, 'closed', '')
+    } else if (!output.hidden && output.textContent.trim()) {
+      finish(now, 'ok', output.innerText || output.textContent)
+    } else if (loading.hidden && !status.hidden && !status.classList.contains('sr-only') && status.textContent.trim()) {
+      finish(now, 'error', status.textContent)
+    }
+  }
+
+  const shadowWatch = new MutationObserver(check)
+  function attach() {
+    const next = document.getElementById('shvyd-root')?.shadowRoot ?? null
+    if (next === root) {
+      return
+    }
+    shadowWatch.disconnect()
+    root = next
+    if (root) {
+      seen = true
+      shadowWatch.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class'] })
+      setFound('on')
+    } else if (seen) {
+      setFound('off')
+    }
+  }
+  const hostWatch = new MutationObserver(attach)
+  hostWatch.observe(document.documentElement, { childList: true })
+  attach()
+  setTimeout(() => {
+    if (!root) {
+      setFound('off')
+    }
+  }, 5000)
+
+  document.addEventListener('click', (event) => {
+    if (!root || !event.composedPath().includes(root.host ?? document.getElementById('shvyd-root'))) {
+      return
+    }
+    const hit = event.composedPath().find((n) => n instanceof Element && (n.classList.contains('bubble') || (n.classList.contains('text-button') && n.textContent.trim() === 'Try again')))
+    if (hit) {
+      start(event.timeStamp, hit.classList.contains('bubble') ? 'button' : 'retry')
+    }
+  }, true)
+
+  for (const s of samples) {
+    s.el.querySelector('.pick').addEventListener('click', () => {
+      const range = document.createRange()
+      range.selectNodeContents(s.el.querySelector('.text'))
+      const selection = getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+    })
+  }
+
+  function render() {
+    const route = $('route').value
+    for (const s of samples) {
+      const mine = attempts.filter((a) => a.sample === s.id && a.route === route && a.result === 'ok').map((a) => a.ms)
+      const ref = refFor(s, route)
+      const med = mine.length ? median(mine) : 0
+      const top = Math.max(ref, med, 1)
+      s.el.querySelector('.bars').innerHTML =
+        '<div class="bar"><span>' + esc(REF_LABEL[route]) + '</span><i style="--w:' + ((ref / top) * 100).toFixed(1) + '%"></i><b>' + fmt(ref) + '</b></div>' +
+        '<div class="bar you"><span>' + (mine.length > 1 ? 'You, median of ' + mine.length : 'You') + '</span><i style="--w:' + ((med / top) * 100).toFixed(1) + '%"></i><b>' + (mine.length ? fmt(med) : 'not yet') + '</b></div>'
+    }
+    $('none').hidden = attempts.length > 0
+    $('table').hidden = attempts.length === 0
+    $('rows').innerHTML = attempts.slice().reverse().map((a) => {
+      const name = byId[a.sample]?.name ?? 'Other text'
+      const result = a.result === 'error' ? 'Error: ' + a.message : a.result === 'ok' && a.repeat ? 'OK, repeat' : { ok: 'OK', cache: 'Cache', closed: 'Closed' }[a.result]
+      return '<tr><td>' + a.n + '</td><td>' + esc(name) + '</td><td>' + esc(ROUTE_NAME[a.route] ?? a.route) + '</td><td>' + fmt(a.ms) + '</td><td>' + (a.outChars ? a.outChars + ' / ' + a.inChars : '–') + '</td><td>' + idleText(a.idleMs) + '</td><td' + (a.result === 'error' ? ' class="err"' : '') + '>' + esc(result) + '</td></tr>'
+    }).join('')
+    $('clear').textContent = cleared ? 'Undo clear' : 'Clear'
+  }
+
+  function report() {
+    const env = {
+      exported: new Date().toLocaleString(),
+      note: $('note').value,
+      page: location.hostname || location.protocol,
+      browser: navigator.userAgent,
+      network: navigator.connection ? { type: navigator.connection.effectiveType, rttMs: navigator.connection.rtt, downlinkMbps: navigator.connection.downlink } : null,
+    }
+    const lines = [
+      '# Shvyd live check',
+      '',
+      'Exported ' + env.exported + (env.note ? '. Note: ' + env.note : ''),
+      '',
+      '| # | Text | Route | Time (s) | Out / in chars | Idle before | Result |',
+      '|---|---|---|---:|---:|---:|---|',
+      ...attempts.map((a) => '| ' + a.n + ' | ' + (byId[a.sample]?.name ?? 'Other') + ' | ' + (ROUTE_NAME[a.route] ?? a.route) + ' | ' + (a.ms / 1000).toFixed(3) + ' | ' + (a.outChars ? a.outChars + ' / ' + a.inChars : '–') + ' | ' + idleText(a.idleMs) + ' | ' + (a.result === 'error' ? 'Error: ' + a.message.replace(/\|/g, '/') : a.result + (a.result === 'ok' && a.repeat ? ', repeat' : '')) + ' |'),
+      '',
+      '```json',
+      JSON.stringify({ env, attempts }, null, 1),
+      '```',
+    ]
+    return lines.join('\n')
+  }
+
+  $('copy').addEventListener('click', async () => {
+    const text = report()
+    const out = $('out')
+    out.value = text
+    try {
+      await navigator.clipboard.writeText(text)
+      $('copied').textContent = 'Copied ' + attempts.length + ' results with the translations. Paste them into the chat.'
+      out.hidden = true
+    } catch {
+      $('copied').textContent = 'The browser blocked copying. Select the text below and copy it yourself.'
+      out.hidden = false
+      out.focus()
+      out.select()
+    }
+    $('copied').hidden = false
+  })
+
+  $('clear').addEventListener('click', () => {
+    if (cleared) {
+      attempts = cleared.concat(attempts)
+      cleared = null
+    } else if (attempts.length) {
+      cleared = attempts
+      attempts = []
+    }
+    $('copied').hidden = true
+    save()
+    render()
+  })
+
+  $('route').addEventListener('change', () => {
+    cleared = null
+    render()
+  })
+
+  addEventListener('claude:export', (event) => {
+    event.detail.setRows('#rows', attempts.map((a) => ({
+      '#': String(a.n),
+      Text: byId[a.sample]?.name ?? 'Other',
+      Route: ROUTE_NAME[a.route] ?? a.route,
+      'Time (s)': (a.ms / 1000).toFixed(3),
+      'Out / in chars': a.outChars ? a.outChars + ' / ' + a.inChars : '',
+      'Idle before': idleText(a.idleMs),
+      Result: a.result === 'error' ? 'Error: ' + a.message : a.result,
+      Translation: a.output,
+    })))
+  })
+
+  const hot = window.claude?.hot
+  const boot = (data) => {
+    restore(data)
+    if (data?.route) {
+      $('route').value = data.route
+    }
+    if (typeof data?.note === 'string') {
+      $('note').value = data.note
+    }
+    render()
+  }
+  hot?.snapshot?.(() => ({ attempts, route: $('route').value, note: $('note').value }))
+  if (hot?.ready) {
+    hot.ready(boot)
+  } else {
+    boot(hot?.data ?? {})
+  }
+}
+</script>
+</body>
+</html>

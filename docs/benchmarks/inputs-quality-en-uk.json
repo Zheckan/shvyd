@@ -1,0 +1,264 @@
+[
+  {
+    "id": "word-bank",
+    "size": "word",
+    "text": "bank",
+    "reference": "банк",
+    "expect": [
+      [
+        "банк",
+        "берег"
+      ]
+    ],
+    "avoid": []
+  },
+  {
+    "id": "word-save",
+    "size": "word",
+    "text": "Save",
+    "reference": "Зберегти",
+    "expect": [
+      [
+        "збер"
+      ]
+    ],
+    "avoid": []
+  },
+  {
+    "id": "short-saved",
+    "size": "short",
+    "text": "Your changes have been saved.",
+    "reference": "Ваші зміни збережено.",
+    "expect": [
+      [
+        "збережен",
+        "зберег"
+      ]
+    ],
+    "avoid": []
+  },
+  {
+    "id": "idiom-blue",
+    "size": "short",
+    "text": "I am feeling blue.",
+    "reference": "Мені сумно.",
+    "expect": [
+      [
+        "сум",
+        "пригніч",
+        "смут",
+        "журб",
+        "туж",
+        "туг",
+        "депрес",
+        "невесел",
+        "засмуч",
+        "хандр",
+        "кепськ",
+        "не в настрої"
+      ]
+    ],
+    "avoid": [
+      "синь",
+      "синій",
+      "синя",
+      "синім",
+      "блакит",
+      "голуб"
+    ]
+  },
+  {
+    "id": "idiom-beans",
+    "size": "short",
+    "text": "He eventually spilled the beans.",
+    "reference": "Зрештою він проговорився.",
+    "expect": [
+      [
+        "розповів",
+        "проговори",
+        "вибовка",
+        "розбовка",
+        "розкри",
+        "зізна",
+        "видав",
+        "виказа",
+        "таємниц",
+        "секрет",
+        "правд",
+        "прохопи",
+        "вибалака",
+        "розказа"
+      ]
+    ],
+    "avoid": [
+      "боб",
+      "квасол",
+      "розсипа",
+      "просипа",
+      "пролив",
+      "розлив"
+    ]
+  },
+  {
+    "id": "idiom-arm",
+    "size": "short",
+    "text": "It costs an arm and a leg.",
+    "reference": "Це коштує шалених грошей.",
+    "expect": [
+      [
+        "дорог",
+        "статк",
+        "шален",
+        "купу грошей",
+        "капітал",
+        "захмарн",
+        "космічн",
+        "величезн",
+        "безбожн",
+        "цілого майна",
+        "статок",
+        "багатств"
+      ]
+    ],
+    "avoid": [
+      "рук",
+      "ног"
+    ]
+  },
+  {
+    "id": "river-bank",
+    "size": "short",
+    "text": "The river bank is steep.",
+    "reference": "Берег річки крутий.",
+    "expect": [
+      [
+        "берег"
+      ]
+    ],
+    "avoid": [
+      "банк"
+    ]
+  },
+  {
+    "id": "tech-race",
+    "size": "sentence",
+    "text": "The patch addresses a race condition in the background worker.",
+    "reference": "Патч усуває стан гонитви у фоновому обробнику.",
+    "expect": [
+      [
+        "гонк",
+        "гонитв",
+        "змаган",
+        "race condition"
+      ]
+    ],
+    "avoid": [
+      "расов",
+      "перегон"
+    ]
+  },
+  {
+    "id": "negation",
+    "size": "sentence",
+    "text": "Do not close the browser until the download is finished.",
+    "reference": "Не закривайте браузер, доки завантаження не завершиться.",
+    "expect": [
+      [
+        "не закрива",
+        "не закрийте"
+      ],
+      [
+        "браузер",
+        "переглядач"
+      ]
+    ],
+    "avoid": []
+  },
+  {
+    "id": "numbers-url",
+    "size": "sentence",
+    "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+    "reference": "Версію 2.4.1 випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+    "expect": [
+      [
+        "2.4.1"
+      ],
+      [
+        "3 берез"
+      ],
+      [
+        "2026"
+      ],
+      [
+        "12 "
+      ],
+      [
+        "https://example.com/notes"
+      ]
+    ],
+    "avoid": []
+  },
+  {
+    "id": "names",
+    "size": "short",
+    "text": "Shvyd works in Chrome and Edge.",
+    "reference": "Shvyd працює в Chrome та Edge.",
+    "expect": [
+      [
+        "shvyd",
+        "швид"
+      ],
+      [
+        "chrome",
+        "хром"
+      ],
+      [
+        "edge",
+        "едж"
+      ]
+    ],
+    "avoid": []
+  },
+  {
+    "id": "sentence-1",
+    "size": "sentence",
+    "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+    "reference": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено до наступного відкриття браузера.",
+    "expect": [
+      [
+        "мов"
+      ],
+      [
+        "меню"
+      ],
+      [
+        "браузер",
+        "переглядач"
+      ]
+    ],
+    "avoid": []
+  },
+  {
+    "id": "paragraph-1",
+    "size": "paragraph",
+    "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+    "reference": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір до наступного сеансу. Щоб закрити панель, натисніть Escape або клацніть за її межами. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не скасовуючи виділення.",
+    "expect": [
+      [
+        "кнопк"
+      ],
+      [
+        "панел"
+      ],
+      [
+        "escape",
+        "esc"
+      ],
+      [
+        "браузер",
+        "переглядач"
+      ]
+    ],
+    "avoid": []
+  }
+]

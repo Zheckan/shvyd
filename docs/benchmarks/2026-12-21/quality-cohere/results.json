@@ -1,0 +1,4835 @@
+{
+  "metadata": {
+    "started_at": "2026-12-20T23:28:53.271851+00:00",
+    "pair": "en->uk",
+    "transport": "Python http.client HTTP/1.1",
+    "rounds": 5,
+    "seed": 42,
+    "local_cache": false,
+    "measurement_mode": "repeated",
+    "input_file": "docs/benchmarks/inputs-quality-en-uk.json",
+    "llm_output_limit": "max(512, source characters), capped at 4000 tokens; Groq also capped by GROQ_MAX_OUTPUT_TOKENS",
+    "groq_max_output_tokens": 1000,
+    "timing": "request start to entire response body; network included",
+    "cohere_minimum_start_interval_seconds": 3.2,
+    "deepl_minimum_start_interval_seconds": 2.0,
+    "new_provider_pacing": {
+      "groq": "30 RPM and conservative 8000 TPM reservation",
+      "groq_output_tokens_per_minute": 1000,
+      "gemini_minimum_seconds": 15.0,
+      "cerebras_minimum_seconds": 2.1,
+      "azure_characters_per_second": 500
+    },
+    "harness_sha256": "843cf45b82adaa19b5c76543eb8ac49103fd549d78c8b75af0e549d4d51ea8b4",
+    "input_sha256": "c0acd3775068e174fe95d6b5657607d9b5d13d6270d4950640840f682bd89dbd",
+    "configuration": {
+      "providers": {
+        "azure": {
+          "configured": true,
+          "region": "",
+          "endpoint": "https://api.cognitive.microsofttranslator.com",
+          "api_version": "2026-06-06"
+        },
+        "deepl": {
+          "configured": true,
+          "endpoint": "https://api-free.deepl.com"
+        },
+        "cohere": {
+          "configured": true,
+          "endpoint": "https://api.cohere.com",
+          "model": "north-small-translate-09-2026"
+        },
+        "google": {
+          "configured": false,
+          "endpoint": "https://translation.googleapis.com"
+        },
+        "groq": {
+          "configured": true,
+          "endpoint": "https://api.groq.com",
+          "model": "qwen/qwen3.8-27b"
+        },
+        "gemini": {
+          "configured": true,
+          "endpoint": "https://generativelanguage.googleapis.com",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "cerebras": {
+          "configured": false,
+          "endpoint": "https://api.cerebras.ai",
+          "model": "qwen-3.8-27b"
+        },
+        "cloudflare": {
+          "configured": true,
+          "endpoint": "https://api.cloudflare.com",
+          "model": "@cf/meta/m2m100-1.2b",
+          "token_present": true,
+          "account_id_present": true
+        }
+      }
+    },
+    "finished_at": "2026-12-20T23:36:16.343934+00:00"
+  },
+  "inputs": [
+    {
+      "id": "word-bank",
+      "size": "word",
+      "text": "bank",
+      "reference": "банк",
+      "expect": [
+        [
+          "банк",
+          "берег"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "word-save",
+      "size": "word",
+      "text": "Save",
+      "reference": "Зберегти",
+      "expect": [
+        [
+          "збер"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "short-saved",
+      "size": "short",
+      "text": "Your changes have been saved.",
+      "reference": "Ваші зміни збережено.",
+      "expect": [
+        [
+          "збережен"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "idiom-blue",
+      "size": "short",
+      "text": "I am feeling blue.",
+      "reference": "Мені сумно.",
+      "expect": [
+        [
+          "сум",
+          "пригніч",
+          "смут",
+          "журб",
+          "туж",
+          "туг",
+          "депрес",
+          "невесел",
+          "засмуч",
+          "хандр",
+          "кепськ",
+          "не в настрої"
+        ]
+      ],
+      "avoid": [
+        "синь",
+        "синій",
+        "синя",
+        "синім",
+        "блакит",
+        "голуб"
+      ]
+    },
+    {
+      "id": "idiom-beans",
+      "size": "short",
+      "text": "He eventually spilled the beans.",
+      "reference": "Зрештою він проговорився.",
+      "expect": [
+        [
+          "розповів",
+          "проговори",
+          "вибовка",
+          "розбовка",
+          "розкри",
+          "зізна",
+          "видав",
+          "виказа",
+          "таємниц",
+          "секрет",
+          "правд",
+          "прохопи",
+          "вибалака"
+        ]
+      ],
+      "avoid": [
+        "боб",
+        "квасол",
+        "розсипа",
+        "просипа",
+        "пролив",
+        "розлив"
+      ]
+    },
+    {
+      "id": "idiom-arm",
+      "size": "short",
+      "text": "It costs an arm and a leg.",
+      "reference": "Це коштує шалених грошей.",
+      "expect": [
+        [
+          "дорог",
+          "статк",
+          "шален",
+          "купу грошей",
+          "капітал",
+          "захмарн",
+          "космічн",
+          "величезн",
+          "безбожн",
+          "цілого майна"
+        ]
+      ],
+      "avoid": [
+        "рук",
+        "ног"
+      ]
+    },
+    {
+      "id": "river-bank",
+      "size": "short",
+      "text": "The river bank is steep.",
+      "reference": "Берег річки крутий.",
+      "expect": [
+        [
+          "берег"
+        ]
+      ],
+      "avoid": [
+        "банк"
+      ]
+    },
+    {
+      "id": "tech-race",
+      "size": "sentence",
+      "text": "The patch addresses a race condition in the background worker.",
+      "reference": "Патч усуває стан гонитви у фоновому обробнику.",
+      "expect": [
+        [
+          "гонк",
+          "гонитв",
+          "змаган",
+          "race condition"
+        ]
+      ],
+      "avoid": [
+        "расов",
+        "перегон"
+      ]
+    },
+    {
+      "id": "negation",
+      "size": "sentence",
+      "text": "Do not close the browser until the download is finished.",
+      "reference": "Не закривайте браузер, доки завантаження не завершиться.",
+      "expect": [
+        [
+          "не закрива",
+          "не закрийте"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "numbers-url",
+      "size": "sentence",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "reference": "Версію 2.4.1 випущено 3 березня 2026 року, вона виправляє 12 помилок; див. https://example.com/notes.",
+      "expect": [
+        [
+          "2.4.1"
+        ],
+        [
+          "3 берез"
+        ],
+        [
+          "2026"
+        ],
+        [
+          "12 "
+        ],
+        [
+          "https://example.com/notes"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "names",
+      "size": "short",
+      "text": "Shvyd works in Chrome and Edge.",
+      "reference": "Shvyd працює в Chrome та Edge.",
+      "expect": [
+        [
+          "shvyd",
+          "швид"
+        ],
+        [
+          "chrome",
+          "хром"
+        ],
+        [
+          "edge",
+          "едж"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "sentence-1",
+      "size": "sentence",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "reference": "Ви можете вибрати іншу мову в меню. Ваш вибір буде збережено до наступного відкриття браузера.",
+      "expect": [
+        [
+          "мов"
+        ],
+        [
+          "меню"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    },
+    {
+      "id": "paragraph-1",
+      "size": "paragraph",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "reference": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть її, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір до наступного сеансу. Щоб закрити панель, натисніть Escape або клацніть за її межами. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладом. Якщо запит не вдасться, панель має пояснити, що сталося, і запропонувати повторити спробу, не скасовуючи виділення.",
+      "expect": [
+        [
+          "кнопк"
+        ],
+        [
+          "панел"
+        ],
+        [
+          "escape",
+          "esc"
+        ],
+        [
+          "браузер",
+          "переглядач"
+        ]
+      ],
+      "avoid": []
+    }
+  ],
+  "variants": [
+    {
+      "id": "cohere-north-complete",
+      "provider": "cohere",
+      "endpoint": "https://api.cohere.com",
+      "model": "north-small-translate-09-2026",
+      "stream": false,
+      "detect": true
+    },
+    {
+      "id": "cohere-r7b-complete",
+      "provider": "cohere",
+      "endpoint": "https://api.cohere.com",
+      "model": "command-r7b-12-2024",
+      "stream": false,
+      "detect": true
+    }
+  ],
+  "preflight": [],
+  "samples": [
+    {
+      "started_at": "2026-12-20T23:28:53.272352+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 319.391,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 319.614,
+      "variant": "cohere-north-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 5
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 8
+        },
+        "cached_tokens": 32
+      },
+      "phase": "cold-first",
+      "round": -1
+    },
+    {
+      "started_at": "2026-12-20T23:28:56.472680+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 306.597,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 306.801,
+      "variant": "cohere-r7b-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберігти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 4
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 7
+        },
+        "cached_tokens": 480
+      },
+      "phase": "cold-first",
+      "round": -1
+    },
+    {
+      "started_at": "2026-12-20T23:28:59.672830+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 350.707,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 350.916,
+      "variant": "cohere-r7b-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я відчуваю себе погано.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 22,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 517,
+          "output_tokens": 11
+        },
+        "cached_tokens": 480
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:02.872963+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 1248.129,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 1248.231,
+      "variant": "cohere-north-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Щоб закрити панель, натисніть клавішу Escape або клацніть мишею за межами панелі. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, у панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 114,
+          "output_tokens": 198
+        },
+        "tokens": {
+          "input_tokens": 140,
+          "output_tokens": 201
+        },
+        "cached_tokens": 128
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:29:06.073118+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 463.671,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 463.847,
+      "variant": "cohere-north-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; подробиці див. на https://example.com/notes.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 44,
+          "output_tokens": 46
+        },
+        "tokens": {
+          "input_tokens": 70,
+          "output_tokens": 49
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:29:09.273340+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 2214.603,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 2214.876,
+      "variant": "cohere-r7b-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, а браузер запам'ятатиме ваш вибір для наступної сесії. Натискайте Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати ще раз, не втративши ваш вибір.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 116,
+          "output_tokens": 151
+        },
+        "tokens": {
+          "input_tokens": 611,
+          "output_tokens": 154
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:29:12.473500+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 344.266,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 344.455,
+      "variant": "cohere-r7b-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Банк річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 7
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 10
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:15.673728+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 501.427,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 501.595,
+      "variant": "cohere-north-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 11
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 14
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:18.873901+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 281.961,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 282.119,
+      "variant": "cohere-north-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Це коштує цілий статок.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 49,
+          "output_tokens": 13
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:22.073957+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 276.07,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 276.244,
+      "variant": "cohere-north-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 24,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 50,
+          "output_tokens": 13
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:25.274039+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 331.235,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 331.296,
+      "variant": "cohere-r7b-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережені.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 6
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 9
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:28.474249+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 801.188,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 801.408,
+      "variant": "cohere-r7b-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року і фіксує 12 бугів; див. https://example.com/notes.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 51,
+          "output_tokens": 41
+        },
+        "tokens": {
+          "input_tokens": 546,
+          "output_tokens": 45
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:29:31.674372+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 348.531,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 348.765,
+      "variant": "cohere-north-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете обрати іншу мову в меню. Ваш вибір буде збережено до наступного запуску браузера.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 38,
+          "output_tokens": 26
+        },
+        "tokens": {
+          "input_tokens": 64,
+          "output_tokens": 29
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:29:34.874596+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 406.303,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 406.474,
+      "variant": "cohere-r7b-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Воно коштує ногу і руку.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 25,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 520,
+          "output_tokens": 13
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:38.074810+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 322.674,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 322.938,
+      "variant": "cohere-north-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 5
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 8
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:29:41.274917+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 299.529,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 299.741,
+      "variant": "cohere-r7b-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберігти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 4
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 7
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:29:44.475060+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 368.424,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 368.661,
+      "variant": "cohere-r7b-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 9
+        },
+        "tokens": {
+          "input_tokens": 521,
+          "output_tokens": 12
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:47.675227+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 261.305,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 261.534,
+      "variant": "cohere-r7b-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 5
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:29:50.875453+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 395.672,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 395.839,
+      "variant": "cohere-north-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 9
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 12
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:54.075596+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 384.806,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 384.988,
+      "variant": "cohere-r7b-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Він, нарешті, розкрив усе.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 13
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:29:57.275759+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 714.667,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 714.963,
+      "variant": "cohere-r7b-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову з меню. Ваше вибір пам'ятається на наступний раз, коли ви відкриваєте браузер.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 40,
+          "output_tokens": 35
+        },
+        "tokens": {
+          "input_tokens": 535,
+          "output_tokens": 38
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:30:00.475873+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 481.539,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 481.709,
+      "variant": "cohere-north-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Зрештою він розкрив усю правду.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 13
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 16
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:30:03.675988+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 483.872,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 483.949,
+      "variant": "cohere-r7b-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не закінчиться.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 28,
+          "output_tokens": 17
+        },
+        "tokens": {
+          "input_tokens": 523,
+          "output_tokens": 20
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:30:06.876148+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 710.579,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 710.803,
+      "variant": "cohere-north-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "Цей патч усуває проблему конкуренції (race condition) у фоновому процесі.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 22
+        },
+        "tokens": {
+          "input_tokens": 52,
+          "output_tokens": 25
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:30:10.076315+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 309.594,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 309.651,
+      "variant": "cohere-north-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 17
+        },
+        "tokens": {
+          "input_tokens": 52,
+          "output_tokens": 20
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:30:13.276348+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 315.535,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 315.585,
+      "variant": "cohere-north-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 5
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:30:16.476503+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 499.04,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 499.254,
+      "variant": "cohere-north-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я відчуваю себе пригніченим.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 20,
+          "output_tokens": 13
+        },
+        "tokens": {
+          "input_tokens": 46,
+          "output_tokens": 16
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:30:19.676570+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 403.432,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 403.483,
+      "variant": "cohere-r7b-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "패치 вирішує проблему競態 в тліworker.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 28,
+          "output_tokens": 12
+        },
+        "tokens": {
+          "input_tokens": 523,
+          "output_tokens": 15
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 0,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:30:22.876817+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 480.972,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 481.13,
+      "variant": "cohere-north-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 9
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 12
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:30:26.076920+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 463.949,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 464.157,
+      "variant": "cohere-r7b-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не закінчиться.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 28,
+          "output_tokens": 17
+        },
+        "tokens": {
+          "input_tokens": 523,
+          "output_tokens": 20
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:30:29.277184+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 3996.559,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 3996.627,
+      "variant": "cohere-north-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі ви можете змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, на панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 114,
+          "output_tokens": 194
+        },
+        "tokens": {
+          "input_tokens": 140,
+          "output_tokens": 197
+        },
+        "cached_tokens": 128
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:30:33.275627+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 329.92,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 329.966,
+      "variant": "cohere-north-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "Цей патч усуває проблему конкуренції (race condition) у фоновому процесі.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 22
+        },
+        "tokens": {
+          "input_tokens": 52,
+          "output_tokens": 25
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:30:36.475726+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 338.065,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 338.238,
+      "variant": "cohere-r7b-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Банк річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 7
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 10
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:30:39.675920+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 322.324,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 322.384,
+      "variant": "cohere-r7b-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережені.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 6
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 9
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:30:42.876103+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 345.806,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 345.981,
+      "variant": "cohere-r7b-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я відчуваю себе погано.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 22,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 517,
+          "output_tokens": 11
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:30:46.076305+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 340.692,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 340.863,
+      "variant": "cohere-r7b-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Швид працює в Chrome та Edge.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 521,
+          "output_tokens": 11
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:30:49.276457+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 1102.915,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 1103.273,
+      "variant": "cohere-r7b-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, і браузер запам'ятає ваш вибір на наступну сесію. Натисніть Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати знову, не втративши ваш вибір.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 116,
+          "output_tokens": 148
+        },
+        "tokens": {
+          "input_tokens": 611,
+          "output_tokens": 151
+        },
+        "cached_tokens": 608
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:30:52.476685+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 469.694,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 469.867,
+      "variant": "cohere-north-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; подробиці див. на https://example.com/notes.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 44,
+          "output_tokens": 46
+        },
+        "tokens": {
+          "input_tokens": 70,
+          "output_tokens": 49
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:30:55.676823+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 821.484,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 821.724,
+      "variant": "cohere-north-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете обрати іншу мову в меню. Ваш вибір буде збережено до наступного запуску браузера.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 38,
+          "output_tokens": 26
+        },
+        "tokens": {
+          "input_tokens": 64,
+          "output_tokens": 29
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:30:58.876866+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 790.433,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 790.608,
+      "variant": "cohere-r7b-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року і виправляє 12 бугів; див. https://example.com/notes.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 51,
+          "output_tokens": 40
+        },
+        "tokens": {
+          "input_tokens": 546,
+          "output_tokens": 44
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:31:02.077113+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 264.386,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 264.617,
+      "variant": "cohere-r7b-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберігти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 4
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 7
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:31:05.277144+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 276.6,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 276.673,
+      "variant": "cohere-r7b-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Він, нарешті, розказав все.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 13
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:31:08.477378+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 341.563,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 341.664,
+      "variant": "cohere-north-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 5
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 8
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:31:11.677454+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 442.343,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 442.436,
+      "variant": "cohere-north-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я відчуваю себе пригніченим.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 20,
+          "output_tokens": 13
+        },
+        "tokens": {
+          "input_tokens": 46,
+          "output_tokens": 16
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:31:14.877701+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 430.648,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 430.823,
+      "variant": "cohere-r7b-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "패치 вирішує проблему競態 в тліному робітнику.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 28,
+          "output_tokens": 14
+        },
+        "tokens": {
+          "input_tokens": 523,
+          "output_tokens": 17
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:31:18.077709+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 275.881,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 276.131,
+      "variant": "cohere-north-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 11
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 14
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:31:21.277873+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 471.53,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 471.7,
+      "variant": "cohere-north-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Зрештою він розкрив усю правду.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 13
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 16
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:31:24.477903+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 740.427,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 740.811,
+      "variant": "cohere-r7b-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову з меню. Ваше вибір пам'ятається на наступний раз, коли ви відкриваєте браузер.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 40,
+          "output_tokens": 35
+        },
+        "tokens": {
+          "input_tokens": 535,
+          "output_tokens": 38
+        },
+        "cached_tokens": 528
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:31:27.678226+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 276.445,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 276.619,
+      "variant": "cohere-north-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 24,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 50,
+          "output_tokens": 13
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:31:30.878445+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 277.211,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 277.431,
+      "variant": "cohere-r7b-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 5
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:31:34.078492+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 451.578,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 451.63,
+      "variant": "cohere-north-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Це коштує цілий статок.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 49,
+          "output_tokens": 13
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:31:37.278759+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 238.463,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 238.639,
+      "variant": "cohere-north-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 5
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:31:40.478908+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 299.942,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 300.166,
+      "variant": "cohere-north-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 17
+        },
+        "tokens": {
+          "input_tokens": 52,
+          "output_tokens": 20
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:31:43.679034+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 293.95,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 294.012,
+      "variant": "cohere-r7b-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Воно коштує ногу і руку.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 25,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 520,
+          "output_tokens": 13
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 1,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:31:46.879232+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 235.072,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 235.169,
+      "variant": "cohere-north-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 5
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:31:50.079397+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 1201.419,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 1201.678,
+      "variant": "cohere-north-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі ви можете змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Натисніть клавішу Escape або клацніть за межами панелі, щоб закрити її. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, у панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 114,
+          "output_tokens": 194
+        },
+        "tokens": {
+          "input_tokens": 140,
+          "output_tokens": 197
+        },
+        "cached_tokens": 128
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:31:53.279560+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 359.178,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 359.355,
+      "variant": "cohere-r7b-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 6
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 9
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:31:56.479769+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 279.365,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 279.538,
+      "variant": "cohere-north-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 24,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 50,
+          "output_tokens": 13
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:31:59.679892+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 301.52,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 301.577,
+      "variant": "cohere-north-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 17
+        },
+        "tokens": {
+          "input_tokens": 52,
+          "output_tokens": 20
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:32:02.880180+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 285.929,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 286.125,
+      "variant": "cohere-r7b-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Швид працює в Chrome та Edge.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 521,
+          "output_tokens": 11
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:32:06.080374+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 318.051,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 318.283,
+      "variant": "cohere-r7b-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не закінчиться.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 28,
+          "output_tokens": 17
+        },
+        "tokens": {
+          "input_tokens": 523,
+          "output_tokens": 20
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:32:09.280502+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 269.741,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 269.912,
+      "variant": "cohere-north-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Це коштує цілий статок.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 49,
+          "output_tokens": 13
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:32:12.480576+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 277.439,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 277.607,
+      "variant": "cohere-r7b-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я відчуваю себе погано.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 22,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 517,
+          "output_tokens": 11
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:32:15.680774+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 566.677,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 566.892,
+      "variant": "cohere-north-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Зрештою він розкрив усю правду.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 13
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 16
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:32:18.880896+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 463.162,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 463.316,
+      "variant": "cohere-r7b-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року і виправляє 12 бугів; див. https://example.com/notes.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 51,
+          "output_tokens": 40
+        },
+        "tokens": {
+          "input_tokens": 546,
+          "output_tokens": 44
+        },
+        "cached_tokens": 544
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:32:22.081081+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 245.091,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 245.188,
+      "variant": "cohere-r7b-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберігти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 4
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 7
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:32:25.281295+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 283.113,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 283.295,
+      "variant": "cohere-north-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я відчуваю себе пригніченим.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 20,
+          "output_tokens": 13
+        },
+        "tokens": {
+          "input_tokens": 46,
+          "output_tokens": 16
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:32:28.481412+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 252.855,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 253.023,
+      "variant": "cohere-r7b-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 5
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:32:31.681733+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 1726.488,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 1726.712,
+      "variant": "cohere-r7b-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, і браузер запам'ятає ваш вибір на наступну сесію. Натисніть Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати знову, не втративши ваш вибір.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 116,
+          "output_tokens": 148
+        },
+        "tokens": {
+          "input_tokens": 611,
+          "output_tokens": 151
+        },
+        "cached_tokens": 608
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:32:34.881765+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 604.231,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 606.096,
+      "variant": "cohere-r7b-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову з меню. Ваше вибір пам'ятається на наступний раз, коли ви відкриваєте браузер.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 40,
+          "output_tokens": 35
+        },
+        "tokens": {
+          "input_tokens": 535,
+          "output_tokens": 38
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:32:38.081924+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 573.801,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 573.976,
+      "variant": "cohere-north-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "Цей патч усуває проблему конкуренції (race condition) у фоновому процесі.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 22
+        },
+        "tokens": {
+          "input_tokens": 52,
+          "output_tokens": 25
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:32:41.282048+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 332.553,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 332.794,
+      "variant": "cohere-north-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 5
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 8
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:32:44.482317+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 271.415,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 271.589,
+      "variant": "cohere-north-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 9
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 12
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:32:47.682489+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 434.99,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 435.05,
+      "variant": "cohere-north-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 11
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 14
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:32:50.882722+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 383.344,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 383.518,
+      "variant": "cohere-r7b-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Воно коштує ногу і руку.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 25,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 520,
+          "output_tokens": 13
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:32:54.082901+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 688.835,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 689.091,
+      "variant": "cohere-north-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете обрати іншу мову в меню. Ваш вибір буде збережено до наступного запуску браузера.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 38,
+          "output_tokens": 26
+        },
+        "tokens": {
+          "input_tokens": 64,
+          "output_tokens": 29
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:32:57.283084+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 337.599,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 337.802,
+      "variant": "cohere-r7b-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Банк річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 7
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 10
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:33:00.483284+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 438.468,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 438.636,
+      "variant": "cohere-r7b-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "패치 вирішує проблему競態 в тліному робітнику.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 28,
+          "output_tokens": 14
+        },
+        "tokens": {
+          "input_tokens": 523,
+          "output_tokens": 17
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:33:03.683513+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 453.612,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 453.663,
+      "variant": "cohere-north-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; подробиці див. на https://example.com/notes.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 44,
+          "output_tokens": 46
+        },
+        "tokens": {
+          "input_tokens": 70,
+          "output_tokens": 49
+        },
+        "cached_tokens": 64
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:33:06.883733+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 338.984,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 339.05,
+      "variant": "cohere-r7b-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Він нарешті відвернувся.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 7
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 10
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 2,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:33:10.083905+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 265.446,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 265.643,
+      "variant": "cohere-r7b-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 5
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:33:13.283946+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 3872.05,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 3872.319,
+      "variant": "cohere-north-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Щоб закрити панель, натисніть клавішу Escape або клацніть мишею за межами панелі. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, у панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 114,
+          "output_tokens": 198
+        },
+        "tokens": {
+          "input_tokens": 140,
+          "output_tokens": 201
+        },
+        "cached_tokens": 128
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:33:17.170248+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 260.699,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 260.767,
+      "variant": "cohere-r7b-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 6
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 9
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:33:20.370389+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 443.033,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 443.098,
+      "variant": "cohere-north-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та усуває 12 помилок; подробиці див. на https://example.com/notes.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 44,
+          "output_tokens": 46
+        },
+        "tokens": {
+          "input_tokens": 70,
+          "output_tokens": 49
+        },
+        "cached_tokens": 64
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:33:23.570451+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 2252.95,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 2253.261,
+      "variant": "cohere-r7b-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, і браузер запам'ятатиме ваш вибір на наступну сесію. Натисніть Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати знову, не втративши ваш вибір.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 116,
+          "output_tokens": 149
+        },
+        "tokens": {
+          "input_tokens": 611,
+          "output_tokens": 152
+        },
+        "cached_tokens": 496
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:33:26.770773+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 329.237,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 329.404,
+      "variant": "cohere-r7b-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Воно коштує ногу і руку.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 25,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 520,
+          "output_tokens": 13
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:33:29.970878+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 390.186,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 390.352,
+      "variant": "cohere-north-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 5
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 8
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:33:33.170930+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 234.64,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 234.703,
+      "variant": "cohere-north-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 5
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:33:36.371045+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 268.501,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 268.573,
+      "variant": "cohere-r7b-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я відчуваю себе погано.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 22,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 517,
+          "output_tokens": 11
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:33:39.571367+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 294.186,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 294.406,
+      "variant": "cohere-north-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я відчуваю себе пригніченим.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 20,
+          "output_tokens": 13
+        },
+        "tokens": {
+          "input_tokens": 46,
+          "output_tokens": 16
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:33:42.771696+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 303.948,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 304.013,
+      "variant": "cohere-north-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 17
+        },
+        "tokens": {
+          "input_tokens": 52,
+          "output_tokens": 20
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:33:45.971749+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 593.207,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 593.477,
+      "variant": "cohere-north-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете обрати іншу мову в меню. Ваш вибір буде збережено до наступного запуску браузера.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 38,
+          "output_tokens": 26
+        },
+        "tokens": {
+          "input_tokens": 64,
+          "output_tokens": 29
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:33:49.171902+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 274.442,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 274.613,
+      "variant": "cohere-north-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 24,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 50,
+          "output_tokens": 13
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:33:52.372047+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 292.841,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 293.038,
+      "variant": "cohere-north-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Зрештою він розкрив усю правду.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 13
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 16
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:33:55.572177+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 280.642,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 280.848,
+      "variant": "cohere-north-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 11
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 14
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:33:58.772385+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 300.177,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 300.4,
+      "variant": "cohere-r7b-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберігти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 4
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 7
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:34:01.972413+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 692.428,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 692.666,
+      "variant": "cohere-r7b-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову з меню. Ваше вибір пам'ятається на наступний раз, коли ви відкриваєте браузер.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 40,
+          "output_tokens": 35
+        },
+        "tokens": {
+          "input_tokens": 535,
+          "output_tokens": 38
+        },
+        "cached_tokens": 528
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:34:05.172677+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 354.926,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 355.146,
+      "variant": "cohere-north-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "Цей виправляльний пакет усуває проблему конкуренції (race condition) у фоновому процесі.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 26
+        },
+        "tokens": {
+          "input_tokens": 52,
+          "output_tokens": 29
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:34:08.372646+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 338.629,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 338.727,
+      "variant": "cohere-r7b-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Він нарешті відвернувся.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 7
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 10
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:34:11.573129+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 268.809,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 268.991,
+      "variant": "cohere-north-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Це коштує ціле статки.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 49,
+          "output_tokens": 13
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:34:14.773288+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 352.908,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 353.084,
+      "variant": "cohere-r7b-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Швид працює в Chrome та Edge.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 521,
+          "output_tokens": 11
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:34:17.973404+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 324.172,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 324.329,
+      "variant": "cohere-r7b-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Банк річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 7
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 10
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:34:21.173550+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 275.931,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 276.153,
+      "variant": "cohere-north-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 9
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 12
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:34:24.373665+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 423.162,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 423.331,
+      "variant": "cohere-r7b-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "패치 вирішує проблему競態 в тліному робітнику.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 28,
+          "output_tokens": 14
+        },
+        "tokens": {
+          "input_tokens": 523,
+          "output_tokens": 17
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:34:27.573787+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 465.728,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 465.93,
+      "variant": "cohere-r7b-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не закінчиться.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 28,
+          "output_tokens": 17
+        },
+        "tokens": {
+          "input_tokens": 523,
+          "output_tokens": 20
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:34:30.773982+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 789.42,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 789.68,
+      "variant": "cohere-r7b-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року і фіксує 12 бугів; див. https://example.com/notes.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 51,
+          "output_tokens": 41
+        },
+        "tokens": {
+          "input_tokens": 546,
+          "output_tokens": 45
+        },
+        "cached_tokens": 544
+      },
+      "phase": "warm",
+      "round": 3,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:34:33.974188+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 1138.046,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 1138.127,
+      "variant": "cohere-north-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року та виправляє 12 помилок; подробиці див. на https://example.com/notes.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 44,
+          "output_tokens": 46
+        },
+        "tokens": {
+          "input_tokens": 70,
+          "output_tokens": 49
+        },
+        "cached_tokens": 64
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:34:37.174420+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 354.537,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 354.712,
+      "variant": "cohere-north-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "Цей виправляльний пакет усуває проблему конкуренції (race condition) у фоновому процесі.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 26
+        },
+        "tokens": {
+          "input_tokens": 52,
+          "output_tokens": 29
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:34:40.374576+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 320.78,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 320.954,
+      "variant": "cohere-north-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 5
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:34:43.574845+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 264.368,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 264.605,
+      "variant": "cohere-r7b-complete",
+      "text": "bank",
+      "characters": 4,
+      "translation": "банк",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 2
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 5
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 0,
+      "input_id": "word-bank",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:34:46.775008+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 271.026,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 271.197,
+      "variant": "cohere-north-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Це коштує цілий статок.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 49,
+          "output_tokens": 13
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:34:49.975188+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 396.146,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 396.412,
+      "variant": "cohere-north-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 5
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 8
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:34:53.175308+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 336.143,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 336.443,
+      "variant": "cohere-r7b-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Він нарешті відвернувся.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 7
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 10
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:34:56.375530+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 346.988,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 347.063,
+      "variant": "cohere-r7b-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Швид працює в Chrome та Edge.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 521,
+          "output_tokens": 11
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:34:59.575755+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 467.113,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 467.214,
+      "variant": "cohere-r7b-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не закінчиться.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 28,
+          "output_tokens": 17
+        },
+        "tokens": {
+          "input_tokens": 523,
+          "output_tokens": 20
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:35:02.775798+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 370.91,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 370.976,
+      "variant": "cohere-r7b-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я відчуваю себе погано.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 22,
+          "output_tokens": 8
+        },
+        "tokens": {
+          "input_tokens": 517,
+          "output_tokens": 11
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:35:05.975869+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 707.685,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 708.003,
+      "variant": "cohere-r7b-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете вибрати іншу мову з меню. Ваше вибір пам'ятається на наступний раз, коли ви відкриваєте браузер.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 40,
+          "output_tokens": 35
+        },
+        "tokens": {
+          "input_tokens": 535,
+          "output_tokens": 38
+        },
+        "cached_tokens": 528
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:35:09.176038+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 332.012,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 332.245,
+      "variant": "cohere-r7b-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Банк річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 7
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 10
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:35:12.376152+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 647.702,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 647.784,
+      "variant": "cohere-north-complete",
+      "text": "You can select a different language from the menu. Your choice will be remembered the next time you open the browser.",
+      "characters": 117,
+      "translation": "Ви можете обрати іншу мову в меню. Ваш вибір буде збережено до наступного запуску браузера.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 38,
+          "output_tokens": 26
+        },
+        "tokens": {
+          "input_tokens": 64,
+          "output_tokens": 29
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 11,
+      "input_id": "sentence-1",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:35:15.576394+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 371.868,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 371.987,
+      "variant": "cohere-north-complete",
+      "text": "I am feeling blue.",
+      "characters": 18,
+      "translation": "Я відчуваю себе пригніченим.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 20,
+          "output_tokens": 13
+        },
+        "tokens": {
+          "input_tokens": 46,
+          "output_tokens": 16
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 3,
+      "input_id": "idiom-blue",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:35:18.776592+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 262.906,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 263.122,
+      "variant": "cohere-north-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 9
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 12
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:35:21.976886+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 330.715,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 330.935,
+      "variant": "cohere-north-complete",
+      "text": "Do not close the browser until the download is finished.",
+      "characters": 56,
+      "translation": "Не закривайте браузер, доки завантаження не завершиться.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 26,
+          "output_tokens": 17
+        },
+        "tokens": {
+          "input_tokens": 52,
+          "output_tokens": 20
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 8,
+      "input_id": "negation",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:35:25.177013+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 284.402,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 284.571,
+      "variant": "cohere-north-complete",
+      "text": "He eventually spilled the beans.",
+      "characters": 32,
+      "translation": "Зрештою він розкрив усю правду.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 13
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 16
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 4,
+      "input_id": "idiom-beans",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:35:28.377103+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 298.989,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 299.109,
+      "variant": "cohere-r7b-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберігти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 4
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 7
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:35:31.577324+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 1622.677,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 1622.929,
+      "variant": "cohere-north-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Щоб закрити панель, натисніть клавішу Escape або клацніть мишею за межами панелі. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, у панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 114,
+          "output_tokens": 198
+        },
+        "tokens": {
+          "input_tokens": 140,
+          "output_tokens": 201
+        },
+        "cached_tokens": 128
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:35:34.777671+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 326.065,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 326.235,
+      "variant": "cohere-r7b-complete",
+      "text": "Your changes have been saved.",
+      "characters": 29,
+      "translation": "Ваші зміни збережено.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 6
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 9
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 2,
+      "input_id": "short-saved",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:35:37.977754+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 429.095,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 429.303,
+      "variant": "cohere-r7b-complete",
+      "text": "The patch addresses a race condition in the background worker.",
+      "characters": 62,
+      "translation": "패치 вирішує проблему競態 в тліному робітнику.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 28,
+          "output_tokens": 14
+        },
+        "tokens": {
+          "input_tokens": 523,
+          "output_tokens": 17
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 7,
+      "input_id": "tech-race",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:35:41.177893+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 2128.017,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 2129.087,
+      "variant": "cohere-r7b-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, і браузер запам'ятає ваш вибір на наступну сесію. Натисніть Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати знову, не втративши ваш вибір.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 116,
+          "output_tokens": 148
+        },
+        "tokens": {
+          "input_tokens": 611,
+          "output_tokens": 151
+        },
+        "cached_tokens": 608
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:35:44.377937+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 448.85,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 449.021,
+      "variant": "cohere-north-complete",
+      "text": "Shvyd works in Chrome and Edge.",
+      "characters": 31,
+      "translation": "Shvyd працює в Chrome та Edge.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 24,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 50,
+          "output_tokens": 13
+        },
+        "cached_tokens": 48
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 10,
+      "input_id": "names",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:35:47.578179+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 781.774,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 781.961,
+      "variant": "cohere-r7b-complete",
+      "text": "Version 2.4.1 was released on 3 March 2026 and fixes 12 bugs; see https://example.com/notes.",
+      "characters": 92,
+      "translation": "Версія 2.4.1 була випущена 3 березня 2026 року і виправляє 12 бугів; див. https://example.com/notes.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 51,
+          "output_tokens": 40
+        },
+        "tokens": {
+          "input_tokens": 546,
+          "output_tokens": 44
+        },
+        "cached_tokens": 544
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 9,
+      "input_id": "numbers-url",
+      "size": "sentence"
+    },
+    {
+      "started_at": "2026-12-20T23:35:50.778395+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 368.37,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 368.548,
+      "variant": "cohere-r7b-complete",
+      "text": "It costs an arm and a leg.",
+      "characters": 26,
+      "translation": "Воно коштує ногу і руку.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 25,
+          "output_tokens": 10
+        },
+        "tokens": {
+          "input_tokens": 520,
+          "output_tokens": 13
+        },
+        "cached_tokens": 512
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 5,
+      "input_id": "idiom-arm",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:35:53.978724+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 505.307,
+      "retry_after": null,
+      "connection_reused": true,
+      "milliseconds": 505.484,
+      "variant": "cohere-north-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 11
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 14
+        },
+        "cached_tokens": 32
+      },
+      "phase": "warm",
+      "round": 4,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:35:57.178831+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 447.583,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 447.761,
+      "variant": "cohere-north-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберегти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 16,
+          "output_tokens": 5
+        },
+        "tokens": {
+          "input_tokens": 42,
+          "output_tokens": 8
+        },
+        "cached_tokens": 32
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:36:00.378945+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 345.601,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 345.809,
+      "variant": "cohere-north-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Берег річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 21,
+          "output_tokens": 11
+        },
+        "tokens": {
+          "input_tokens": 47,
+          "output_tokens": 14
+        },
+        "cached_tokens": 32
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:36:03.579064+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 4117.235,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 4117.527,
+      "variant": "cohere-north-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви виділяєте текст на вебсторінці, поруч із ним з'являється невелика кнопка перекладу. Натисніть цю кнопку, щоб відкрити панель із перекладом. У цій панелі можна змінити мову перекладу, і браузер запам'ятає ваш вибір для наступного сеансу. Щоб закрити панель, натисніть клавішу Escape або клікніть за межами панелі. Виділений текст має залишатися підсвіченим, щоб ви могли порівняти оригінал із перекладеною версією. Якщо запит не виконається, у панелі буде вказано причину збою та запропоновано повторити спробу без втрати виділеного фрагмента.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 114,
+          "output_tokens": 196
+        },
+        "tokens": {
+          "input_tokens": 140,
+          "output_tokens": 199
+        },
+        "cached_tokens": 128
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    },
+    {
+      "started_at": "2026-12-20T23:36:07.718547+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 325.991,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 326.194,
+      "variant": "cohere-r7b-complete",
+      "text": "Save",
+      "characters": 4,
+      "translation": "Зберігти",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 18,
+          "output_tokens": 4
+        },
+        "tokens": {
+          "input_tokens": 513,
+          "output_tokens": 7
+        },
+        "cached_tokens": 512
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 1,
+      "input_id": "word-save",
+      "size": "word"
+    },
+    {
+      "started_at": "2026-12-20T23:36:10.918808+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 372.254,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 372.375,
+      "variant": "cohere-r7b-complete",
+      "text": "The river bank is steep.",
+      "characters": 24,
+      "translation": "Банк річки стрімкий.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 23,
+          "output_tokens": 7
+        },
+        "tokens": {
+          "input_tokens": 518,
+          "output_tokens": 10
+        },
+        "cached_tokens": 496
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 6,
+      "input_id": "river-bank",
+      "size": "short"
+    },
+    {
+      "started_at": "2026-12-20T23:36:14.118912+00:00",
+      "ok": true,
+      "protocol": "HTTP/1.1",
+      "first_text_ms": null,
+      "status": 200,
+      "headers_ms": 2200.802,
+      "retry_after": null,
+      "connection_reused": false,
+      "milliseconds": 2201.783,
+      "variant": "cohere-r7b-complete",
+      "text": "When you select text on a web page, a small translation button appears beside it. Click the button to open a panel with the translation. You can change the target language in that panel, and the browser will remember your choice for the next session. Press Escape or click outside the panel to close it. The selected text should remain highlighted so that you can compare the original with the translated version. If the request fails, the panel should explain what happened and offer a retry without losing your selection.",
+      "characters": 523,
+      "translation": "Коли ви обираєте текст на веб-сторінці, поруч з ним з'являється маленька кнопка перекладу. Клікніть на кнопку, щоб відкрити панель перекладу. Там ви можете змінити цільову мову, і браузер запам'ятає ваш вибір на наступну сесію. Натискайте Esc або клікніть за межами панелі, щоб закрити її. Обраний текст має залишатися виділиним, щоб ви могли порівняти оригінал з перекладом. Якщо запит не вдався, у панелі має пояснитися, що сталося, і запропонувати спробувати знову, не втративши ваш вибір.",
+      "finish_reason": "COMPLETE",
+      "usage": {
+        "billed_units": {
+          "input_tokens": 116,
+          "output_tokens": 149
+        },
+        "tokens": {
+          "input_tokens": 611,
+          "output_tokens": 152
+        },
+        "cached_tokens": 608
+      },
+      "phase": "fresh",
+      "round": -1,
+      "input_index": 12,
+      "input_id": "paragraph-1",
+      "size": "paragraph"
+    }
+  ],
+  "blocked": [
+    {
+      "provider": "google",
+      "reason": "No Google Cloud Translation API key configured"
+    }
+  ],
+  "summary": {
+    "cohere-north-complete": {
+      "cold-first": {
+        "attempted": 1,
+        "successful": 1,
+        "failed": 0,
+        "median_ms": 319.61,
+        "p95_ms": 319.61,
+        "min_ms": 319.61,
+        "max_ms": 319.61,
+        "reused_connections": 0
+      },
+      "warm": {
+        "attempted": 65,
+        "successful": 65,
+        "failed": 0,
+        "median_ms": 354.71,
+        "p95_ms": 1248.23,
+        "min_ms": 234.7,
+        "max_ms": 3996.63,
+        "reused_connections": 65
+      },
+      "fresh": {
+        "attempted": 3,
+        "successful": 3,
+        "failed": 0,
+        "median_ms": 447.76,
+        "p95_ms": 4117.53,
+        "min_ms": 345.81,
+        "max_ms": 4117.53,
+        "reused_connections": 0
+      }
+    },
+    "cohere-r7b-complete": {
+      "cold-first": {
+        "attempted": 1,
+        "successful": 1,
+        "failed": 0,
+        "median_ms": 306.8,
+        "p95_ms": 306.8,
+        "min_ms": 306.8,
+        "max_ms": 306.8,
+        "reused_connections": 0
+      },
+      "warm": {
+        "attempted": 65,
+        "successful": 65,
+        "failed": 0,
+        "median_ms": 350.92,
+        "p95_ms": 1726.71,
+        "min_ms": 245.19,
+        "max_ms": 2253.26,
+        "reused_connections": 65
+      },
+      "fresh": {
+        "attempted": 3,
+        "successful": 3,
+        "failed": 0,
+        "median_ms": 372.38,
+        "p95_ms": 2201.78,
+        "min_ms": 326.19,
+        "max_ms": 2201.78,
+        "reused_connections": 0
+      }
+    }
+  }
+}
